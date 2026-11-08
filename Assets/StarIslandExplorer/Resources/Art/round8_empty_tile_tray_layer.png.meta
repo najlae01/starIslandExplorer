@@ -1,0 +1,728 @@
+fileFormatVersion: 2
+guid: 3bef512bc7a8a8b4e80cf12639c8f853
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4418671339788789757
+    second: round8_empty_tile_tray_layer_0
+  - first:
+      213: 9164057601292281041
+    second: round8_empty_tile_tray_layer_1
+  - first:
+      213: 540041911019262844
+    second: round8_empty_tile_tray_layer_2
+  - first:
+      213: 3621703232982957370
+    second: round8_empty_tile_tray_layer_3
+  - first:
+      213: 2072839968829651781
+    second: round8_empty_tile_tray_layer_4
+  - first:
+      213: 2693434994662577621
+    second: round8_empty_tile_tray_layer_5
+  - first:
+      213: 6994587555391921785
+    second: round8_empty_tile_tray_layer_6
+  - first:
+      213: -5587505171758648920
+    second: round8_empty_tile_tray_layer_7
+  - first:
+      213: 4933216719864160246
+    second: round8_empty_tile_tray_layer_8
+  - first:
+      213: 7391324196669838284
+    second: round8_empty_tile_tray_layer_9
+  - first:
+      213: -3340943012208213952
+    second: round8_empty_tile_tray_layer_10
+  - first:
+      213: -2525568462568971845
+    second: round8_empty_tile_tray_layer_11
+  - first:
+      213: -8432750988087427
+    second: round8_empty_tile_tray_layer_12
+  - first:
+      213: 354291889818828329
+    second: round8_empty_tile_tray_layer_13
+  - first:
+      213: 807593520402302442
+    second: round8_empty_tile_tray_layer_14
+  - first:
+      213: 7960073534374767808
+    second: round8_empty_tile_tray_layer_15
+  - first:
+      213: 5057880756006812923
+    second: round8_empty_tile_tray_layer_16
+  - first:
+      213: 7319680516821563760
+    second: round8_empty_tile_tray_layer_17
+  - first:
+      213: 6788831337088230426
+    second: round8_empty_tile_tray_layer_18
+  - first:
+      213: 3784498769398252272
+    second: round8_empty_tile_tray_layer_19
+  - first:
+      213: -6245449031331494736
+    second: round8_empty_tile_tray_layer_20
+  - first:
+      213: -7002442346732634247
+    second: round8_empty_tile_tray_layer_21
+  - first:
+      213: 6195166141018633736
+    second: round8_empty_tile_tray_layer_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: round8_empty_tile_tray_layer_0
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 331
+        width: 326
+        height: 371
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df76f432c26425d30800000000000000
+      internalID: 4418671339788789757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round8_empty_tile_tray_layer_1
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 362
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d4ae3ac5d54d2f70800000000000000
+      internalID: 9164057601292281041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round8_empty_tile_tray_layer_2
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 361
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c73502eb14d9e7700800000000000000
+      internalID: 540041911019262844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round8_empty_tile_tray_layer_3
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 396
+        width: 9
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3d35dbd6efd24230800000000000000
+      internalID: 3621703232982957370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round8_empty_tile_tray_layer_4
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 368
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54bb25228f434cc10800000000000000
+      internalID: 2072839968829651781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round8_empty_tile_tray_layer_5
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 358
+        width: 29
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d518727bd0016520800000000000000
+      internalID: 2693434994662577621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round8_empty_tile_tray_layer_6
+      rect:
+        serializedVersion: 2
+        x: 787
+        y: 380
+        width: 54
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97ed08d9254c11160800000000000000
+      internalID: 6994587555391921785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round8_empty_tile_tray_layer_7
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 427
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a1faa076a13572b0800000000000000
+      internalID: -5587505171758648920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round8_empty_tile_tray_layer_8
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 420
+        width: 24
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ff558b287e467440800000000000000
+      internalID: 4933216719864160246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round8_empty_tile_tray_layer_9
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 374
+        width: 29
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc3514a2232439660800000000000000
+      internalID: 7391324196669838284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round8_empty_tile_tray_layer_10
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 411
+        width: 43
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 040818e080692a1d0800000000000000
+      internalID: -3340943012208213952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round8_empty_tile_tray_layer_11
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 394
+        width: 27
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb1a5a44dd063fcd0800000000000000
+      internalID: -2525568462568971845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round8_empty_tile_tray_layer_12
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 356
+        width: 33
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7f20e8257a02eff0800000000000000
+      internalID: -8432750988087427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round8_empty_tile_tray_layer_13
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 372
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92ef37fb892bae400800000000000000
+      internalID: 354291889818828329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round8_empty_tile_tray_layer_14
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 378
+        width: 49
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae58c7a2706253b00800000000000000
+      internalID: 807593520402302442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round8_empty_tile_tray_layer_15
+      rect:
+        serializedVersion: 2
+        x: 982
+        y: 371
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cc656a84bcd77e60800000000000000
+      internalID: 7960073534374767808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round8_empty_tile_tray_layer_16
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 356
+        width: 469
+        height: 321
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfcf112ffb3313640800000000000000
+      internalID: 5057880756006812923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round8_empty_tile_tray_layer_17
+      rect:
+        serializedVersion: 2
+        x: 1018
+        y: 380
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0793f7216aab49560800000000000000
+      internalID: 7319680516821563760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round8_empty_tile_tray_layer_18
+      rect:
+        serializedVersion: 2
+        x: 1059
+        y: 409
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a142f2fd126c63e50800000000000000
+      internalID: 6788831337088230426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round8_empty_tile_tray_layer_19
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 423
+        width: 43
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f2c2e2649d358430800000000000000
+      internalID: 3784498769398252272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round8_empty_tile_tray_layer_20
+      rect:
+        serializedVersion: 2
+        x: 1169
+        y: 417
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b4cda02235b359a0800000000000000
+      internalID: -6245449031331494736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round8_empty_tile_tray_layer_21
+      rect:
+        serializedVersion: 2
+        x: 1179
+        y: 421
+        width: 29
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97f39d249c352de90800000000000000
+      internalID: -7002442346732634247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round8_empty_tile_tray_layer_22
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 0
+        width: 1284
+        height: 318
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80671f728c6a9f550800000000000000
+      internalID: 6195166141018633736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      round8_empty_tile_tray_layer_0: 4418671339788789757
+      round8_empty_tile_tray_layer_1: 9164057601292281041
+      round8_empty_tile_tray_layer_10: -3340943012208213952
+      round8_empty_tile_tray_layer_11: -2525568462568971845
+      round8_empty_tile_tray_layer_12: -8432750988087427
+      round8_empty_tile_tray_layer_13: 354291889818828329
+      round8_empty_tile_tray_layer_14: 807593520402302442
+      round8_empty_tile_tray_layer_15: 7960073534374767808
+      round8_empty_tile_tray_layer_16: 5057880756006812923
+      round8_empty_tile_tray_layer_17: 7319680516821563760
+      round8_empty_tile_tray_layer_18: 6788831337088230426
+      round8_empty_tile_tray_layer_19: 3784498769398252272
+      round8_empty_tile_tray_layer_2: 540041911019262844
+      round8_empty_tile_tray_layer_20: -6245449031331494736
+      round8_empty_tile_tray_layer_21: -7002442346732634247
+      round8_empty_tile_tray_layer_22: 6195166141018633736
+      round8_empty_tile_tray_layer_3: 3621703232982957370
+      round8_empty_tile_tray_layer_4: 2072839968829651781
+      round8_empty_tile_tray_layer_5: 2693434994662577621
+      round8_empty_tile_tray_layer_6: 6994587555391921785
+      round8_empty_tile_tray_layer_7: -5587505171758648920
+      round8_empty_tile_tray_layer_8: 4933216719864160246
+      round8_empty_tile_tray_layer_9: 7391324196669838284
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

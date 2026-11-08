@@ -1,0 +1,1352 @@
+fileFormatVersion: 2
+guid: 869362189d81c9f4aa0e656d6a0c192f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 405602753382885714
+    second: round7_option_replay_button_0
+  - first:
+      213: -4374866053795894316
+    second: round7_option_replay_button_1
+  - first:
+      213: 1542673059532216082
+    second: round7_option_replay_button_2
+  - first:
+      213: -3429159146010894634
+    second: round7_option_replay_button_3
+  - first:
+      213: -6561485949950636674
+    second: round7_option_replay_button_4
+  - first:
+      213: 956597527308472742
+    second: round7_option_replay_button_5
+  - first:
+      213: 5799182503832362942
+    second: round7_option_replay_button_6
+  - first:
+      213: -4047401448789502217
+    second: round7_option_replay_button_7
+  - first:
+      213: 3732443142025769568
+    second: round7_option_replay_button_8
+  - first:
+      213: -1110643395971306259
+    second: round7_option_replay_button_9
+  - first:
+      213: 1786085057619924190
+    second: round7_option_replay_button_10
+  - first:
+      213: -5464660363339215214
+    second: round7_option_replay_button_11
+  - first:
+      213: 3725607005075815855
+    second: round7_option_replay_button_12
+  - first:
+      213: -625718538436468954
+    second: round7_option_replay_button_13
+  - first:
+      213: 7416819428607724062
+    second: round7_option_replay_button_14
+  - first:
+      213: -1211756769595752569
+    second: round7_option_replay_button_15
+  - first:
+      213: -96987410062222939
+    second: round7_option_replay_button_16
+  - first:
+      213: 6863540165924365939
+    second: round7_option_replay_button_17
+  - first:
+      213: -2544485930867018501
+    second: round7_option_replay_button_18
+  - first:
+      213: 5117299973616630257
+    second: round7_option_replay_button_19
+  - first:
+      213: -8323565484804569049
+    second: round7_option_replay_button_20
+  - first:
+      213: -79873914613255116
+    second: round7_option_replay_button_21
+  - first:
+      213: 775563468014656621
+    second: round7_option_replay_button_22
+  - first:
+      213: 1107112535464240261
+    second: round7_option_replay_button_23
+  - first:
+      213: -5062886891846181608
+    second: round7_option_replay_button_24
+  - first:
+      213: -9163877682323534151
+    second: round7_option_replay_button_25
+  - first:
+      213: 4339047522491696074
+    second: round7_option_replay_button_26
+  - first:
+      213: 7966473338101882810
+    second: round7_option_replay_button_27
+  - first:
+      213: -4236699392414978657
+    second: round7_option_replay_button_28
+  - first:
+      213: 6455515072934418720
+    second: round7_option_replay_button_29
+  - first:
+      213: 6539391021303724454
+    second: round7_option_replay_button_30
+  - first:
+      213: 1544443744476088200
+    second: round7_option_replay_button_31
+  - first:
+      213: 3371143234096709162
+    second: round7_option_replay_button_32
+  - first:
+      213: -3641350304516288482
+    second: round7_option_replay_button_33
+  - first:
+      213: -2119330463200479239
+    second: round7_option_replay_button_34
+  - first:
+      213: 1893739730533924785
+    second: round7_option_replay_button_35
+  - first:
+      213: 5686887578851265964
+    second: round7_option_replay_button_36
+  - first:
+      213: 5499477075190930017
+    second: round7_option_replay_button_37
+  - first:
+      213: -1657702919393777068
+    second: round7_option_replay_button_38
+  - first:
+      213: 8351838547332334409
+    second: round7_option_replay_button_39
+  - first:
+      213: 4308386406272103020
+    second: round7_option_replay_button_40
+  - first:
+      213: -2763814025255791751
+    second: round7_option_replay_button_41
+  - first:
+      213: -6602622138170749180
+    second: round7_option_replay_button_42
+  - first:
+      213: 5975514016308296770
+    second: round7_option_replay_button_43
+  - first:
+      213: 6001688942794711959
+    second: round7_option_replay_button_44
+  - first:
+      213: -1549672190056726256
+    second: round7_option_replay_button_45
+  - first:
+      213: -3725510686267206159
+    second: round7_option_replay_button_46
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: round7_option_replay_button_0
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 0
+        width: 1224
+        height: 1247
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 259ae432e8df0a500800000000000000
+      internalID: 405602753382885714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_1
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 1197
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dba49bc08a5943c0800000000000000
+      internalID: -4374866053795894316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_2
+      rect:
+        serializedVersion: 2
+        x: 751
+        y: 1187
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2179bf569fca86510800000000000000
+      internalID: 1542673059532216082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_3
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 1192
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6de1db7dced2960d0800000000000000
+      internalID: -3429159146010894634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_4
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 1197
+        width: 22
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7dc972fa4be0f4a0800000000000000
+      internalID: -6561485949950636674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_5
+      rect:
+        serializedVersion: 2
+        x: 839
+        y: 1166
+        width: 25
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a11d300264864d00800000000000000
+      internalID: 956597527308472742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_6
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 1197
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebf969803c5da7050800000000000000
+      internalID: 5799182503832362942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_7
+      rect:
+        serializedVersion: 2
+        x: 869
+        y: 1153
+        width: 66
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f6108d83ddb4d7c0800000000000000
+      internalID: -4047401448789502217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_8
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 1153
+        width: 41
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 062f9c8234d4cc330800000000000000
+      internalID: 3732443142025769568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_9
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 1181
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dec2ffe37b33690f0800000000000000
+      internalID: -1110643395971306259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_10
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 1175
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed4911695e279c810800000000000000
+      internalID: 1786085057619924190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_11
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 1156
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29e42014a50a924b0800000000000000
+      internalID: -5464660363339215214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_12
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 987
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fad304ef4d304b330800000000000000
+      internalID: 3725607005075815855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_13
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 924
+        width: 116
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62f1e13fd400157f0800000000000000
+      internalID: -625718538436468954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_14
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 881
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1a016d69f5dde660800000000000000
+      internalID: 7416819428607724062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_15
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 886
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78ff11263a9fe2fe0800000000000000
+      internalID: -1211756769595752569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_16
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 829
+        width: 50
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a95e83e67e67aef0800000000000000
+      internalID: -96987410062222939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_17
+      rect:
+        serializedVersion: 2
+        x: 1193
+        y: 841
+        width: 26
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3762c839a61304f50800000000000000
+      internalID: 6863540165924365939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_18
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 850
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf431b2f68b20bcd0800000000000000
+      internalID: -2544485930867018501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_19
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 829
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f9f880a63d440740800000000000000
+      internalID: 5117299973616630257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_20
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 778
+        width: 28
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 728858daa41cc7c80800000000000000
+      internalID: -8323565484804569049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_21
+      rect:
+        serializedVersion: 2
+        x: 1194
+        y: 801
+        width: 28
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43438ac091b34eef0800000000000000
+      internalID: -79873914613255116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 722
+        width: 5
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6c98c37dda53ca00800000000000000
+      internalID: 775563468014656621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_23
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 744
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5846aba3cf04d5f00800000000000000
+      internalID: 1107112535464240261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_24
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 455
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81dd68932330db9b0800000000000000
+      internalID: -5062886891846181608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_25
+      rect:
+        serializedVersion: 2
+        x: 1187
+        y: 418
+        width: 45
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bec9fbdccd53d080800000000000000
+      internalID: -9163877682323534151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_26
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 339
+        width: 63
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac308a18bb4673c30800000000000000
+      internalID: 4339047522491696074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_27
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 406
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abfde26fa499e8e60800000000000000
+      internalID: 7966473338101882810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_28
+      rect:
+        serializedVersion: 2
+        x: 1197
+        y: 390
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9dedfe79583435c0800000000000000
+      internalID: -4236699392414978657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_29
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 362
+        width: 28
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0299f6c81c8969950800000000000000
+      internalID: 6455515072934418720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_30
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 377
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a9ff289c7590ca50800000000000000
+      internalID: 6539391021303724454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_31
+      rect:
+        serializedVersion: 2
+        x: 1089
+        y: 216
+        width: 90
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 887421d1767fe6510800000000000000
+      internalID: 1544443744476088200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_32
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 321
+        width: 40
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2ebb4b09e4b8ce20800000000000000
+      internalID: 3371143234096709162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_33
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 86
+        width: 33
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e10db84d033577dc0800000000000000
+      internalID: -3641350304516288482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_34
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 76
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f775432c20a692e0800000000000000
+      internalID: -2119330463200479239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_35
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 62
+        width: 88
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bfb48f504ae74a10800000000000000
+      internalID: 1893739730533924785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_36
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 54
+        width: 201
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cadc20f5f12ebee40800000000000000
+      internalID: 5686887578851265964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_37
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 35
+        width: 46
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16ad82d2341125c40800000000000000
+      internalID: 5499477075190930017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_38
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 61
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45ae76a4af7aef8e0800000000000000
+      internalID: -1657702919393777068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_39
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 58
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 943882ba8e0b7e370800000000000000
+      internalID: 8351838547332334409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_40
+      rect:
+        serializedVersion: 2
+        x: 469
+        y: 47
+        width: 25
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6278f41c967acb30800000000000000
+      internalID: 4308386406272103020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_41
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 62
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 973d26f89c5f4a9d0800000000000000
+      internalID: -2763814025255791751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_42
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 62
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40fc334c526ce54a0800000000000000
+      internalID: -6602622138170749180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_43
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 56
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24c7c64965a4de250800000000000000
+      internalID: 5975514016308296770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_44
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 51
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7932baf8b484a4350800000000000000
+      internalID: 6001688942794711959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_45
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 29
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0110e598a557e7ae0800000000000000
+      internalID: -1549672190056726256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round7_option_replay_button_46
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 15
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f51f1af4c35c4cc0800000000000000
+      internalID: -3725510686267206159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      round7_option_replay_button_0: 405602753382885714
+      round7_option_replay_button_1: -4374866053795894316
+      round7_option_replay_button_10: 1786085057619924190
+      round7_option_replay_button_11: -5464660363339215214
+      round7_option_replay_button_12: 3725607005075815855
+      round7_option_replay_button_13: -625718538436468954
+      round7_option_replay_button_14: 7416819428607724062
+      round7_option_replay_button_15: -1211756769595752569
+      round7_option_replay_button_16: -96987410062222939
+      round7_option_replay_button_17: 6863540165924365939
+      round7_option_replay_button_18: -2544485930867018501
+      round7_option_replay_button_19: 5117299973616630257
+      round7_option_replay_button_2: 1542673059532216082
+      round7_option_replay_button_20: -8323565484804569049
+      round7_option_replay_button_21: -79873914613255116
+      round7_option_replay_button_22: 775563468014656621
+      round7_option_replay_button_23: 1107112535464240261
+      round7_option_replay_button_24: -5062886891846181608
+      round7_option_replay_button_25: -9163877682323534151
+      round7_option_replay_button_26: 4339047522491696074
+      round7_option_replay_button_27: 7966473338101882810
+      round7_option_replay_button_28: -4236699392414978657
+      round7_option_replay_button_29: 6455515072934418720
+      round7_option_replay_button_3: -3429159146010894634
+      round7_option_replay_button_30: 6539391021303724454
+      round7_option_replay_button_31: 1544443744476088200
+      round7_option_replay_button_32: 3371143234096709162
+      round7_option_replay_button_33: -3641350304516288482
+      round7_option_replay_button_34: -2119330463200479239
+      round7_option_replay_button_35: 1893739730533924785
+      round7_option_replay_button_36: 5686887578851265964
+      round7_option_replay_button_37: 5499477075190930017
+      round7_option_replay_button_38: -1657702919393777068
+      round7_option_replay_button_39: 8351838547332334409
+      round7_option_replay_button_4: -6561485949950636674
+      round7_option_replay_button_40: 4308386406272103020
+      round7_option_replay_button_41: -2763814025255791751
+      round7_option_replay_button_42: -6602622138170749180
+      round7_option_replay_button_43: 5975514016308296770
+      round7_option_replay_button_44: 6001688942794711959
+      round7_option_replay_button_45: -1549672190056726256
+      round7_option_replay_button_46: -3725510686267206159
+      round7_option_replay_button_5: 956597527308472742
+      round7_option_replay_button_6: 5799182503832362942
+      round7_option_replay_button_7: -4047401448789502217
+      round7_option_replay_button_8: 3732443142025769568
+      round7_option_replay_button_9: -1110643395971306259
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

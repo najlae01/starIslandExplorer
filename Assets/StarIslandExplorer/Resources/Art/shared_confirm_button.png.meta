@@ -1,0 +1,3198 @@
+fileFormatVersion: 2
+guid: 0cb2a440ae816ed418c95b118897cf94
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2827804100672540517
+    second: shared_confirm_button_0
+  - first:
+      213: 7667566954316505740
+    second: shared_confirm_button_1
+  - first:
+      213: 2773674740813628036
+    second: shared_confirm_button_2
+  - first:
+      213: -7781182496765681194
+    second: shared_confirm_button_3
+  - first:
+      213: -2187734575752447944
+    second: shared_confirm_button_4
+  - first:
+      213: 879652382224928564
+    second: shared_confirm_button_5
+  - first:
+      213: -4237233918095196409
+    second: shared_confirm_button_6
+  - first:
+      213: -1152824883335860008
+    second: shared_confirm_button_7
+  - first:
+      213: 4201192317190898723
+    second: shared_confirm_button_8
+  - first:
+      213: 3159271053262382284
+    second: shared_confirm_button_9
+  - first:
+      213: 7080378822046374532
+    second: shared_confirm_button_10
+  - first:
+      213: 6895568412986199183
+    second: shared_confirm_button_11
+  - first:
+      213: 5474102068683859723
+    second: shared_confirm_button_12
+  - first:
+      213: -8781468593671051634
+    second: shared_confirm_button_13
+  - first:
+      213: -4560911480409595465
+    second: shared_confirm_button_14
+  - first:
+      213: -4618657325537073450
+    second: shared_confirm_button_15
+  - first:
+      213: -8367172859694893557
+    second: shared_confirm_button_16
+  - first:
+      213: 5243321738722677960
+    second: shared_confirm_button_17
+  - first:
+      213: -1601345411953400576
+    second: shared_confirm_button_18
+  - first:
+      213: -138107433231647573
+    second: shared_confirm_button_19
+  - first:
+      213: -732922834645531513
+    second: shared_confirm_button_20
+  - first:
+      213: 7133152159226515509
+    second: shared_confirm_button_21
+  - first:
+      213: -4484264589494965580
+    second: shared_confirm_button_22
+  - first:
+      213: -7576517303755004370
+    second: shared_confirm_button_23
+  - first:
+      213: -5874878148004440941
+    second: shared_confirm_button_24
+  - first:
+      213: 2613323838572540470
+    second: shared_confirm_button_25
+  - first:
+      213: -8509526905992920249
+    second: shared_confirm_button_26
+  - first:
+      213: 3279204957094390204
+    second: shared_confirm_button_27
+  - first:
+      213: -8025110598863722168
+    second: shared_confirm_button_28
+  - first:
+      213: 6996317888870149972
+    second: shared_confirm_button_29
+  - first:
+      213: 3016943482361642679
+    second: shared_confirm_button_30
+  - first:
+      213: 944427993135421659
+    second: shared_confirm_button_31
+  - first:
+      213: -3118460035855511987
+    second: shared_confirm_button_32
+  - first:
+      213: -9199002276916025799
+    second: shared_confirm_button_33
+  - first:
+      213: -4996803899041287539
+    second: shared_confirm_button_34
+  - first:
+      213: 2484575675703144099
+    second: shared_confirm_button_35
+  - first:
+      213: 5943640963409702877
+    second: shared_confirm_button_36
+  - first:
+      213: 682961161222328132
+    second: shared_confirm_button_37
+  - first:
+      213: -815651543555018084
+    second: shared_confirm_button_38
+  - first:
+      213: -6465072358556136977
+    second: shared_confirm_button_39
+  - first:
+      213: -9166686676704847093
+    second: shared_confirm_button_40
+  - first:
+      213: 8558938432204285329
+    second: shared_confirm_button_41
+  - first:
+      213: 331112873546025219
+    second: shared_confirm_button_42
+  - first:
+      213: 4009176587047632026
+    second: shared_confirm_button_43
+  - first:
+      213: 8399315227066190002
+    second: shared_confirm_button_44
+  - first:
+      213: 5491485374102585399
+    second: shared_confirm_button_45
+  - first:
+      213: -993116712004644205
+    second: shared_confirm_button_46
+  - first:
+      213: 6142071326214695970
+    second: shared_confirm_button_47
+  - first:
+      213: -9066663633640629956
+    second: shared_confirm_button_48
+  - first:
+      213: 4054347657812565565
+    second: shared_confirm_button_49
+  - first:
+      213: 1080075710390581094
+    second: shared_confirm_button_50
+  - first:
+      213: -5603308755424452290
+    second: shared_confirm_button_51
+  - first:
+      213: 4888476354851731943
+    second: shared_confirm_button_52
+  - first:
+      213: -9066274062041116048
+    second: shared_confirm_button_53
+  - first:
+      213: -4919073296066405692
+    second: shared_confirm_button_54
+  - first:
+      213: 6365019394837622989
+    second: shared_confirm_button_55
+  - first:
+      213: -7817880515439458456
+    second: shared_confirm_button_56
+  - first:
+      213: -6006315671825145123
+    second: shared_confirm_button_57
+  - first:
+      213: 263553504223343332
+    second: shared_confirm_button_58
+  - first:
+      213: -4702903425971102805
+    second: shared_confirm_button_59
+  - first:
+      213: -6142738542797816876
+    second: shared_confirm_button_60
+  - first:
+      213: -256324887584472324
+    second: shared_confirm_button_61
+  - first:
+      213: -1186668231892778226
+    second: shared_confirm_button_62
+  - first:
+      213: -8685589569737342628
+    second: shared_confirm_button_63
+  - first:
+      213: -6534671462122115016
+    second: shared_confirm_button_64
+  - first:
+      213: 1695338034043519639
+    second: shared_confirm_button_65
+  - first:
+      213: 8601640181490913005
+    second: shared_confirm_button_66
+  - first:
+      213: 2234119369466966878
+    second: shared_confirm_button_67
+  - first:
+      213: 6867867790635240579
+    second: shared_confirm_button_68
+  - first:
+      213: -993097416169677972
+    second: shared_confirm_button_69
+  - first:
+      213: 812178612738847033
+    second: shared_confirm_button_70
+  - first:
+      213: -3679977380020230046
+    second: shared_confirm_button_71
+  - first:
+      213: -6769138916899849923
+    second: shared_confirm_button_72
+  - first:
+      213: -5636518519181970310
+    second: shared_confirm_button_73
+  - first:
+      213: 6011947281502976925
+    second: shared_confirm_button_74
+  - first:
+      213: -5885650979753305049
+    second: shared_confirm_button_75
+  - first:
+      213: 7743050902014622627
+    second: shared_confirm_button_76
+  - first:
+      213: -1976018212961836365
+    second: shared_confirm_button_77
+  - first:
+      213: 732313672884424243
+    second: shared_confirm_button_78
+  - first:
+      213: 3907046547166396517
+    second: shared_confirm_button_79
+  - first:
+      213: -7522285081636732897
+    second: shared_confirm_button_80
+  - first:
+      213: -3128381213448589687
+    second: shared_confirm_button_81
+  - first:
+      213: -3274023177442456581
+    second: shared_confirm_button_82
+  - first:
+      213: -6681540150950014149
+    second: shared_confirm_button_83
+  - first:
+      213: 7302833124109820910
+    second: shared_confirm_button_84
+  - first:
+      213: -3221223410196499105
+    second: shared_confirm_button_85
+  - first:
+      213: 4622256428377387999
+    second: shared_confirm_button_86
+  - first:
+      213: -4296018656314913566
+    second: shared_confirm_button_87
+  - first:
+      213: 1637880553368987531
+    second: shared_confirm_button_88
+  - first:
+      213: -7239524782622443992
+    second: shared_confirm_button_89
+  - first:
+      213: 8342742702497245738
+    second: shared_confirm_button_90
+  - first:
+      213: -6087150608373261052
+    second: shared_confirm_button_91
+  - first:
+      213: 4395407984480545319
+    second: shared_confirm_button_92
+  - first:
+      213: -8200127675408091387
+    second: shared_confirm_button_93
+  - first:
+      213: -1415888090300958078
+    second: shared_confirm_button_94
+  - first:
+      213: 7014594804498370129
+    second: shared_confirm_button_95
+  - first:
+      213: -7188322663326650935
+    second: shared_confirm_button_96
+  - first:
+      213: -3396739065491576713
+    second: shared_confirm_button_97
+  - first:
+      213: 1420657961148145835
+    second: shared_confirm_button_98
+  - first:
+      213: 3117097923255439169
+    second: shared_confirm_button_99
+  - first:
+      213: -899615422208670591
+    second: shared_confirm_button_100
+  - first:
+      213: -3271565764955388879
+    second: shared_confirm_button_101
+  - first:
+      213: -1210105156626981249
+    second: shared_confirm_button_102
+  - first:
+      213: -5297828933691290744
+    second: shared_confirm_button_103
+  - first:
+      213: -1308564192707277317
+    second: shared_confirm_button_104
+  - first:
+      213: 8897053604519931385
+    second: shared_confirm_button_105
+  - first:
+      213: -1442975155072134424
+    second: shared_confirm_button_106
+  - first:
+      213: 1645522618596144131
+    second: shared_confirm_button_107
+  - first:
+      213: 630457101206357569
+    second: shared_confirm_button_108
+  - first:
+      213: -341222107280127403
+    second: shared_confirm_button_109
+  - first:
+      213: 1463518397619300183
+    second: shared_confirm_button_110
+  - first:
+      213: 1462151182672431206
+    second: shared_confirm_button_111
+  - first:
+      213: 3602518866160790042
+    second: shared_confirm_button_112
+  - first:
+      213: 8842934402877115890
+    second: shared_confirm_button_113
+  - first:
+      213: -2744300287095268304
+    second: shared_confirm_button_114
+  - first:
+      213: 851329087804548841
+    second: shared_confirm_button_115
+  - first:
+      213: -4882521748065429070
+    second: shared_confirm_button_116
+  - first:
+      213: 716977052250650699
+    second: shared_confirm_button_117
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: shared_confirm_button_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 2170
+        height: 708
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b90350d172f91c8d0800000000000000
+      internalID: -2827804100672540517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_1
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 628
+        width: 100
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c822f8b358ba86a60800000000000000
+      internalID: 7667566954316505740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_2
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 691
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4828ba03b721e7620800000000000000
+      internalID: 2773674740813628036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_3
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 678
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d16bc3eebfa30490800000000000000
+      internalID: -7781182496765681194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_4
+      rect:
+        serializedVersion: 2
+        x: 539
+        y: 687
+        width: 33
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8387f659efa93a1e0800000000000000
+      internalID: -2187734575752447944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_5
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 676
+        width: 17
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43fc7585e27253c00800000000000000
+      internalID: 879652382224928564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_6
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 699
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70ff2b983325235c0800000000000000
+      internalID: -4237233918095196409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_7
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 685
+        width: 26
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d0f88460e75000f0800000000000000
+      internalID: -1152824883335860008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_8
+      rect:
+        serializedVersion: 2
+        x: 1409
+        y: 695
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32483435722ad4a30800000000000000
+      internalID: 4201192317190898723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_9
+      rect:
+        serializedVersion: 2
+        x: 1713
+        y: 645
+        width: 40
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc4e0eec84cf7db20800000000000000
+      internalID: 3159271053262382284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_10
+      rect:
+        serializedVersion: 2
+        x: 1713
+        y: 693
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48ad543760f824260800000000000000
+      internalID: 7080378822046374532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_11
+      rect:
+        serializedVersion: 2
+        x: 1766
+        y: 685
+        width: 16
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8c4274ffeaf1bf50800000000000000
+      internalID: 6895568412986199183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_12
+      rect:
+        serializedVersion: 2
+        x: 1818
+        y: 681
+        width: 22
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b07e12414dae7fb40800000000000000
+      internalID: 5474102068683859723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_13
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 673
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e86ecfb17d4f12680800000000000000
+      internalID: -8781468593671051634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_14
+      rect:
+        serializedVersion: 2
+        x: 475
+        y: 679
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b16f2e5c2364b0c0800000000000000
+      internalID: -4560911480409595465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_15
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 657
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d66b1412ab37efb0800000000000000
+      internalID: -4618657325537073450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_16
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 681
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b06b8938d94d1eb80800000000000000
+      internalID: -8367172859694893557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_17
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 672
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c416af475504c840800000000000000
+      internalID: 5243321738722677960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_18
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 679
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 005e0d505d0e6c9e0800000000000000
+      internalID: -1601345411953400576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_19
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 683
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bacf26d6508551ef0800000000000000
+      internalID: -138107433231647573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_20
+      rect:
+        serializedVersion: 2
+        x: 1333
+        y: 659
+        width: 50
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7844e29a09224d5f0800000000000000
+      internalID: -732922834645531513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_21
+      rect:
+        serializedVersion: 2
+        x: 1422
+        y: 663
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 530d183881c0ef260800000000000000
+      internalID: 7133152159226515509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_22
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 665
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ba2a405d11b4c1c0800000000000000
+      internalID: -4484264589494965580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_23
+      rect:
+        serializedVersion: 2
+        x: 1532
+        y: 677
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e26251387adcad690800000000000000
+      internalID: -7576517303755004370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_24
+      rect:
+        serializedVersion: 2
+        x: 1615
+        y: 642
+        width: 59
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3949d79637d387ea0800000000000000
+      internalID: -5874878148004440941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_25
+      rect:
+        serializedVersion: 2
+        x: 1784
+        y: 683
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6323d296f24644420800000000000000
+      internalID: 2613323838572540470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_26
+      rect:
+        serializedVersion: 2
+        x: 1857
+        y: 677
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 743c9a94d5618e980800000000000000
+      internalID: -8509526905992920249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_27
+      rect:
+        serializedVersion: 2
+        x: 1872
+        y: 681
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb9af45d883128d20800000000000000
+      internalID: 3279204957094390204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_28
+      rect:
+        serializedVersion: 2
+        x: 2017
+        y: 673
+        width: 22
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 849618fdd6411a090800000000000000
+      internalID: -8025110598863722168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_29
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 673
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45fe0d54d0ae71160800000000000000
+      internalID: 6996317888870149972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_30
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 667
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7be789ddc165ed920800000000000000
+      internalID: 3016943482361642679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_31
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 635
+        width: 44
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd895c681484b1d00800000000000000
+      internalID: 944427993135421659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_32
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 659
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4e8494ae1109b4d0800000000000000
+      internalID: -3118460035855511987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_33
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 667
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9362964ea24965080800000000000000
+      internalID: -9199002276916025799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_34
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 659
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d827b59f359c7aab0800000000000000
+      internalID: -4996803899041287539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_35
+      rect:
+        serializedVersion: 2
+        x: 1382
+        y: 656
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3aeacd7c96cfa7220800000000000000
+      internalID: 2484575675703144099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_36
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 667
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddfee7827fd0c7250800000000000000
+      internalID: 5943640963409702877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_37
+      rect:
+        serializedVersion: 2
+        x: 1472
+        y: 667
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44f8b02ce8d5a7900800000000000000
+      internalID: 682961161222328132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_38
+      rect:
+        serializedVersion: 2
+        x: 1496
+        y: 669
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9277ed1e393ea4f0800000000000000
+      internalID: -815651543555018084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_39
+      rect:
+        serializedVersion: 2
+        x: 1532
+        y: 671
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe9801d71f27746a0800000000000000
+      internalID: -6465072358556136977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_40
+      rect:
+        serializedVersion: 2
+        x: 1776
+        y: 663
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0b93b3e80369c080800000000000000
+      internalID: -9166686676704847093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_41
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 658
+        width: 25
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 195a9f9282577c670800000000000000
+      internalID: 8558938432204285329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_42
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 653
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30905487769589400800000000000000
+      internalID: 331112873546025219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_43
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 619
+        width: 35
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9c79c84dd473a730800000000000000
+      internalID: 4009176587047632026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_44
+      rect:
+        serializedVersion: 2
+        x: 967
+        y: 648
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b84fc192bc509470800000000000000
+      internalID: 8399315227066190002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_45
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 663
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73043a44adca53c40800000000000000
+      internalID: 5491485374102585399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_46
+      rect:
+        serializedVersion: 2
+        x: 1416
+        y: 663
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3929578bc9db732f0800000000000000
+      internalID: -993116712004644205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_47
+      rect:
+        serializedVersion: 2
+        x: 1437
+        y: 665
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22ca32044550d3550800000000000000
+      internalID: 6142071326214695970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_48
+      rect:
+        serializedVersion: 2
+        x: 1693
+        y: 659
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c39d5e2667dbc2280800000000000000
+      internalID: -9066663633640629956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_49
+      rect:
+        serializedVersion: 2
+        x: 2091
+        y: 661
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3edad3c6bfe34830800000000000000
+      internalID: 4054347657812565565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_50
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 651
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 667bb58d2233dfe00800000000000000
+      internalID: 1080075710390581094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_51
+      rect:
+        serializedVersion: 2
+        x: 509
+        y: 655
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e31e612ef5c0d32b0800000000000000
+      internalID: -5603308755424452290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_52
+      rect:
+        serializedVersion: 2
+        x: 1424
+        y: 645
+        width: 33
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e975df285b57d340800000000000000
+      internalID: 4888476354851731943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_53
+      rect:
+        serializedVersion: 2
+        x: 1591
+        y: 647
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07293b796cf1e2280800000000000000
+      internalID: -9066274062041116048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_54
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 538
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ca1adb46e0fbbbb0800000000000000
+      internalID: -4919073296066405692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_55
+      rect:
+        serializedVersion: 2
+        x: 1995
+        y: 498
+        width: 160
+        height: 143
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc0b4c19a67155850800000000000000
+      internalID: 6365019394837622989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_56
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 256
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86788c4971f418390800000000000000
+      internalID: -7817880515439458456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_57
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 89
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd2200428b745aca0800000000000000
+      internalID: -6006315671825145123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_58
+      rect:
+        serializedVersion: 2
+        x: 875
+        y: 85
+        width: 9
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e2ba86048458a300800000000000000
+      internalID: 263553504223343332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_59
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 93
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bab560a404eebbeb0800000000000000
+      internalID: -4702903425971102805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_60
+      rect:
+        serializedVersion: 2
+        x: 1522
+        y: 89
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4db7f6847db90caa0800000000000000
+      internalID: -6142738542797816876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_61
+      rect:
+        serializedVersion: 2
+        x: 1955
+        y: 29
+        width: 140
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf28f607fd9517cf0800000000000000
+      internalID: -256324887584472324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_62
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 12
+        width: 92
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e034ac3c78b188fe0800000000000000
+      internalID: -1186668231892778226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_63
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 17
+        width: 78
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c51c7f6fd46967780800000000000000
+      internalID: -8685589569737342628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_64
+      rect:
+        serializedVersion: 2
+        x: 1341
+        y: 79
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83034586dee2055a0800000000000000
+      internalID: -6534671462122115016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_65
+      rect:
+        serializedVersion: 2
+        x: 1508
+        y: 43
+        width: 42
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7928f5da5fc078710800000000000000
+      internalID: 1695338034043519639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_66
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 31
+        width: 35
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dee0e7feb2a2f5770800000000000000
+      internalID: 8601640181490913005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_67
+      rect:
+        serializedVersion: 2
+        x: 777
+        y: 57
+        width: 14
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e53f5eacabf210f10800000000000000
+      internalID: 2234119369466966878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_68
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 29
+        width: 64
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38c09293e519f4f50800000000000000
+      internalID: 6867867790635240579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_69
+      rect:
+        serializedVersion: 2
+        x: 1269
+        y: 15
+        width: 65
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6b19d1692fc732f0800000000000000
+      internalID: -993097416169677972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_70
+      rect:
+        serializedVersion: 2
+        x: 1365
+        y: 71
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 931f77a2520754b00800000000000000
+      internalID: 812178612738847033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_71
+      rect:
+        serializedVersion: 2
+        x: 1366
+        y: 58
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 268eb6af1181eecc0800000000000000
+      internalID: -3679977380020230046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_72
+      rect:
+        serializedVersion: 2
+        x: 1460
+        y: 15
+        width: 49
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3979eef4003f02a0800000000000000
+      internalID: -6769138916899849923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_73
+      rect:
+        serializedVersion: 2
+        x: 1676
+        y: 23
+        width: 143
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a747f36354017c1b0800000000000000
+      internalID: -5636518519181970310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_74
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 53
+        width: 5
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9b3c5a233abe6350800000000000000
+      internalID: 6011947281502976925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_75
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 55
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72cdfdf0e97f15ea0800000000000000
+      internalID: -5885650979753305049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_76
+      rect:
+        serializedVersion: 2
+        x: 716
+        y: 14
+        width: 51
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ab795c55c7d47b60800000000000000
+      internalID: 7743050902014622627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_77
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 43
+        width: 13
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b225ba97e5c394e0800000000000000
+      internalID: -1976018212961836365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_78
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 53
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33e0070d763b92a00800000000000000
+      internalID: 732313672884424243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_79
+      rect:
+        serializedVersion: 2
+        x: 1261
+        y: 41
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56005cc522e983630800000000000000
+      internalID: 3907046547166396517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_80
+      rect:
+        serializedVersion: 2
+        x: 1339
+        y: 17
+        width: 64
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1082d1b2997b9790800000000000000
+      internalID: -7522285081636732897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_81
+      rect:
+        serializedVersion: 2
+        x: 1396
+        y: 30
+        width: 43
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98e246a7cd1c594d0800000000000000
+      internalID: -3128381213448589687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_82
+      rect:
+        serializedVersion: 2
+        x: 1665
+        y: 43
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfb852244455092d0800000000000000
+      internalID: -3274023177442456581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_83
+      rect:
+        serializedVersion: 2
+        x: 1941
+        y: 57
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b335d1e02a66643a0800000000000000
+      internalID: -6681540150950014149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_84
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 29
+        width: 23
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee3a588c800e85560800000000000000
+      internalID: 7302833124109820910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_85
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 34
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f55b01d006aeb43d0800000000000000
+      internalID: -3221223410196499105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_86
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 27
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd3333a5bbd852040800000000000000
+      internalID: 4622256428377387999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_87
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 31
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ec06e91bc97164c0800000000000000
+      internalID: -4296018656314913566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_88
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 35
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8724187fabeab610800000000000000
+      internalID: 1637880553368987531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_89
+      rect:
+        serializedVersion: 2
+        x: 1434
+        y: 41
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 826f62d119a088b90800000000000000
+      internalID: -7239524782622443992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_90
+      rect:
+        serializedVersion: 2
+        x: 1438
+        y: 35
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2aa4d2494067c370800000000000000
+      internalID: 8342742702497245738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_91
+      rect:
+        serializedVersion: 2
+        x: 1532
+        y: 25
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40ddb95d5c8168ba0800000000000000
+      internalID: -6087150608373261052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_92
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 41
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72ae0e52640affc30800000000000000
+      internalID: 4395407984480545319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_93
+      rect:
+        serializedVersion: 2
+        x: 1549
+        y: 17
+        width: 43
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 507737a435b433e80800000000000000
+      internalID: -8200127675408091387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_94
+      rect:
+        serializedVersion: 2
+        x: 1810
+        y: 41
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28ab7e79841c95ce0800000000000000
+      internalID: -1415888090300958078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_95
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15e0d6d4fc8d85160800000000000000
+      internalID: 7014594804498370129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_96
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 18
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cd66818f92fd3c90800000000000000
+      internalID: -7188322663326650935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_97
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 19
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 778aeae01db5cd0d0800000000000000
+      internalID: -3396739065491576713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_98
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 15
+        width: 22
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba0e09183e037b310800000000000000
+      internalID: 1420657961148145835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_99
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 25
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14f8fbdcb08224b20800000000000000
+      internalID: 3117097923255439169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_100
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 25
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1840ac43a8ce383f0800000000000000
+      internalID: -899615422208670591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_101
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 23
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 134418035401992d0800000000000000
+      internalID: -3271565764955388879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_102
+      rect:
+        serializedVersion: 2
+        x: 899
+        y: 15
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7e516e75c7d43fe0800000000000000
+      internalID: -1210105156626981249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_103
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 15
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88b4b8667a45a76b0800000000000000
+      internalID: -5297828933691290744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_104
+      rect:
+        serializedVersion: 2
+        x: 1069
+        y: 22
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfd03efbccb07dde0800000000000000
+      internalID: -1308564192707277317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_105
+      rect:
+        serializedVersion: 2
+        x: 1331
+        y: 17
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fde40d5d1fa87b70800000000000000
+      internalID: 8897053604519931385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_106
+      rect:
+        serializedVersion: 2
+        x: 1416
+        y: 9
+        width: 42
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e2163eddb589fbe0800000000000000
+      internalID: -1442975155072134424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_107
+      rect:
+        serializedVersion: 2
+        x: 1539
+        y: 22
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3043b4f6a1216d610800000000000000
+      internalID: 1645522618596144131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_108
+      rect:
+        serializedVersion: 2
+        x: 1601
+        y: 23
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 146078ba465dfb800800000000000000
+      internalID: 630457101206357569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_109
+      rect:
+        serializedVersion: 2
+        x: 1619
+        y: 21
+        width: 27
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55ace022d4cb34bf0800000000000000
+      internalID: -341222107280127403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_110
+      rect:
+        serializedVersion: 2
+        x: 1651
+        y: 15
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 757e8548a367f4410800000000000000
+      internalID: 1463518397619300183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_111
+      rect:
+        serializedVersion: 2
+        x: 1832
+        y: 13
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6688b1bf0ca9a4410800000000000000
+      internalID: 1462151182672431206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_112
+      rect:
+        serializedVersion: 2
+        x: 1947
+        y: 17
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1a282262d7bef130800000000000000
+      internalID: 3602518866160790042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_113
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 15
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fd429fccf968ba70800000000000000
+      internalID: 8842934402877115890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_114
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 11
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03c1fa6cd694ae9d0800000000000000
+      internalID: -2744300287095268304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_115
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 17
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e62c897b4780db00800000000000000
+      internalID: 851329087804548841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_116
+      rect:
+        serializedVersion: 2
+        x: 1518
+        y: 11
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b9d07eb65ccd3cb0800000000000000
+      internalID: -4882521748065429070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shared_confirm_button_117
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 17
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b48b18f84d633f900800000000000000
+      internalID: 716977052250650699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      shared_confirm_button_0: -2827804100672540517
+      shared_confirm_button_1: 7667566954316505740
+      shared_confirm_button_10: 7080378822046374532
+      shared_confirm_button_100: -899615422208670591
+      shared_confirm_button_101: -3271565764955388879
+      shared_confirm_button_102: -1210105156626981249
+      shared_confirm_button_103: -5297828933691290744
+      shared_confirm_button_104: -1308564192707277317
+      shared_confirm_button_105: 8897053604519931385
+      shared_confirm_button_106: -1442975155072134424
+      shared_confirm_button_107: 1645522618596144131
+      shared_confirm_button_108: 630457101206357569
+      shared_confirm_button_109: -341222107280127403
+      shared_confirm_button_11: 6895568412986199183
+      shared_confirm_button_110: 1463518397619300183
+      shared_confirm_button_111: 1462151182672431206
+      shared_confirm_button_112: 3602518866160790042
+      shared_confirm_button_113: 8842934402877115890
+      shared_confirm_button_114: -2744300287095268304
+      shared_confirm_button_115: 851329087804548841
+      shared_confirm_button_116: -4882521748065429070
+      shared_confirm_button_117: 716977052250650699
+      shared_confirm_button_12: 5474102068683859723
+      shared_confirm_button_13: -8781468593671051634
+      shared_confirm_button_14: -4560911480409595465
+      shared_confirm_button_15: -4618657325537073450
+      shared_confirm_button_16: -8367172859694893557
+      shared_confirm_button_17: 5243321738722677960
+      shared_confirm_button_18: -1601345411953400576
+      shared_confirm_button_19: -138107433231647573
+      shared_confirm_button_2: 2773674740813628036
+      shared_confirm_button_20: -732922834645531513
+      shared_confirm_button_21: 7133152159226515509
+      shared_confirm_button_22: -4484264589494965580
+      shared_confirm_button_23: -7576517303755004370
+      shared_confirm_button_24: -5874878148004440941
+      shared_confirm_button_25: 2613323838572540470
+      shared_confirm_button_26: -8509526905992920249
+      shared_confirm_button_27: 3279204957094390204
+      shared_confirm_button_28: -8025110598863722168
+      shared_confirm_button_29: 6996317888870149972
+      shared_confirm_button_3: -7781182496765681194
+      shared_confirm_button_30: 3016943482361642679
+      shared_confirm_button_31: 944427993135421659
+      shared_confirm_button_32: -3118460035855511987
+      shared_confirm_button_33: -9199002276916025799
+      shared_confirm_button_34: -4996803899041287539
+      shared_confirm_button_35: 2484575675703144099
+      shared_confirm_button_36: 5943640963409702877
+      shared_confirm_button_37: 682961161222328132
+      shared_confirm_button_38: -815651543555018084
+      shared_confirm_button_39: -6465072358556136977
+      shared_confirm_button_4: -2187734575752447944
+      shared_confirm_button_40: -9166686676704847093
+      shared_confirm_button_41: 8558938432204285329
+      shared_confirm_button_42: 331112873546025219
+      shared_confirm_button_43: 4009176587047632026
+      shared_confirm_button_44: 8399315227066190002
+      shared_confirm_button_45: 5491485374102585399
+      shared_confirm_button_46: -993116712004644205
+      shared_confirm_button_47: 6142071326214695970
+      shared_confirm_button_48: -9066663633640629956
+      shared_confirm_button_49: 4054347657812565565
+      shared_confirm_button_5: 879652382224928564
+      shared_confirm_button_50: 1080075710390581094
+      shared_confirm_button_51: -5603308755424452290
+      shared_confirm_button_52: 4888476354851731943
+      shared_confirm_button_53: -9066274062041116048
+      shared_confirm_button_54: -4919073296066405692
+      shared_confirm_button_55: 6365019394837622989
+      shared_confirm_button_56: -7817880515439458456
+      shared_confirm_button_57: -6006315671825145123
+      shared_confirm_button_58: 263553504223343332
+      shared_confirm_button_59: -4702903425971102805
+      shared_confirm_button_6: -4237233918095196409
+      shared_confirm_button_60: -6142738542797816876
+      shared_confirm_button_61: -256324887584472324
+      shared_confirm_button_62: -1186668231892778226
+      shared_confirm_button_63: -8685589569737342628
+      shared_confirm_button_64: -6534671462122115016
+      shared_confirm_button_65: 1695338034043519639
+      shared_confirm_button_66: 8601640181490913005
+      shared_confirm_button_67: 2234119369466966878
+      shared_confirm_button_68: 6867867790635240579
+      shared_confirm_button_69: -993097416169677972
+      shared_confirm_button_7: -1152824883335860008
+      shared_confirm_button_70: 812178612738847033
+      shared_confirm_button_71: -3679977380020230046
+      shared_confirm_button_72: -6769138916899849923
+      shared_confirm_button_73: -5636518519181970310
+      shared_confirm_button_74: 6011947281502976925
+      shared_confirm_button_75: -5885650979753305049
+      shared_confirm_button_76: 7743050902014622627
+      shared_confirm_button_77: -1976018212961836365
+      shared_confirm_button_78: 732313672884424243
+      shared_confirm_button_79: 3907046547166396517
+      shared_confirm_button_8: 4201192317190898723
+      shared_confirm_button_80: -7522285081636732897
+      shared_confirm_button_81: -3128381213448589687
+      shared_confirm_button_82: -3274023177442456581
+      shared_confirm_button_83: -6681540150950014149
+      shared_confirm_button_84: 7302833124109820910
+      shared_confirm_button_85: -3221223410196499105
+      shared_confirm_button_86: 4622256428377387999
+      shared_confirm_button_87: -4296018656314913566
+      shared_confirm_button_88: 1637880553368987531
+      shared_confirm_button_89: -7239524782622443992
+      shared_confirm_button_9: 3159271053262382284
+      shared_confirm_button_90: 8342742702497245738
+      shared_confirm_button_91: -6087150608373261052
+      shared_confirm_button_92: 4395407984480545319
+      shared_confirm_button_93: -8200127675408091387
+      shared_confirm_button_94: -1415888090300958078
+      shared_confirm_button_95: 7014594804498370129
+      shared_confirm_button_96: -7188322663326650935
+      shared_confirm_button_97: -3396739065491576713
+      shared_confirm_button_98: 1420657961148145835
+      shared_confirm_button_99: 3117097923255439169
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

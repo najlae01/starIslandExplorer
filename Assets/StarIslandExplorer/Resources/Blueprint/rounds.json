@@ -1,0 +1,26 @@
+{
+  "gameId": "star_island_explorer",
+  "title": "Star Island Explorer",
+  "targetGrade": "First Grade",
+  "itemsPerRound": 4,
+  "levels": [
+    {"id":"l1","name":"Luminous Sand Oasis","theme":"sand","difficulty":"BEGINNER","rounds":[
+      {"id":"l1_r1","round":1,"name":"Pearl Sound Stones","mechanic":"SEGMENTATION","items":4},
+      {"id":"l1_r2","round":2,"name":"Blended Treasure Chest","mechanic":"BLENDING","items":4},
+      {"id":"l1_r3","round":3,"name":"Last-Sound Shell","mechanic":"FINAL_SOUND","items":4},
+      {"id":"l1_r4","round":4,"name":"Star and Shape Path","mechanic":"RAPID_VISUAL","items":4}
+    ]},
+    {"id":"l2","name":"Whispering Flowers Valley","theme":"valley","difficulty":"INTERMEDIATE","rounds":[
+      {"id":"l2_r1","round":1,"name":"Flower Heart and Middle Sound","mechanic":"MEDIAL_SOUND","items":4},
+      {"id":"l2_r2","round":2,"name":"Picture Word Garden","mechanic":"REAL_WORD_PICTURE","items":4},
+      {"id":"l2_r3","round":3,"name":"Friendly Alien Sounds","mechanic":"PSEUDOWORD_AUDIO","items":4},
+      {"id":"l2_r4","round":4,"name":"Spelling Letter Train","mechanic":"SPELLING","items":4}
+    ]},
+    {"id":"l3","name":"Star Mountain and Lighthouse","theme":"mountain","difficulty":"ADVANCED","rounds":[
+      {"id":"l3_r1","round":1,"name":"Lighthouse Word Mirror","mechanic":"REAL_WORD_PICTURE","items":4},
+      {"id":"l3_r2","round":2,"name":"Close Star Echoes","mechanic":"PSEUDOWORD_AUDIO","items":4},
+      {"id":"l3_r3","round":3,"name":"Luminous Letter Bridge","mechanic":"SPELLING","items":4},
+      {"id":"l3_r4","round":4,"name":"Story Panels at the Lighthouse","mechanic":"SENTENCE_PICTURE","items":4}
+    ]}
+  ]
+}

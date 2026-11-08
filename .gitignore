@@ -1,0 +1,7 @@
+# Track only the Unity project itself; everything else in this folder is unrelated.
+/*
+!/.gitignore
+!/Assets/
+!/Packages/
+!/ProjectSettings/
+!/README.md

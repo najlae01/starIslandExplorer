@@ -1,0 +1,139 @@
+using System;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>
+/// Shared visual pieces for rounds that have their own mechanics but the same island UI language.
+/// Art, RTL text and hit targets stay separate. Coordinates are normalized to the full stage.
+/// </summary>
+public sealed class LayeredRoundLayout
+{
+    static readonly Color Ink = new Color(.31f, .18f, .08f);
+    static readonly Color Disabled = new Color(1f, 1f, 1f, .45f);
+    static Sprite compactConfirmSprite;
+
+    readonly RoundContext context;
+    readonly RectTransform stage;
+    readonly UiKit ui;
+
+    public LayeredRoundLayout(RoundContext context)
+    {
+        this.context = context;
+        stage = context.Stage;
+        ui = context.Ui;
+    }
+
+    public void Board(string name)
+    {
+        ui.Art(name, stage, "Art/shared_activity_board", new Vector2(.10f, .07f), new Vector2(.90f, .83f), false);
+    }
+
+    public void Sign(string name, string text, float minFont = 28f, float maxFont = 68f)
+    {
+        ui.Art(name, stage, "Art/shared_word_sign", new Vector2(.28f, .61f), new Vector2(.72f, .78f), false);
+        ui.ArabicFitText(text, stage, minFont, maxFont, Ink,
+            new Vector2(.34f, .645f), new Vector2(.66f, .745f));
+    }
+
+    public void WideSign(string name, string text)
+    {
+        ui.Art(name, stage, "Art/shared_word_sign", new Vector2(.18f, .60f), new Vector2(.82f, .79f), false);
+        ui.ArabicFitText(text, stage, 24, 55, Ink,
+            new Vector2(.24f, .645f), new Vector2(.76f, .745f));
+    }
+
+    public void PromptAudio(string name, Action onTap, Vector2 min, Vector2 max)
+    {
+        var button = ui.HitArea(name, stage, min, max, onTap);
+        ui.Art(name + "Art", button.transform, "Art/round7_option_replay_button",
+            new Vector2(.06f, .04f), new Vector2(.94f, .96f));
+    }
+
+    public RectTransform PictureOption(int index, string artResource, string pictureResource, Action onTap)
+    {
+        float center = .30f + index * .20f;
+        bool chest = artResource == "Art/round2_treasure_chest_option";
+        var min = chest ? new Vector2(center - .105f, .295f) : new Vector2(center - .075f, .275f);
+        var max = chest ? new Vector2(center + .105f, .605f) : new Vector2(center + .075f, .605f);
+        var art = ui.Art("ChoiceArt_" + index, stage, artResource, min, max);
+        if (!string.IsNullOrEmpty(pictureResource) && UiKit.LoadSprite(pictureResource) != null)
+            ui.Art("ApprovedPicture_" + index, stage, pictureResource,
+                new Vector2(center - .055f, .39f), new Vector2(center + .055f, .53f));
+        else
+        {
+            string[] numbers = { "١", "٢", "٣" };
+            if (chest)
+                ui.ArabicText("صورة " + numbers[index] + "\nمؤقتة", stage, 26,
+                    new Vector2(center - .065f, .37f), new Vector2(center + .065f, .47f)).color = Ink;
+            else
+            {
+                ui.ArabicFitText(numbers[index], stage, 30, 52, Ink,
+                    new Vector2(center - .045f, .415f), new Vector2(center + .045f, .505f));
+                ui.ArabicFitText("صورة مؤقتة", stage, 17, 25, Ink,
+                    new Vector2(center - .06f, .345f), new Vector2(center + .06f, .405f));
+            }
+        }
+        ui.HitArea("Choice_" + index, stage, min, max, onTap, art.transform);
+        return art.rectTransform;
+    }
+
+    public Button Confirm(ChoiceSelection selection, Action onConfirm,
+        Vector2? min = null, Vector2? max = null)
+    {
+        var confirm = ui.HitArea("ConfirmChoice", stage,
+            min ?? new Vector2(.35f, .105f), max ?? new Vector2(.65f, .285f), onConfirm);
+        confirm.interactable = false;
+        ui.Art("ConfirmArt", confirm.transform, CompactConfirmSprite(), Vector2.zero, Vector2.one, false);
+        var label = ui.ArabicFitText("تأكيد الاختيار", confirm.transform, 25, 43, Disabled,
+            new Vector2(.16f, .23f), new Vector2(.84f, .77f));
+        selection.Changed += _ => { confirm.interactable = true; label.color = Color.white; };
+        return confirm;
+    }
+
+    /// <summary>Temporary navigation for placeholder drag boards; never grades a spelling answer.</summary>
+    public Button ContinueWhenFilled(DragBoard board, Vector2 min, Vector2 max, Action onContinue)
+    {
+        var button = ui.HitArea("ContinueAfterSlots", stage, min, max, onContinue);
+        var art = ui.Art("ContinueArt", button.transform, CompactConfirmSprite(), Vector2.zero, Vector2.one, false);
+        var caption = ui.ArabicFitText("متابعة", button.transform, 24, 39, Color.white,
+            new Vector2(.18f, .20f), new Vector2(.82f, .80f));
+        void Refresh()
+        {
+            bool full = board.Slots.Count > 0;
+            foreach (var slot in board.Slots) full &= !slot.IsEmpty;
+            button.interactable = full;
+            art.color = full ? Color.white : Disabled;
+            caption.color = full ? Color.white : Disabled;
+        }
+        board.SlotChanged += Refresh;
+        Refresh();
+        return button;
+    }
+
+    static Sprite CompactConfirmSprite()
+    {
+        if (compactConfirmSprite != null) return compactConfirmSprite;
+        var texture = Resources.Load<Texture2D>("Art/shared_confirm_button");
+        if (texture == null) return null;
+        // The source art has broad transparent margins. Crop the sprite, preserving its pixels.
+        var rect = new Rect(texture.width * .02f, texture.height * .16f,
+            texture.width * .96f, texture.height * .78f);
+        compactConfirmSprite = Sprite.Create(texture, rect, new Vector2(.5f, .5f));
+        return compactConfirmSprite;
+    }
+
+    public void Select(ChoiceSelection selection, int index, RectTransform card)
+    {
+        if (selection.IsLocked) return;
+        selection.Select(index);
+        context.Hand?.PointAt(card);
+    }
+
+    public void Submit(ChoiceSelection selection, int optionCount)
+    {
+        if (!selection.TryLock(out int chosen)) return;
+        context.Hand?.Rest();
+        int key = context.Item.CorrectIndex(optionCount);
+        context.Host.SubmitAnswer(chosen, key < 0 ? (bool?)null : chosen == key);
+    }
+}

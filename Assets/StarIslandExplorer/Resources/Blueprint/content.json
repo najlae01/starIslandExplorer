@@ -1,0 +1,17 @@
+{
+  "contentStatus": "PLACEHOLDER",
+  "items": [
+    {"id":"l1_r1_i1","roundId":"l1_r1","status":"PLACEHOLDER"},{"id":"l1_r1_i2","roundId":"l1_r1","status":"PLACEHOLDER"},{"id":"l1_r1_i3","roundId":"l1_r1","status":"PLACEHOLDER"},{"id":"l1_r1_i4","roundId":"l1_r1","status":"PLACEHOLDER"},
+    {"id":"l1_r2_i1","roundId":"l1_r2","status":"PLACEHOLDER"},{"id":"l1_r2_i2","roundId":"l1_r2","status":"PLACEHOLDER"},{"id":"l1_r2_i3","roundId":"l1_r2","status":"PLACEHOLDER"},{"id":"l1_r2_i4","roundId":"l1_r2","status":"PLACEHOLDER"},
+    {"id":"l1_r3_i1","roundId":"l1_r3","status":"PLACEHOLDER"},{"id":"l1_r3_i2","roundId":"l1_r3","status":"PLACEHOLDER"},{"id":"l1_r3_i3","roundId":"l1_r3","status":"PLACEHOLDER"},{"id":"l1_r3_i4","roundId":"l1_r3","status":"PLACEHOLDER"},
+    {"id":"l1_r4_i1","roundId":"l1_r4","status":"PLACEHOLDER"},{"id":"l1_r4_i2","roundId":"l1_r4","status":"PLACEHOLDER"},{"id":"l1_r4_i3","roundId":"l1_r4","status":"PLACEHOLDER"},{"id":"l1_r4_i4","roundId":"l1_r4","status":"PLACEHOLDER"},
+    {"id":"l2_r1_i1","roundId":"l2_r1","status":"PLACEHOLDER"},{"id":"l2_r1_i2","roundId":"l2_r1","status":"PLACEHOLDER"},{"id":"l2_r1_i3","roundId":"l2_r1","status":"PLACEHOLDER"},{"id":"l2_r1_i4","roundId":"l2_r1","status":"PLACEHOLDER"},
+    {"id":"l2_r2_i1","roundId":"l2_r2","status":"PLACEHOLDER"},{"id":"l2_r2_i2","roundId":"l2_r2","status":"PLACEHOLDER"},{"id":"l2_r2_i3","roundId":"l2_r2","status":"PLACEHOLDER"},{"id":"l2_r2_i4","roundId":"l2_r2","status":"PLACEHOLDER"},
+    {"id":"l2_r3_i1","roundId":"l2_r3","status":"PLACEHOLDER"},{"id":"l2_r3_i2","roundId":"l2_r3","status":"PLACEHOLDER"},{"id":"l2_r3_i3","roundId":"l2_r3","status":"PLACEHOLDER"},{"id":"l2_r3_i4","roundId":"l2_r3","status":"PLACEHOLDER"},
+    {"id":"l2_r4_i1","roundId":"l2_r4","status":"PLACEHOLDER"},{"id":"l2_r4_i2","roundId":"l2_r4","status":"PLACEHOLDER"},{"id":"l2_r4_i3","roundId":"l2_r4","status":"PLACEHOLDER"},{"id":"l2_r4_i4","roundId":"l2_r4","status":"PLACEHOLDER"},
+    {"id":"l3_r1_i1","roundId":"l3_r1","status":"PLACEHOLDER"},{"id":"l3_r1_i2","roundId":"l3_r1","status":"PLACEHOLDER"},{"id":"l3_r1_i3","roundId":"l3_r1","status":"PLACEHOLDER"},{"id":"l3_r1_i4","roundId":"l3_r1","status":"PLACEHOLDER"},
+    {"id":"l3_r2_i1","roundId":"l3_r2","status":"PLACEHOLDER"},{"id":"l3_r2_i2","roundId":"l3_r2","status":"PLACEHOLDER"},{"id":"l3_r2_i3","roundId":"l3_r2","status":"PLACEHOLDER"},{"id":"l3_r2_i4","roundId":"l3_r2","status":"PLACEHOLDER"},
+    {"id":"l3_r3_i1","roundId":"l3_r3","status":"PLACEHOLDER"},{"id":"l3_r3_i2","roundId":"l3_r3","status":"PLACEHOLDER"},{"id":"l3_r3_i3","roundId":"l3_r3","status":"PLACEHOLDER"},{"id":"l3_r3_i4","roundId":"l3_r3","status":"PLACEHOLDER"},
+    {"id":"l3_r4_i1","roundId":"l3_r4","status":"PLACEHOLDER"},{"id":"l3_r4_i2","roundId":"l3_r4","status":"PLACEHOLDER"},{"id":"l3_r4_i3","roundId":"l3_r4","status":"PLACEHOLDER"},{"id":"l3_r4_i4","roundId":"l3_r4","status":"PLACEHOLDER"}
+  ]
+}
