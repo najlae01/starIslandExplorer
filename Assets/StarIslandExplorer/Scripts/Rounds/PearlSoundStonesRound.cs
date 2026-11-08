@@ -9,8 +9,13 @@ public sealed class PearlSoundStonesRound : RoundView
 {
     const int SlotCount = 3;
     const int PearlCount = 5;
-    static readonly Color FilledSlotTint = new Color(.22f, .62f, .82f, .22f);
-    static readonly Color UsedPearlTint = new Color(.5f, .45f, .4f, .6f);
+
+    // Measured from the art, normalized (x from left, y from bottom).
+    const float FirstPearlX = .2937f, PearlStepX = .1032f, PearlHalfWidth = .0526f, PearlMinY = .1052f, PearlMaxY = .2646f;
+    const float FirstSocketX = .712f, SocketStepX = .151f, SocketHalfWidth = .063f, SocketMinY = .357f, SocketMaxY = .581f;
+
+    // In the art's pixels for one crop (176 x 150): the pearl and the inside of its gold holder.
+    const float CropWidth = 176f, CropHeight = 150f, PearlRadius = 63f, PearlCenterFromTop = 73f;
 
     protected override void Build()
     {
@@ -19,47 +24,57 @@ public sealed class PearlSoundStonesRound : RoundView
         Ui.HitArea("Round1PlaySound", Stage, new Vector2(.20f, .40f), new Vector2(.31f, .60f),
             () => Host.PlayAudio(Item.IsApproved ? Item.Raw.audio : null, 0), squash: false);
 
+        // The blueprint shows the spoken word's picture with it, above the panel.
+        Ui.Art("Round1WordFrame", Stage, "Art/shared_picture_card", new Vector2(.43f, .70f), new Vector2(.57f, .87f));
+        string picture = Item.IsApproved ? Item.Raw.picture : null;
+        if (UiKit.LoadSprite(picture) != null)
+            Ui.Art("Round1WordPicture", Stage, picture, new Vector2(.46f, .73f), new Vector2(.54f, .84f));
+
         var board = new DragBoard(Ui, Ctx.Canvas);
         board.SlotFilled += (slot, token) => Host.RecordInteraction("pearl placed");
-        var advance = Ui.HitArea("Round1Continue", Stage,
-            new Vector2(.82f, .12f), new Vector2(.95f, .22f), () => Host.SubmitAnswer(-1, null));
-        Ui.Art("Round1ContinueArt", advance.transform, "Art/shared_confirm_button", Vector2.zero, Vector2.one, false);
-        var caption = Ui.ArabicFitText("متابعة", advance.transform, 16, 30, Color.white,
-            new Vector2(.12f, .16f), new Vector2(.88f, .84f));
-        advance.interactable = false;
-        caption.color = new Color(1f, 1f, 1f, .45f);
-        board.SlotChanged += () =>
-        {
-            bool filled = true;
-            foreach (var slot in board.Slots) filled &= !slot.IsEmpty;
-            advance.interactable = filled;
-            caption.color = filled ? Color.white : new Color(1f, 1f, 1f, .45f);
-        };
+        // A word has 2 or 3 sounds, so one pearl is enough to answer; the count is what is checked.
+        new LayeredRoundLayout(Ctx).ContinueWhenFilled(board, new Vector2(.82f, .12f), new Vector2(.95f, .22f),
+            () => Host.SubmitAnswer(-1, Item.CheckSoundCount(board.FilledCount)), 1);
         // Right to left: slot 0 is the rightmost.
         for (int i = 0; i < SlotCount; i++)
-            board.AddSlot("Round1SoundSlot_" + i, Stage, new Vector2(.67f - i * .15f, .36f), new Vector2(.79f - i * .15f, .65f), FilledSlotTint);
+        {
+            float center = FirstSocketX - i * SocketStepX;
+            board.AddSlot("Round1SoundSlot_" + i, Stage, new Vector2(center - SocketHalfWidth, SocketMinY), new Vector2(center + SocketHalfWidth, SocketMaxY));
+        }
 
         var tray = Resources.Load<Texture2D>("Art/round1_pearl_tray_layer");
         if (tray == null) return;
         var rects = new List<(Vector2 min, Vector2 max)>();
         for (int i = 0; i < PearlCount; i++)
         {
-            var min = new Vector2(.255f + i * .103f, .11f);
-            rects.Add((min, new Vector2(min.x + .09f, .26f)));
+            float center = FirstPearlX + i * PearlStepX;
+            rects.Add((new Vector2(center - PearlHalfWidth, PearlMinY), new Vector2(center + PearlHalfWidth, PearlMaxY)));
         }
-        var sprites = ArtCrop.RoundedPieces(tray, rects, .35f);
+        var sprites = ArtCrop.Pieces(tray, rects, "pearl", PearlMask);
 
         for (int i = 0; i < PearlCount; i++)
         {
             var (min, max) = rects[i];
-            var used = Ui.Art("Round1PearlUsed_" + i, Stage, sprites[i], min, max, false);
-            used.color = UsedPearlTint;
-            board.AddToken("Round1Pearl_" + i, Stage, sprites[i], min, max, token =>
+            var pearl = board.AddToken("Round1Pearl_" + i, Stage, sprites[i], min, max, token =>
             {
                 token.visibleAtRest = true;
                 token.tapToPlace = true;
-                token.restPlaceholder = used.gameObject;
+                token.canRemoveFromSlot = true;
             });
+            pearl.GetComponent<UnityEngine.UI.Image>().preserveAspect = true; // stays round in the larger socket
         }
+    }
+
+    // Keeps the pearl, the inside of its holder and the saturated gold petals; drops the pale stone.
+    static float PearlMask(float x, float y, int width, int height, Color color)
+    {
+        float px = (x / width - .5f) * CropWidth;
+        float py = (1f - y / height) * CropHeight;
+        float pearl = Mathf.Clamp01(PearlRadius + .5f - Mathf.Sqrt(px * px + (py - PearlCenterFromTop) * (py - PearlCenterFromTop)));
+        float holderX = px / 62f, holderY = (py - 100f) / 36f;
+        float holder = holderX * holderX + holderY * holderY < 1f ? 1f : 0f;
+        Color.RGBToHSV(color, out _, out float saturation, out _);
+        float gold = py > 60f ? Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.50f, .62f, saturation)) : 0f;
+        return Mathf.Max(pearl, Mathf.Max(holder, gold));
     }
 }

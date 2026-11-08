@@ -20,8 +20,8 @@ public sealed class RoundDefinition
 /// </summary>
 public static class RoundCatalog
 {
-    const string ValleyBackground = "Art/whispering_flowers_valley_background";
-    const string MountainBackground = "Art/star_mountain_lighthouse_background";
+    public const string ValleyBackground = "Art/whispering_flowers_valley_background";
+    public const string MountainBackground = "Art/star_mountain_lighthouse_background";
 
     static RoundPresentation At(string background) =>
         new RoundPresentation
@@ -49,7 +49,7 @@ public static class RoundCatalog
             Progress = ProgressStyle.Lighthouse,
             OwnsControls = true,
         }),
-        ["l2_r4"] = new RoundDefinition(() => new LetterTrainRound(), RoundPresentation.Composed),
+        ["l2_r4"] = new RoundDefinition(() => new LetterTrainRound(), At(ValleyBackground)),
 
         // Level 3: Star Mountain and the lighthouse
         ["l3_r1"] = new RoundDefinition(() => new LighthouseWordMirrorRound(), At(MountainBackground)),

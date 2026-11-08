@@ -1,7 +1,48 @@
-# Track only the Unity project itself; everything else in this folder is unrelated.
+# Star Island Explorer. Whitelist: only the Unity project itself goes to GitHub.
+# Everything else in this folder (Library, Temp, Logs, builds, reports, backups) stays local.
 /*
 !/.gitignore
 !/Assets/
 !/Packages/
 !/ProjectSettings/
 !/README.md
+
+# Old reference art the game no longer loads.
+/Assets/StarIslandExplorer/Resources/Art/approved_activity_composition.png*
+/Assets/StarIslandExplorer/Resources/Art/explorer_hand_compass.png*
+/Assets/StarIslandExplorer/Resources/Art/round4_shape_panel_layer.png*
+/Assets/StarIslandExplorer/Resources/Art/round4_star_shape_design.png*
+/Assets/StarIslandExplorer/Resources/Art/round7_alien_panel_layer.png*
+/Assets/StarIslandExplorer/Resources/Art/round7_friendly_alien_sounds_design.png*
+/Assets/StarIslandExplorer/Resources/Art/round7_revised_design_preview.png*
+/Assets/StarIslandExplorer/Resources/Art/round8_shell_ornaments_layer.png*
+/Assets/StarIslandExplorer/Resources/Art/round8_spelling_letter_train_background.png*
+/Assets/StarIslandExplorer/Resources/Art/round8_spelling_letter_train_design.png*
+
+# Windows font files that came with the Arabic text plugin (the game uses a ready-made font asset).
+/Assets/RTLTMPro/Fonts/*.ttf
+/Assets/RTLTMPro/Fonts/*.ttf.meta
+
+# Heavy or generated files that must never be pushed, wherever they appear.
+*.apk
+*.aab
+*.ipa
+*.exe
+*.unitypackage
+*.zip
+*.rar
+*.7z
+*.mp4
+*.mov
+*.avi
+*.psd
+*.tmp
+*.bak
+*.log
+.DS_Store
+Thumbs.db
+
+# Unity's automatic scene backups and the plugins' demo content; the game uses none of it.
+/Assets/_Recovery*
+/Assets/TextMesh Pro/Examples & Extras*
+/Assets/RTLTMPro/Scenes*

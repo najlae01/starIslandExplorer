@@ -10,6 +10,7 @@ public sealed class LayeredRoundLayout
 {
     static readonly Color Ink = new Color(.31f, .18f, .08f);
     static readonly Color Disabled = new Color(1f, 1f, 1f, .45f);
+    static readonly Color DisabledArt = new Color(.68f, .66f, .72f, .95f);
     static Sprite compactConfirmSprite;
 
     readonly RoundContext context;
@@ -49,19 +50,22 @@ public sealed class LayeredRoundLayout
             new Vector2(.06f, .04f), new Vector2(.94f, .96f));
     }
 
-    public RectTransform PictureOption(int index, string artResource, string pictureResource, Action onTap)
+    public RectTransform PictureOption(int index, int count, string artResource, string pictureResource, Action onTap)
     {
-        float center = .30f + index * .20f;
+        // Option 1 is on the right, matching reading direction.
+        float spacing = count > 3 ? .16f : .20f;
+        float center = .50f + (count - 1) * .5f * spacing - index * spacing;
         bool chest = artResource == "Art/round2_treasure_chest_option";
-        var min = chest ? new Vector2(center - .105f, .295f) : new Vector2(center - .075f, .275f);
-        var max = chest ? new Vector2(center + .105f, .605f) : new Vector2(center + .075f, .605f);
+        float chestHalf = count > 3 ? .08f : .105f;
+        var min = chest ? new Vector2(center - chestHalf, .295f) : new Vector2(center - .075f, .275f);
+        var max = chest ? new Vector2(center + chestHalf, .605f) : new Vector2(center + .075f, .605f);
         var art = ui.Art("ChoiceArt_" + index, stage, artResource, min, max);
         if (!string.IsNullOrEmpty(pictureResource) && UiKit.LoadSprite(pictureResource) != null)
             ui.Art("ApprovedPicture_" + index, stage, pictureResource,
                 new Vector2(center - .055f, .39f), new Vector2(center + .055f, .53f));
         else
         {
-            string[] numbers = { "١", "٢", "٣" };
+            string[] numbers = { "1", "2", "3", "4" };
             if (chest)
                 ui.ArabicText("صورة " + numbers[index] + "\nمؤقتة", stage, 26,
                     new Vector2(center - .065f, .37f), new Vector2(center + .065f, .47f)).color = Ink;
@@ -90,8 +94,8 @@ public sealed class LayeredRoundLayout
         return confirm;
     }
 
-    /// <summary>Temporary navigation for placeholder drag boards; never grades a spelling answer.</summary>
-    public Button ContinueWhenFilled(DragBoard board, Vector2 min, Vector2 max, Action onContinue)
+    /// <summary>The answer button for drag boards: enabled once <paramref name="required"/> slots are filled (default: all).</summary>
+    public Button ContinueWhenFilled(DragBoard board, Vector2 min, Vector2 max, Action onContinue, int required = -1)
     {
         var button = ui.HitArea("ContinueAfterSlots", stage, min, max, onContinue);
         var art = ui.Art("ContinueArt", button.transform, CompactConfirmSprite(), Vector2.zero, Vector2.one, false);
@@ -99,18 +103,18 @@ public sealed class LayeredRoundLayout
             new Vector2(.18f, .20f), new Vector2(.82f, .80f));
         void Refresh()
         {
-            bool full = board.Slots.Count > 0;
-            foreach (var slot in board.Slots) full &= !slot.IsEmpty;
+            int needed = required < 0 ? board.Slots.Count : required;
+            bool full = needed > 0 && board.FilledCount >= needed;
             button.interactable = full;
-            art.color = full ? Color.white : Disabled;
-            caption.color = full ? Color.white : Disabled;
+            art.color = full ? Color.white : DisabledArt; // stays readable against busy backgrounds
+            caption.color = full ? Color.white : new Color(1f, 1f, 1f, .7f);
         }
         board.SlotChanged += Refresh;
         Refresh();
         return button;
     }
 
-    static Sprite CompactConfirmSprite()
+    public static Sprite CompactConfirmSprite()
     {
         if (compactConfirmSprite != null) return compactConfirmSprite;
         var texture = Resources.Load<Texture2D>("Art/shared_confirm_button");
@@ -129,11 +133,13 @@ public sealed class LayeredRoundLayout
         context.Hand?.PointAt(card);
     }
 
-    public void Submit(ChoiceSelection selection, int optionCount)
+    /// <param name="onCorrect">Round-specific celebration, given the chosen option's index.</param>
+    public void Submit(ChoiceSelection selection, int optionCount, Action<int> onCorrect = null)
     {
         if (!selection.TryLock(out int chosen)) return;
         context.Hand?.Rest();
         int key = context.Item.CorrectIndex(optionCount);
+        if (key == chosen) onCorrect?.Invoke(chosen);
         context.Host.SubmitAnswer(chosen, key < 0 ? (bool?)null : chosen == key);
     }
 }

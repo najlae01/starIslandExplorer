@@ -53,6 +53,24 @@ public sealed class DragBoard
         return token;
     }
 
+    public int FilledCount
+    {
+        get
+        {
+            int filled = 0;
+            foreach (var slot in slots) if (slot != null && !slot.IsEmpty) filled++;
+            return filled;
+        }
+    }
+
+    /// <summary>The placed tokens' keys in slot order, skipping empty slots.</summary>
+    public List<string> PlacedKeys()
+    {
+        var keys = new List<string>();
+        foreach (var slot in slots) if (slot != null && !slot.IsEmpty) keys.Add(slot.Occupant.key);
+        return keys;
+    }
+
     public DropSlot SlotAt(Vector2 screenPosition, Camera eventCamera)
     {
         foreach (var slot in slots)

@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 /// <summary>
 /// Read-only view of one content.json item with the rules every round shares:
 /// what counts as approved, where option recordings live, and how the answer key is read.
@@ -10,12 +12,21 @@ public sealed class ItemContent
     public int Index { get; }
     public ContentItem Raw { get; }
 
-    public ItemContent(string id, int index, ContentItem raw)
+    /// <summary>Developer testing only: stand-in answers so the answer loop can run before real content exists.</summary>
+    readonly bool testKeys;
+
+    public ItemContent(string id, int index, ContentItem raw, bool testKeys = false)
     {
         Id = id;
         Index = index;
         Raw = raw;
+        this.testKeys = testKeys;
     }
+
+    bool UsesTestKey => testKeys && !IsApproved;
+
+    /// <summary>Written with each saved result, so test rows can never be mistaken for real ones.</summary>
+    public string ContentStatus => IsApproved ? Approved : UsesTestKey ? "TEST" : "PLACEHOLDER";
 
     /// <summary>Only approved items may be scored.</summary>
     public bool IsApproved => Raw != null && Raw.status == Approved;
@@ -41,10 +52,41 @@ public sealed class ItemContent
     /// </summary>
     public int CorrectIndex(int optionCount)
     {
+        if (UsesTestKey) return 0;
         if (!IsApproved || string.IsNullOrEmpty(Raw.correctChoice)) return -1;
         if (Raw.choices != null)
             for (int i = 0; i < Raw.choices.Length; i++)
                 if (Raw.choices[i] == Raw.correctChoice) return i;
         return int.TryParse(Raw.correctChoice, out var n) && n >= 1 && n <= optionCount ? n - 1 : -1;
+    }
+
+    /// <summary>The letter on tile <paramref name="index"/>, or null while the item has no approved tiles.</summary>
+    public string TileText(int index)
+    {
+        return IsApproved && Raw.choices != null && Raw.choices.Length > index ? Raw.choices[index] : null;
+    }
+
+    /// <summary>What a placed tile counts as: its letter, or its position while no letters are approved.</summary>
+    public string TileKey(int index) { return TileText(index) ?? index.ToString(); }
+
+    /// <summary>Segmentation: did the child place one marker per sound? "correctChoice" holds the sound count.</summary>
+    public bool? CheckSoundCount(int placed)
+    {
+        if (UsesTestKey) return placed == 3;
+        if (!IsApproved || !int.TryParse(Raw.correctChoice, out var sounds)) return null;
+        return placed == sounds;
+    }
+
+    /// <summary>Spelling: do the tiles, in slot order, spell "correctChoice"? Spaces in the key are ignored.</summary>
+    public bool? CheckSpelling(IReadOnlyList<string> placedKeys)
+    {
+        if (UsesTestKey)
+        {
+            for (int i = 0; i < placedKeys.Count; i++)
+                if (placedKeys[i] != i.ToString()) return false;
+            return true;
+        }
+        if (!IsApproved || string.IsNullOrEmpty(Raw.correctChoice)) return null;
+        return string.Concat(placedKeys).Replace(" ", "") == Raw.correctChoice.Replace(" ", "");
     }
 }

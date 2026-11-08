@@ -30,6 +30,8 @@ public class DragToken : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, 
     public bool tapToSelect;
     /// <summary>Shown at the rest spot while the piece is away, hiding the copy baked into the art.</summary>
     public GameObject restPlaceholder;
+    /// <summary>What this piece counts as when the answer is checked (a letter, for spelling).</summary>
+    public string key;
 
     static readonly Color DragTint = new Color(1f, .78f, .32f, 1f);
 

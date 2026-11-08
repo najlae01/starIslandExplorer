@@ -16,9 +16,6 @@ public sealed class GameShell
     static readonly Vector2 DefaultSimsimMin = new Vector2(.82f, .74f);
     static readonly Vector2 DefaultSimsimMax = new Vector2(.99f, .98f);
 
-    // The home screen keeps its menu inside this inset; rounds use the whole screen.
-    static readonly Vector2 HomeStageMin = new Vector2(.15f, .27f), HomeStageMax = new Vector2(.85f, .72f);
-
     public Canvas Canvas { get; }
     public RectTransform Stage { get; }
     public UiKit Ui { get; }
@@ -29,12 +26,19 @@ public sealed class GameShell
     readonly FillBar itemProgress;
     readonly GameObject replayButton;
     readonly TMP_Text status;
+    readonly GameObject pauseArt, pauseButton, explorerHand;
+    readonly CanvasGroup stageGroup;
+    readonly SimsimLife simsimLife;
+    readonly Action onPaused, onResumed, onHome;
     string backgroundResource;
     GameObject pausePanel;
 
-    public GameShell(UiKit ui, Action onReplay)
+    public GameShell(UiKit ui, Action onReplay, Action onPaused, Action onResumed, Action onHome)
     {
         Ui = ui;
+        this.onPaused = onPaused;
+        this.onResumed = onResumed;
+        this.onHome = onHome;
         Canvas = CreateCanvas();
         EnsureEventSystemAndListener();
         var root = Canvas.transform;
@@ -42,38 +46,46 @@ public sealed class GameShell
         // Drawing order matters: later siblings draw on top.
         background = ui.Layer("Background", root, DefaultBackground);
         backgroundResource = DefaultBackground;
-        ui.Art("PauseArt", root, "Art/shell_pause_button", new Vector2(.057f, .84f), new Vector2(.145f, .99f));
+        pauseArt = ui.Art("PauseArt", root, "Art/shell_pause_button", new Vector2(.057f, .84f), new Vector2(.145f, .99f)).gameObject;
         starProgress = ui.Art("StarProgressArt", root, "Art/round8_star_progress", new Vector2(.72f, .85f), new Vector2(.88f, .98f));
         speechPlaque = ui.Art("SimsimSpeechPlaqueArt", root, "Art/shell_simsim_speech_plaque", new Vector2(.815f, .62f), new Vector2(.99f, .76f));
         lighthouseBar = ui.Container("LighthouseProgressBar", root, new Vector2(.77f, .855f), new Vector2(.99f, .975f));
-        // Shows which item the child is on, never a score. Fills left to right, starting at the lighthouse badge.
+        // Fills as items are finished, right or wrong, so it is never a score. Starts at the lighthouse badge.
         itemProgress = FillBar.Create(ui, lighthouseBar, "Art/round7_lighthouse_progress_frame",
             new Vector2(.037f, .36f), new Vector2(.963f, .68f), new Color(.98f, .62f, .10f), Image.OriginHorizontal.Left);
         lighthouseBadge = ui.Art("LighthouseProgressBadgeArt", root, "Art/round7_lighthouse_badge", new Vector2(.73f, .84f), new Vector2(.81f, .985f));
         simsimGuide = ui.Art("SimsimGuide", root, "Art/simsim_guide", DefaultSimsimMin, DefaultSimsimMax, false);
+        simsimLife = simsimGuide.gameObject.AddComponent<SimsimLife>();
+        simsimLife.Init(simsimGuide, "Art/simsim_talking", "Art/simsim_happy");
 
         // Hidden debug line (round, item, events). Kept invisible on purpose.
         status = ui.ArabicText("", root, 20, new Vector2(.18f, .88f), new Vector2(.72f, .98f));
         status.color = Color.clear;
 
-        ui.HitArea("PauseButton", root, new Vector2(.057f, .84f), new Vector2(.145f, .99f), TogglePause, squash: false);
+        pauseButton = ui.HitArea("PauseButton", root, new Vector2(.057f, .84f), new Vector2(.145f, .99f), OpenPause, squash: false).gameObject;
         replayButton = ui.TextButton("إعادة", root, onReplay, new Color(.05f, .24f, .48f, .96f), new Vector2(.90f, .03f), new Vector2(.98f, .14f)).gameObject;
 
-        Stage = ui.Container("ActivityStage", root, HomeStageMin, HomeStageMax);
+        Stage = ui.Container("ActivityStage", root, Vector2.zero, Vector2.one);
+        stageGroup = Stage.gameObject.AddComponent<CanvasGroup>();
 
         var hand = ui.Art("ExplorerPointingHand", root, "Art/explorer_pointing_hand", Vector2.zero, new Vector2(.24f, .28f), false);
         hand.gameObject.AddComponent<ExplorerHandGuide>().Init(Canvas.transform as RectTransform, hand.rectTransform);
+        explorerHand = hand.gameObject;
 
         Apply(RoundPresentation.Default);
     }
 
-    /// <summary>Configure the shell for a round (or the home screen) and give rounds the whole screen.</summary>
+    /// <summary>Configure the shell for a round or a journey screen.</summary>
     public void Apply(RoundPresentation p)
     {
         SetBackground(p.Background);
         bool lighthouse = p.Progress == ProgressStyle.Lighthouse;
-        starProgress.gameObject.SetActive(!lighthouse);
-        speechPlaque.gameObject.SetActive(!lighthouse && p.ShowSimsimSpeechPlaque);
+        bool stars = p.Progress == ProgressStyle.Stars;
+        starProgress.gameObject.SetActive(stars);
+        speechPlaque.gameObject.SetActive(stars && p.ShowSimsimSpeechPlaque);
+        pauseArt.SetActive(p.ShowPause);
+        pauseButton.SetActive(p.ShowPause);
+        explorerHand.SetActive(p.ShowHand);
         lighthouseBar.gameObject.SetActive(lighthouse);
         lighthouseBadge.gameObject.SetActive(lighthouse);
         simsimGuide.gameObject.SetActive(p.ShowShellSimsim);
@@ -82,9 +94,6 @@ public sealed class GameShell
         replayButton.SetActive(!p.OwnsControls);
     }
 
-    public void UseRoundStage() { UiKit.Stretch(Stage); }
-    public void UseHomeStage() { UiKit.Place(Stage, HomeStageMin, HomeStageMax); }
-
     public void ClearStage()
     {
         for (int i = Stage.childCount - 1; i >= 0; i--)
@@ -92,9 +101,31 @@ public sealed class GameShell
         ExplorerHandGuide.Active?.Rest();
     }
 
+    /// <summary>While locked (Simsim is speaking), the round is dimmed and ignores taps. Pause still works.</summary>
+    public void SetStageLocked(bool locked)
+    {
+        stageGroup.alpha = locked ? .84f : 1f;
+        stageGroup.blocksRaycasts = !locked;
+    }
+
+    public void SimsimTalks(float seconds) { simsimLife.Talk(seconds); }
+
     public void SetStatus(string text) { status.text = text; }
 
-    public void SetItemProgress(int number, int total) { itemProgress.Show((float)number / total); }
+    public void SetItemProgress(int finished, int total) { itemProgress.Show((float)finished / total); }
+
+    public bool IsPaused => pausePanel != null && pausePanel.activeSelf;
+
+    /// <summary>Where a reward star lands, in normalized screen space.</summary>
+    public Vector2 ProgressTarget => lighthouseBar.gameObject.activeSelf ? new Vector2(.88f, .915f) : new Vector2(.80f, .915f);
+
+    /// <summary>Simsim hops with delight. Rounds that draw their own Simsim simply skip this.</summary>
+    public void CelebrateSimsim()
+    {
+        if (!simsimGuide.gameObject.activeInHierarchy) return;
+        simsimLife.Cheer(1.3f);
+        if (simsimGuide.GetComponent<HappyHop>() == null) simsimGuide.gameObject.AddComponent<HappyHop>();
+    }
 
     void SetBackground(string resource)
     {
@@ -106,13 +137,21 @@ public sealed class GameShell
         backgroundResource = resource;
     }
 
-    void TogglePause()
+    void OpenPause()
     {
-        if (pausePanel != null)
-        {
-            pausePanel.SetActive(!pausePanel.activeSelf);
-            return;
-        }
+        if (pausePanel == null) BuildPausePanel();
+        pausePanel.SetActive(true);
+        onPaused?.Invoke();
+    }
+
+    void ClosePause(Action then)
+    {
+        pausePanel.SetActive(false);
+        then?.Invoke();
+    }
+
+    void BuildPausePanel()
+    {
         var scrim = Ui.Fill("PauseScrim", Canvas.transform,
             new Color(.035f, .07f, .13f, .68f), Vector2.zero, Vector2.one);
         scrim.raycastTarget = true; // blocks activity taps while paused
@@ -120,16 +159,29 @@ public sealed class GameShell
         Ui.Art("PauseIslandBoard", scrim.transform, "Art/shared_pause_panel",
             new Vector2(.19f, .21f), new Vector2(.81f, .79f), false);
         var ink = new Color(.28f, .17f, .10f);
-        Ui.ArabicFitText("استراحة", scrim.transform, 36, 62, ink,
-            new Vector2(.36f, .59f), new Vector2(.64f, .70f));
-        Ui.ArabicFitText("هيا نكمل الرحلة", scrim.transform, 23, 36, ink,
-            new Vector2(.31f, .45f), new Vector2(.69f, .53f));
-        var resume = Ui.HitArea("ResumeJourney", scrim.transform,
-            new Vector2(.36f, .29f), new Vector2(.64f, .41f), () => pausePanel.SetActive(false));
-        Ui.Art("ResumeArt", resume.transform, "Art/shared_confirm_button",
-            Vector2.zero, Vector2.one, false);
-        Ui.ArabicFitText("متابعة", resume.transform, 24, 40, Color.white,
-            new Vector2(.20f, .24f), new Vector2(.80f, .76f));
+        Ui.ArabicFitText("استراحة قصيرة", scrim.transform, 36, 58, ink,
+            new Vector2(.34f, .59f), new Vector2(.66f, .70f));
+
+        PauseChoice(scrim.transform, "إكمال الرحلة", new Vector2(.61f, .50f), "Art/pause_icon_play", "play", new Color(.27f, .68f, .36f), ink, () => ClosePause(onResumed));
+        PauseChoice(scrim.transform, "استراحة", new Vector2(.39f, .50f), "Art/pause_icon_home", "home", new Color(.80f, .50f, .18f), ink, () => ClosePause(onHome));
+    }
+
+    void PauseChoice(Transform parent, string label, Vector2 center, string art, string shape, Color color, Color ink, Action onTap)
+    {
+        var half = new Vector2(.06f, .095f);
+        var button = Ui.HitArea("PauseChoice", parent, center - half, center + half, onTap);
+        var icon = UiKit.LoadSprite(art);
+        if (icon != null)
+        {
+            Ui.Art("PauseChoiceIcon", button.transform, icon, Vector2.zero, Vector2.one);
+        }
+        else
+        {
+            Ui.Art("PauseChoiceDisc", button.transform, ShapeSprites.ForToken("circle"), Vector2.zero, Vector2.one).color = new Color(1f, .95f, .8f);
+            var drawn = Ui.Art("PauseChoiceIcon", button.transform, ShapeSprites.ForToken(shape), new Vector2(.24f, .24f), new Vector2(.76f, .76f));
+            drawn.color = color;
+        }
+        Ui.ArabicFitText(label, parent, 20, 32, ink, new Vector2(center.x - .10f, center.y - .175f), new Vector2(center.x + .10f, center.y - .105f));
     }
 
     static Canvas CreateCanvas()

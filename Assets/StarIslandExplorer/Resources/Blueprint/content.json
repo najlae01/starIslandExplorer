@@ -1,17 +1,64 @@
 {
-  "contentStatus": "PLACEHOLDER",
+  "contentStatus": "EXPERT_REVIEWED_2026-11-08",
   "items": [
-    {"id":"l1_r1_i1","roundId":"l1_r1","status":"PLACEHOLDER"},{"id":"l1_r1_i2","roundId":"l1_r1","status":"PLACEHOLDER"},{"id":"l1_r1_i3","roundId":"l1_r1","status":"PLACEHOLDER"},{"id":"l1_r1_i4","roundId":"l1_r1","status":"PLACEHOLDER"},
-    {"id":"l1_r2_i1","roundId":"l1_r2","status":"PLACEHOLDER"},{"id":"l1_r2_i2","roundId":"l1_r2","status":"PLACEHOLDER"},{"id":"l1_r2_i3","roundId":"l1_r2","status":"PLACEHOLDER"},{"id":"l1_r2_i4","roundId":"l1_r2","status":"PLACEHOLDER"},
-    {"id":"l1_r3_i1","roundId":"l1_r3","status":"PLACEHOLDER"},{"id":"l1_r3_i2","roundId":"l1_r3","status":"PLACEHOLDER"},{"id":"l1_r3_i3","roundId":"l1_r3","status":"PLACEHOLDER"},{"id":"l1_r3_i4","roundId":"l1_r3","status":"PLACEHOLDER"},
-    {"id":"l1_r4_i1","roundId":"l1_r4","status":"PLACEHOLDER"},{"id":"l1_r4_i2","roundId":"l1_r4","status":"PLACEHOLDER"},{"id":"l1_r4_i3","roundId":"l1_r4","status":"PLACEHOLDER"},{"id":"l1_r4_i4","roundId":"l1_r4","status":"PLACEHOLDER"},
-    {"id":"l2_r1_i1","roundId":"l2_r1","status":"PLACEHOLDER"},{"id":"l2_r1_i2","roundId":"l2_r1","status":"PLACEHOLDER"},{"id":"l2_r1_i3","roundId":"l2_r1","status":"PLACEHOLDER"},{"id":"l2_r1_i4","roundId":"l2_r1","status":"PLACEHOLDER"},
-    {"id":"l2_r2_i1","roundId":"l2_r2","status":"PLACEHOLDER"},{"id":"l2_r2_i2","roundId":"l2_r2","status":"PLACEHOLDER"},{"id":"l2_r2_i3","roundId":"l2_r2","status":"PLACEHOLDER"},{"id":"l2_r2_i4","roundId":"l2_r2","status":"PLACEHOLDER"},
-    {"id":"l2_r3_i1","roundId":"l2_r3","status":"PLACEHOLDER"},{"id":"l2_r3_i2","roundId":"l2_r3","status":"PLACEHOLDER"},{"id":"l2_r3_i3","roundId":"l2_r3","status":"PLACEHOLDER"},{"id":"l2_r3_i4","roundId":"l2_r3","status":"PLACEHOLDER"},
-    {"id":"l2_r4_i1","roundId":"l2_r4","status":"PLACEHOLDER"},{"id":"l2_r4_i2","roundId":"l2_r4","status":"PLACEHOLDER"},{"id":"l2_r4_i3","roundId":"l2_r4","status":"PLACEHOLDER"},{"id":"l2_r4_i4","roundId":"l2_r4","status":"PLACEHOLDER"},
-    {"id":"l3_r1_i1","roundId":"l3_r1","status":"PLACEHOLDER"},{"id":"l3_r1_i2","roundId":"l3_r1","status":"PLACEHOLDER"},{"id":"l3_r1_i3","roundId":"l3_r1","status":"PLACEHOLDER"},{"id":"l3_r1_i4","roundId":"l3_r1","status":"PLACEHOLDER"},
-    {"id":"l3_r2_i1","roundId":"l3_r2","status":"PLACEHOLDER"},{"id":"l3_r2_i2","roundId":"l3_r2","status":"PLACEHOLDER"},{"id":"l3_r2_i3","roundId":"l3_r2","status":"PLACEHOLDER"},{"id":"l3_r2_i4","roundId":"l3_r2","status":"PLACEHOLDER"},
-    {"id":"l3_r3_i1","roundId":"l3_r3","status":"PLACEHOLDER"},{"id":"l3_r3_i2","roundId":"l3_r3","status":"PLACEHOLDER"},{"id":"l3_r3_i3","roundId":"l3_r3","status":"PLACEHOLDER"},{"id":"l3_r3_i4","roundId":"l3_r3","status":"PLACEHOLDER"},
-    {"id":"l3_r4_i1","roundId":"l3_r4","status":"PLACEHOLDER"},{"id":"l3_r4_i2","roundId":"l3_r4","status":"PLACEHOLDER"},{"id":"l3_r4_i3","roundId":"l3_r4","status":"PLACEHOLDER"},{"id":"l3_r4_i4","roundId":"l3_r4","status":"PLACEHOLDER"}
+    {"id":"l1_r1_i1","roundId":"l1_r1","status":"APPROVED","text":"دَارٌ","audio":"Audio/Items/l1_r1_i1","picture":"Pictures/dar_home","segments":["دَا","رٌ"],"correctChoice":"2"},
+    {"id":"l1_r1_i2","roundId":"l1_r1","status":"APPROVED","text":"فَمٌ","audio":"Audio/Items/l1_r1_i2","picture":"Pictures/mouth","segments":["فَ","مٌ"],"correctChoice":"2"},
+    {"id":"l1_r1_i3","roundId":"l1_r1","status":"APPROVED","text":"قَلَمٌ","audio":"Audio/Items/l1_r1_i3","picture":"Pictures/pen","segments":["قَ","لَ","مٌ"],"correctChoice":"3"},
+    {"id":"l1_r1_i4","roundId":"l1_r1","status":"APPROVED","text":"جَمَلٌ","audio":"Audio/Items/l1_r1_i4","picture":"Pictures/camel","segments":["جَ","مَ","لٌ"],"correctChoice":"3"},
+
+    {"id":"l1_r2_i1","roundId":"l1_r2","status":"APPROVED","text":"دُبّ","audio":"Audio/Items/l1_r2_i1","segments":["دُ","بّ"],"choices":["Pictures/bear","Pictures/eye","Pictures/elephant","Pictures/moon"],"optionNotes":["دُبّ","عَيْن","فِيل","قَمَر"],"correctChoice":"1"},
+    {"id":"l1_r2_i2","roundId":"l1_r2","status":"APPROVED","text":"فَم","audio":"Audio/Items/l1_r2_i2","segments":["فَ","مْ"],"choices":["Pictures/house","Pictures/mouth","Pictures/dog","Pictures/star"],"optionNotes":["بَيْت","فَم","كَلْب","نَجْم"],"correctChoice":"2"},
+    {"id":"l1_r2_i3","roundId":"l1_r2","status":"APPROVED","text":"قَلَم","audio":"Audio/Items/l1_r2_i3","segments":["قَ","لَ","مْ"],"choices":["Pictures/whale","Pictures/bed","Pictures/pen","Pictures/dar_home"],"optionNotes":["حُوت","سَرِير","قَلَم","دَار"],"correctChoice":"3"},
+    {"id":"l1_r2_i4","roundId":"l1_r2","status":"APPROVED","text":"جَمَل","audio":"Audio/Items/l1_r2_i4","segments":["جَ","مَ","لْ"],"choices":["Pictures/berries","Pictures/feather","Pictures/eggs","Pictures/camel"],"optionNotes":["تُوت","رِيش","بَيْض","جَمَل"],"correctChoice":"4"},
+
+    {"id":"l1_r3_i1","roundId":"l1_r3","status":"APPROVED","text":"قَلَمْ","audio":"Audio/Items/l1_r3_i1","picture":"Pictures/pen","choices":["مْ","خْ","كْ"],"correctChoice":"1"},
+    {"id":"l1_r3_i2","roundId":"l1_r3","status":"APPROVED","text":"عِنَبْ","audio":"Audio/Items/l1_r3_i2","picture":"Pictures/grapes","choices":["حْ","بْ","قْ"],"correctChoice":"2"},
+    {"id":"l1_r3_i3","roundId":"l1_r3","status":"APPROVED","text":"جَمَلْ","audio":"Audio/Items/l1_r3_i3","picture":"Pictures/camel","choices":["هْ","فْ","لْ"],"correctChoice":"3"},
+    {"id":"l1_r3_i4","roundId":"l1_r3","status":"APPROVED","text":"سَمَكْ","audio":"Audio/Items/l1_r3_i4","picture":"Pictures/fish","choices":["كْ","مْ","خْ"],"correctChoice":"1"},
+
+    {"id":"l1_r4_i1","roundId":"l1_r4","status":"APPROVED","text":"star_yellow","choices":["star_yellow","square_blue","circle_red","star_yellow","triangle_purple","star_yellow"]},
+    {"id":"l1_r4_i2","roundId":"l1_r4","status":"APPROVED","text":"circle_red","choices":["circle_blue","circle_red","circle_yellow","circle_red","circle_green","circle_red"]},
+    {"id":"l1_r4_i3","roundId":"l1_r4","status":"APPROVED","text":"circle_red","choices":["circle_red","triangle_purple","circle_red","square_blue","circle_red","star_yellow"]},
+    {"id":"l1_r4_i4","roundId":"l1_r4","status":"APPROVED","text":"circle_blue","choices":["circle_yellow","circle_blue","circle_red","circle_blue","circle_green","circle_blue"]},
+
+    {"id":"l2_r1_i1","roundId":"l2_r1","status":"APPROVED","text":"جَمَلٌ","audio":"Audio/Items/l2_r1_i1","picture":"Pictures/camel","choices":["مَ","نَ","بَ"],"correctChoice":"1"},
+    {"id":"l2_r1_i2","roundId":"l2_r1","status":"APPROVED","text":"أَسَدٌ","audio":"Audio/Items/l2_r1_i2","picture":"Pictures/lion","choices":["صَ","سَ","زَ"],"correctChoice":"2"},
+    {"id":"l2_r1_i3","roundId":"l2_r1","status":"APPROVED","text":"عِنَبٌ","audio":"Audio/Items/l2_r1_i3","picture":"Pictures/grapes","choices":["مَ","لَ","نَ"],"correctChoice":"3"},
+    {"id":"l2_r1_i4","roundId":"l2_r1","status":"APPROVED","text":"قَلَمٌ","audio":"Audio/Items/l2_r1_i4","picture":"Pictures/pen","choices":["رَ","لَ","نَ"],"correctChoice":"2"},
+
+    {"id":"l2_r2_i1","roundId":"l2_r2","status":"APPROVED","text":"قَلَمٌ","choices":["Pictures/pen","Pictures/tree","Pictures/car"],"optionNotes":["صُورَةُ قَلَمٍ","صُورَةُ شَجَرَةٍ","صُورَةُ سَيَّارَةٍ"],"correctChoice":"1"},
+    {"id":"l2_r2_i2","roundId":"l2_r2","status":"APPROVED","text":"بَيْتٌ","choices":["Pictures/flower","Pictures/house","Pictures/train"],"optionNotes":["صُورَةُ زَهْرَةٍ","صُورَةُ بَيْتٍ","صُورَةُ قِطَارٍ"],"correctChoice":"2"},
+    {"id":"l2_r2_i3","roundId":"l2_r2","status":"APPROVED","text":"جَمَلٌ","choices":["Pictures/fish","Pictures/airplane","Pictures/camel"],"optionNotes":["صُورَةُ سَمَكَةٍ","صُورَةُ طَائِرَةٍ","صُورَةُ جَمَلٍ"],"correctChoice":"3"},
+    {"id":"l2_r2_i4","roundId":"l2_r2","status":"APPROVED","text":"عِنَبٌ","choices":["Pictures/grapes","Pictures/ball","Pictures/bag"],"optionNotes":["صُورَةُ عِنَبٍ","صُورَةُ كُرَةٍ","صُورَةُ حَقِيبَةٍ"],"correctChoice":"1"},
+
+    {"id":"l2_r3_i1","roundId":"l2_r3","status":"APPROVED","text":"دَزَمَ","optionNotes":["دَزَمَ","دَزَفَ","دُزَمَ"],"correctChoice":"1"},
+    {"id":"l2_r3_i2","roundId":"l2_r3","status":"APPROVED","text":"شَكَبَ","optionNotes":["شَكَمَ","شَكَبَ","شَكِبَ"],"correctChoice":"2"},
+    {"id":"l2_r3_i3","roundId":"l2_r3","status":"APPROVED","text":"قَفَثَ","optionNotes":["قُفَثَ","قَفَسَ","قَفَثَ"],"correctChoice":"3"},
+    {"id":"l2_r3_i4","roundId":"l2_r3","status":"APPROVED","text":"لَفَجَ","optionNotes":["لَفَدَ","لَفَجَ","لَفِجَ"],"correctChoice":"2"},
+
+    {"id":"l2_r4_i1","roundId":"l2_r4","status":"APPROVED","text":"قَلَمٌ","audio":"Audio/Items/l2_r4_i1","choices":["قَ","سَ","لَ","مٌ","دَ"],"correctChoice":"قَلَمٌ"},
+    {"id":"l2_r4_i2","roundId":"l2_r4","status":"APPROVED","text":"عَسَلٌ","audio":"Audio/Items/l2_r4_i2","choices":["عَ","بَ","سَ","كَ","لٌ"],"correctChoice":"عَسَلٌ"},
+    {"id":"l2_r4_i3","roundId":"l2_r4","status":"APPROVED","text":"كَتَبَ","audio":"Audio/Items/l2_r4_i3","choices":["كَ","رَ","تَ","صَ","بَ"],"correctChoice":"كَتَبَ"},
+    {"id":"l2_r4_i4","roundId":"l2_r4","status":"APPROVED","text":"لَبَنٌ","audio":"Audio/Items/l2_r4_i4","choices":["لَ","شَ","بَ","حَ","نٌ"],"correctChoice":"لَبَنٌ"},
+
+    {"id":"l3_r1_i1","roundId":"l3_r1","status":"APPROVED","text":"حِصَانٌ","choices":["Pictures/horse","Pictures/donkey","Pictures/tongue"],"optionNotes":["صُورَةُ حِصَانٍ","صُورَةُ حِمَارٍ","صُورَةُ لِسَانٍ"],"correctChoice":"1"},
+    {"id":"l3_r1_i2","roundId":"l3_r1","status":"APPROVED","text":"مَسْجِدٌ","choices":["Pictures/swimming_pool","Pictures/mosque","Pictures/factory"],"optionNotes":["صُورَةُ مَسْبَحٍ","صُورَةُ مَسْجِدٍ","صُورَةُ مَصْنَعٍ"],"correctChoice":"2"},
+    {"id":"l3_r1_i3","roundId":"l3_r1","status":"APPROVED","text":"عَصِيرٌ","choices":["Pictures/bed","Pictures/glass_of_milk","Pictures/glass_of_juice"],"optionNotes":["صُورَةُ سَرِيرٍ","صُورَةُ كَأْسِ حَلِيبٍ","صُورَةُ كَأْسِ عَصِيرٍ"],"correctChoice":"3"},
+    {"id":"l3_r1_i4","roundId":"l3_r1","status":"APPROVED","text":"مِفْتَاحٌ","choices":["Pictures/lamp","Pictures/key","Pictures/apple"],"optionNotes":["صُورَةُ مِصْبَاحٍ","صُورَةُ مِفْتَاحٍ","صُورَةُ تُفَّاحٍ"],"correctChoice":"2"},
+
+    {"id":"l3_r2_i1","roundId":"l3_r2","status":"APPROVED","text":"طَغِيفٌ","optionNotes":["طَغِيفٌ","تَغِيفٌ","ضَغِيفٌ"],"correctChoice":"1"},
+    {"id":"l3_r2_i2","roundId":"l3_r2","status":"APPROVED","text":"صَتِيمٌ","optionNotes":["سَتِيمٌ","صَتِيمٌ","زَتِيمٌ"],"correctChoice":"2"},
+    {"id":"l3_r2_i3","roundId":"l3_r2","status":"APPROVED","text":"ضَخِيفٌ","optionNotes":["دَخِيفٌ","ظَخِيفٌ","ضَخِيفٌ"],"correctChoice":"3"},
+    {"id":"l3_r2_i4","roundId":"l3_r2","status":"APPROVED","text":"شَطِيقٌ","optionNotes":["شَتِيقٌ","شَطِيقٌ","شَطِيكٌ"],"correctChoice":"2"},
+
+    {"id":"l3_r3_i1","roundId":"l3_r3","status":"APPROVED","text":"كِتَابٌ","audio":"Audio/Items/l3_r3_i1","choices":["ك","ت","ا","ب","ق","ط"],"correctChoice":"كتاب"},
+    {"id":"l3_r3_i2","roundId":"l3_r3","status":"APPROVED","text":"سَحَابٌ","audio":"Audio/Items/l3_r3_i2","choices":["س","ح","ا","ب","ص","ه"],"correctChoice":"سحاب"},
+    {"id":"l3_r3_i3","roundId":"l3_r3","status":"APPROVED","text":"مَسْجِدٌ","audio":"Audio/Items/l3_r3_i3","choices":["م","س","ج","د","ص","ت"],"correctChoice":"مسجد"},
+    {"id":"l3_r3_i4","roundId":"l3_r3","status":"APPROVED","text":"زُهُورٌ","audio":"Audio/Items/l3_r3_i4","choices":["ز","ه","و","ر","ذ","ح"],"correctChoice":"زهور"},
+
+    {"id":"l3_r4_i1","roundId":"l3_r4","status":"APPROVED","text":"يَشْرَبُ فَادِي الْحَلِيبَ الطَّازَجَ.","choices":["Pictures/scene_l3_r4_i1_option1","Pictures/scene_l3_r4_i1_option2","Pictures/scene_l3_r4_i1_option3"],"optionNotes":["صُورَةُ وَلَدٍ يَأْكُلُ قِطْعَةً مِنَ الْخُبْزِ.","صُورَةُ وَلَدٍ يَشْرَبُ كُوبًا مِنَ الْحَلِيبِ.","صُورَةُ وَلَدٍ يَسْكُبُ الْحَلِيبَ فِي الْإِنَاءِ."],"correctChoice":"2"},
+    {"id":"l3_r4_i2","roundId":"l3_r4","status":"APPROVED","text":"تَلْعَبُ سَارَةُ بِالْكُرَةِ الصَّفْرَاءِ.","choices":["Pictures/scene_l3_r4_i2_option1","Pictures/scene_l3_r4_i2_option2","Pictures/scene_l3_r4_i2_option3"],"optionNotes":["صُورَةُ بِنْتٍ تَرْسُمُ كُرَةً صَفْرَاءَ عَلَى وَرَقَةٍ.","صُورَةُ بِنْتٍ تُمْسِكُ دُمْيَةً صَغِيرَةً وَتَبْتَسِمُ.","صُورَةُ بِنْتٍ تَلْعَبُ بِكُرَةٍ صَفْرَاءَ فِي السَّاحَةِ."],"correctChoice":"3"},
+    {"id":"l3_r4_i3","roundId":"l3_r4","status":"APPROVED","text":"يَقْرَأُ بَاسِمٌ كِتَابًا جَمِيلًا.","choices":["Pictures/scene_l3_r4_i3_option1","Pictures/scene_l3_r4_i3_option2","Pictures/scene_l3_r4_i3_option3"],"optionNotes":["صُورَةُ وَلَدٍ يَجْلِسُ وَيَقْرَأُ فِي كِتَابٍ مَفْتُوحٍ.","صُورَةُ وَلَدٍ يَكْتُبُ بِقَلَمِ الرَّصَاصِ فِي الدَّفْتَرِ.","صُورَةُ وَلَدٍ يَضَعُ الْكُتُبَ دَاخِلَ الْحَقِيبَةِ الْمَدْرَسِيَّةِ."],"correctChoice":"1"},
+    {"id":"l3_r4_i4","roundId":"l3_r4","status":"APPROVED","text":"تَطِيرُ الْعَصَافِيرُ فَوْقَ الشَّجَرَةِ.","choices":["Pictures/scene_l3_r4_i4_option1","Pictures/scene_l3_r4_i4_option2","Pictures/scene_l3_r4_i4_option3"],"optionNotes":["صُورَةُ عَصَافِيرَ تَقِفُ هَادِئَةً عَلَى غُصْنِ الشَّجَرَةِ.","صُورَةُ عَصَافِيرَ تَطِيرُ مُرْتَفِعَةً فَوْقَ الشَّجَرَةِ.","صُورَةُ قِطَّةٍ صَغِيرَةٍ تَنَامُ تَحْتَ الشَّجَرَةِ."],"correctChoice":"2"}
   ]
 }

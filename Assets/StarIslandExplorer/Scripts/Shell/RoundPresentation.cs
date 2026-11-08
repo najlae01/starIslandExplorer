@@ -7,6 +7,8 @@ public enum ProgressStyle
     Stars,
     /// <summary>Lighthouse badge and a text-free bar that fills item by item.</summary>
     Lighthouse,
+    /// <summary>Nothing, for the screens between rounds.</summary>
+    None,
 }
 
 /// <summary>
@@ -34,6 +36,25 @@ public sealed class RoundPresentation
     /// generic "Continue" and "Replay" buttons.
     /// </summary>
     public bool OwnsControls;
+
+    public bool ShowPause = true;
+
+    /// <summary>The explorer hand belongs to the assessment screens, per the blueprint.</summary>
+    public bool ShowHand = true;
+
+    /// <summary>The story, map and reward screens: a background and Simsim, with no progress bar or pause.</summary>
+    public static RoundPresentation ForScreen(string background, bool showSimsim = true) => new RoundPresentation
+    {
+        Background = background,
+        ShowShellSimsim = showSimsim,
+        Progress = ProgressStyle.None,
+        OwnsControls = true,
+        ShowPause = false,
+        ShowHand = false,
+        ShowSimsimSpeechPlaque = false,
+        SimsimMin = new Vector2(.86f, .72f),
+        SimsimMax = new Vector2(.99f, .97f),
+    };
 
     public static RoundPresentation Default => new RoundPresentation();
     public static RoundPresentation Composed => new RoundPresentation { OwnsControls = true };

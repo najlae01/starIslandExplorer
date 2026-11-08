@@ -4,13 +4,28 @@ The whole UI is built in code at runtime. The scene contains only `StarIslandExp
 
 | Folder | What lives there |
 | --- | --- |
-| `StarIslandExplorerController.cs` | Game flow: home screen, show round, next item. Implements `IRoundHost`. Never names a specific round. |
+| `StarIslandExplorerController.cs` | Game flow: journey screens, show round, answer loop, next item. Implements `IRoundHost`. Never names a specific round. |
 | `Rounds/` | `RoundCatalog` (the **only** place round ids appear), `RoundView` base class, one file per round screen. |
-| `Shell/` | `GameShell` (background, pause, progress, Simsim, stage), `RoundPresentation` (how the shell looks for a round), `ExplorerHandGuide` (the pointing hand). |
-| `UI/` | `UiKit` (every image, touch area and text is made here), `ArtCrop` (cut rounded pieces out of art), `PressSquash`, `GentlePulse`. |
+| `Shell/` | `GameShell` (background, pause, progress, Simsim, stage), `RoundPresentation` (how the shell looks for a round), `JourneyScreens` (code, story, map, rewards, ending), `AnswerFeedback`, `ExplorerHandGuide` (the pointing hand). |
+| `UI/` | `UiKit` (every image, touch area and text is made here), `ArtCrop` (cut rounded pieces out of art), `PressSquash`, `GentlePulse`, `FillBar`, `GentleTimer`, `RoundEffects`, `ShapeSprites`, `SimsimLife`. |
 | `Interaction/` | `DragBoard` + `DragToken` + `DropSlot` (drag into slots), `ChoiceSelection` (pick one, then confirm). |
 | `Data/` | `rounds.json` / `content.json` models, and `ItemContent` (approval, option audio paths, answer key). |
-| `Audio/` | `VoicePlayer` (approved recordings, or a placeholder tone while one is missing). |
+| `Audio/` | `VoicePlayer` (approved recordings, or a placeholder tone while one is missing; chimes; Simsim's lines), `MusicPlayer`. |
+| `Assessment/` | `ItemAttempt` (tries, time, listens for one item), `ResultsLog` (one CSV per session in `persistentDataPath/results`). |
+
+## Game flow
+
+With `startLevelIndex` at -1 the game runs: child code, story, map, level start, rounds, level reward, map, and the ending.
+Setting it to 0 or above jumps straight into that round for testing. Screens live in `Shell/JourneyScreens`, and any art file
+they name is optional until it exists. Each new item locks the stage while Simsim's instruction (first item only) and the
+item's audio play. Pausing stops the audio, and resuming replays the instruction.
+
+## Answer loop
+
+Every round ends an item the same way: `Host.SubmitAnswer(chosen, correct)`. The controller does the rest. `false` shows
+encouragement and rebuilds the item for another try (3 tries at most); `true` or `null` shows praise and a star, then moves on.
+Rounds never handle retries, feedback or saving. Items marked `APPROVED` in `content.json` are scored with their real answer keys.
+**Test Answer Loop** on the controller only affects items without approved content.
 
 ## Adding or replacing a round screen
 

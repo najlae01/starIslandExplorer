@@ -9,7 +9,14 @@ public interface IRoundHost
     void PlayPlaceholderAudio(int index);
     /// <summary>Logs an interaction on a placeholder or not-yet-scored round.</summary>
     void RecordInteraction(string what);
-    /// <summary>Records the item's single answer and moves on. <paramref name="correct"/> is null while no approved key exists.</summary>
+    /// <summary>Counts a mistaken tap that does not end the item (saved with its result).</summary>
+    void RecordWrongTap();
+    /// <summary>True while the child can act: not paused, not listening, not watching feedback.</summary>
+    bool TimeRunning { get; }
+    /// <summary>
+    /// Submits one try. False rebuilds the item for another try until tries run out; true or null
+    /// (no approved key exists) finishes it. Rounds never handle retries themselves.
+    /// </summary>
     void SubmitAnswer(int chosenIndex, bool? correct);
 }
 
@@ -44,6 +51,9 @@ public abstract class RoundView
     }
 
     protected abstract void Build();
+
+    /// <summary>A calm visual timer for the timed reading rounds. It never ends the item.</summary>
+    protected void ShowGentleTimer() { GentleTimer.Create(Ui, Stage, () => Host.TimeRunning); }
 
     // ---- Shared building blocks for placeholder screens ----
 

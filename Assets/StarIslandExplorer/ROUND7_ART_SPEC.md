@@ -14,7 +14,7 @@ The [revised design preview](Resources/Art/round7_revised_design_preview.png) is
 
 The large speaker at the left of the plaque is for Simsim's **instruction only**. It must not play the target pronunciation. Each small speaker badge plays its own creature's recording. Tapping the larger creature/card area selects that option without submitting it. The separate confirmation control follows the interaction previously agreed with the user; its lettering must be drawn with RTLTMPro in Unity.
 
-The word plaque is deliberately blank art. Render the approved, fully vowelled Arabic pseudoword with RTLTMPro on top of it. Do not bake assessment text into a PNG. The four pseudowords, twelve recordings, answer mappings, instruction recording, timing, and scoring are not supplied; all content remains `PLACEHOLDER`. The explorer hand is a separate shared sprite. Round 8 uses its own `round8_star_progress.png` and `shell_simsim_speech_plaque.png` in place of the Round 7 progress decorations.
+The word plaque is deliberately blank art. Render the approved, fully vowelled Arabic pseudoword with RTLTMPro on top of it. Do not bake assessment text into a PNG. The four pseudowords, twelve recordings, answer mappings, instruction recording, timing, and scoring are not supplied; all content remains `PLACEHOLDER`. The explorer hand is a separate shared sprite.
 
 ## Runtime wiring (`Scripts/Rounds/FriendlyAlienSoundsRound.cs`)
 

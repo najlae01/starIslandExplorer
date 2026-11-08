@@ -1,34 +1,50 @@
-# Star Island Explorer prototype
+# Star Island Explorer
 
-This Unity prototype has separate activity views for 3 levels, 12 rounds, and 4 placeholder items per round. It uses a shared layered shell, not full-screen round screenshots.
+A serious game for first graders that screens for early signs of dyslexia in Arabic. A child helps Simsim the owl restore the lighthouse's light across 3 levels, 12 rounds and 48 items. Built in Unity `6000.3.11f1`, landscape only, with the whole UI created in code at runtime.
 
 ## Run
 
 1. Open the project in Unity `6000.3.11f1`.
 2. Open `Assets/StarIslandExplorer/Scenes/StarIslandExplorer.unity`.
-3. Press Play. Choose a level, then use the temporary tap, audio, drag, and spelling controls.
-4. To launch a specific item, select the `StarIslandExplorerController` and set `startLevelIndex`, `startTaskIndex`, and `startItemIndex` to zero-based values. Leave them at `-1` for the home screen.
+3. Select `StarIslandExplorerController` and set **Start Level Index** to `-1` to play from the beginning: child code, story, map, rounds, level rewards and the ending.
+4. To jump to one round for testing, set the indexes (all zero-based):
 
-## Content and limits
+| Round | Name | Level index | Task index |
+| --- | --- | --- | --- |
+| 1 | Pearl Sound Stones | 0 | 0 |
+| 2 | Blended Treasure Chest | 0 | 1 |
+| 3 | Last-Sound Shell | 0 | 2 |
+| 4 | Star and Shape Path | 0 | 3 |
+| 5 | Flower Heart and Middle Sound | 1 | 0 |
+| 6 | Picture Word Garden | 1 | 1 |
+| 7 | Friendly Alien Sounds | 1 | 2 |
+| 8 | Spelling Letter Train | 1 | 3 |
+| 9 | Lighthouse Word Mirror | 2 | 0 |
+| 10 | Close Star Echoes | 2 | 1 |
+| 11 | Luminous Letter Bridge | 2 | 2 |
+| 12 | Story Panels at the Lighthouse | 2 | 3 |
 
-Round structure is in `Resources/Blueprint/rounds.json`; 48 placeholder records are in `Resources/Blueprint/content.json`. No Arabic assessment content, answer mapping, audio, timer, retry, or scoring rule is approved or embedded. See `DECISIONS.md`.
+## How it plays
 
-The oasis, valley, and mountain backgrounds sit behind separate activity boards, controls, Simsim, and touch targets. Rounds 7 and 8 keep their earlier approved composition; the other round art is provisional. Arabic UI is live RTLTMPro text rather than text baked into artwork. The visible `PLACEHOLDER` signs, numbered picture cards, and placeholder tones are interaction stand-ins and cannot be used as an assessment.
+Each item plays its audio with answers locked, then the child responds and confirms. A correct answer earns praise and a star. A wrong answer gets gentle encouragement and another try, up to 3 tries, with no negative signal. The top bar fills as items are finished.
 
-Round 2 (`startLevelIndex=0`, `startTaskIndex=1`) demonstrates listening to separated sounds and choosing a matching picture in a chest. Round 6 (`startLevelIndex=1`, `startTaskIndex=1`) demonstrates reading a real word and choosing its picture. Both need approved recordings, words/pictures, and answer mappings before they can assess a child.
+Each session saves one CSV to `Application.persistentDataPath/results`, with the child code, choices, tries, time, listens and wrong taps per item.
 
-## Verification checklist
+## Content and assets
 
-- [x] Compile check with Unity's Roslyn compiler and Unity editor import
-- [ ] Play Mode home screen and level selection
-- [ ] Direct Inspector launch for all 12 rounds and 48 item slots
-- [ ] RTLTMPro joining, RTL order, and diacritics with approved Arabic content
-- [ ] Audio replay, missing-audio fallback, and control locking
-- [ ] Mouse/touch-equivalent tap choices
-- [ ] Segmentation drag, invalid drop return, and RTL slot order
-- [ ] Spelling drag, replacement/undo, and RTL slot order
-- [ ] Pause/resume and persistence decision
-- [ ] Level, round, item, and completion transitions
-- [ ] Mobile/tablet build and device testing
+- `Resources/Blueprint/rounds.json`: the 12 rounds.
+- `Resources/Blueprint/content.json`: all 48 expert-reviewed items, with answer keys.
+- `Resources/Art`, `Resources/Pictures`, `Resources/Audio`: art, item pictures and recordings. Anything missing falls back safely: a temporary label for pictures and a placeholder tone for audio.
 
-Only checks explicitly reported after execution should be treated as completed.
+## Status
+
+Playable from start to finish with the real text content. Still to come: item pictures, word recordings, Simsim's voice lines, music, remaining story and reward art, the expert's decisions on scoring, and testing on a real device.
+
+## Documentation
+
+| File | Contents |
+| --- | --- |
+| `Assets/StarIslandExplorer/BLUEPRINT_CHANGES.md` | Every difference from the game blueprint, with its reason |
+| `Assets/StarIslandExplorer/DECISIONS.md` | Decisions made during development |
+| `Assets/StarIslandExplorer/TEST_CHECKLIST.md` | What has and hasn't been tested |
+| `Assets/StarIslandExplorer/Scripts/README.md` | Code structure and how to add a round |

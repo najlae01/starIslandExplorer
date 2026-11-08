@@ -61,3 +61,17 @@ Unchecked runtime items were not claimed as completed.
 ## Verification note
 
 Unity Play Mode showed zero Console errors and warnings during the separate-sprite visual checks. A Round 8 editor-only pointer bridge was added earlier after the Device Simulator failed to route drag callbacks reliably; the spelling drag checklist remains unchecked until a fresh Play Mode drag test confirms press, move, drop, and snap-back. No approved Arabic audio/content or device build was tested. The final Round 7 select-only and approved-answer guard changes were made after this Play Mode session and still need a fresh interaction check.
+
+## 2026-11-08 answer loop (compiled only, not yet run in Unity)
+
+- [ ] With Test Answer Loop on: wrong answer shows encouragement and resets the item; correct answer shows praise, star and bar growth, then advances.
+- [ ] Three wrong answers move on without a star.
+- [ ] Rounds 1, 8 and 11 check their placed pieces; Round 4 ends after all matching shapes are tapped.
+- [ ] The results CSV is written (its path is logged by `[StarIsland results]`) and pausing does not add to the time.
+
+## 2026-11-08 game flow (compiled only, not yet run in Unity)
+
+- [ ] With Start Level Index at -1: child code, story, map, level start, rounds, level reward, map and ending all connect.
+- [ ] A new item is dimmed and locked until its audio ends; pause works during that time; resuming replays the instruction.
+- [ ] Pause "home" returns to the map. The results CSV has the child code.
+- [ ] Round effects: Round 2 bubbles on listening, Round 3 and 10 glow and Round 5 petals on a correct answer, gentle timer in Rounds 6, 7, 9, 10 and 12.

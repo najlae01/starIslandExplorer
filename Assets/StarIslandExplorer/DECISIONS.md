@@ -111,3 +111,27 @@
 
 - The confirm button stays: the child selects an answer, then confirms. The blueprint describes a direct tap; this is a developer decision so a child can change their mind.
 - Each child's results will be saved. Identification, consent and interpretation are open questions for the content partner.
+
+## 2026-11-08 answer loop (provisional until the content partner decides)
+
+- 3 tries per item. A wrong try rebuilds the item, with the blueprint's encouragement line and no negative signal. After the last try the game moves on calmly, with no star and without showing the answer.
+- The first try is saved as the score, alongside the choice on every try, total tries, time on task (pauses and feedback excluded), hints, listens and wrong taps. Each play session writes one CSV. Children are not identified yet: rows carry only a session code.
+- The progress bar now fills as items finish, right or wrong, and a star flies to it on success. Praise and "move on" wording are provisional.
+- Round 4 now follows the blueprint's "tap every match": a match means the same shape in any color. Wrong taps are counted and carry no penalty. The butterfly pointer is not built.
+- Round 8 uses the valley background, as the blueprint places it in Level 2. It needs 3 letters to answer; the art still shows a 4th wagon until it is redrawn.
+- Round 8 now uses the shared lighthouse fill bar and the same Simsim position as the other rounds, replacing its fixed star ornament and speech plaque.
+
+## 2026-11-08 real content loaded
+
+- All 48 items in `content.json` were transcribed from the partner's file of language content. They are marked `APPROVED` on the partner's instruction, though that file describes itself as a model's proposal for expert review, so confirm the review is finished.
+- Answer positions run right to left: option 1 is on the right. Round 2 now has 4 chests and Round 4 a 6-cell grid, as the content specifies.
+- Round 11 tiles are placed in a fixed mixed order, because the file lists the word's letters first and in order. Round 1 shows the word's picture above the panel, and Round 8 has a listen button.
+- Confirmed by the content partner: the content has been expert-reviewed and is used as given, including repeated words and every option as written. Recordings follow the written vowel marks exactly (tanwin where written, sukun where written). In Rounds 9 and 12 only the position of the correct picture was changed, so it is not always first.
+
+## 2026-11-08 game flow, audio lock, pause (compiled, not yet run)
+
+- Full flow: child code, story, map, level start, rounds, level reward, map, ending. Story and level text is the draft sent for approval, and art spots use simple stand-ins until files arrive.
+- Simsim's instruction plays on a round's first item only; each item's own audio plays automatically. Answers are dimmed and locked until the audio ends. Pause stays available, and resuming replays the instruction.
+- A numeric child code replaces names and is saved with each result. Consent and who reads the results remain open.
+- Timers in Rounds 6, 7, 9, 10 and 12 are visual only, 25 s provisionally, and never end an item.
+- Music plays from `Resources/Audio/Music/ambient` when a track exists and goes silent during speech. The game is landscape only.

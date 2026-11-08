@@ -147,6 +147,7 @@ public sealed class UiKit
         go.transform.SetParent(parent, false);
         var text = go.AddComponent<RTLTextMeshPro>();
         text.font = arabicFont;
+        text.PreserveNumbers = true; // children know 1 2 3, so digits are never converted
         text.text = value;
         ApplyTextDefaults(text, size);
         Place(text.rectTransform, min, max);
@@ -175,6 +176,7 @@ public sealed class UiKit
         {
             var rtl = go.AddComponent<RTLTextMeshPro>();
             rtl.font = arabicFont;
+            rtl.PreserveNumbers = true;
             rtl.text = value; // invoke RTLTMPro's own shaping setter, not a generic TMP path
             text = rtl;
         }

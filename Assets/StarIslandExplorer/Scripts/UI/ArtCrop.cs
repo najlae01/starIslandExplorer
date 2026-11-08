@@ -2,16 +2,30 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Cuts pieces (tiles, pearls) out of composed art and gives them rounded transparent corners,
-/// so a piece can be dragged without dragging the background around it. Results are cached per
-/// texture and rect, so rebuilding a round for the next item does not create new textures.
+/// Cuts pieces (tiles, pearls) out of composed art with a transparent edge, so a piece can be
+/// dragged without dragging the background around it. Results are cached per texture, rect and
+/// mask, so rebuilding a round for the next item does not create new textures.
 /// </summary>
 public static class ArtCrop
 {
+    /// <summary>Opacity of one pixel, given its position in the crop (y from bottom), the crop size and its color.</summary>
+    public delegate float PieceAlpha(float x, float y, int width, int height, Color color);
+
     static readonly Dictionary<string, Sprite> Cache = new Dictionary<string, Sprite>();
 
-    /// <summary>Rounded crops of <paramref name="source"/> over normalized rects, reading the texture back at most once.</summary>
+    /// <summary>Crops with anti-aliased rounded corners.</summary>
     public static Sprite[] RoundedPieces(Texture2D source, IList<(Vector2 min, Vector2 max)> rects, float cornerRadiusFraction)
+    {
+        return Pieces(source, rects, "rounded" + cornerRadiusFraction.ToString("F3"), (x, y, w, h, color) =>
+        {
+            float r = Mathf.Min(w, h) * cornerRadiusFraction;
+            float cx = Mathf.Clamp(x, r, w - r), cy = Mathf.Clamp(y, r, h - r);
+            return Mathf.Clamp01(r - Mathf.Sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy)) + .5f);
+        });
+    }
+
+    /// <summary>Crops with a custom mask. <paramref name="maskId"/> names the mask in the cache.</summary>
+    public static Sprite[] Pieces(Texture2D source, IList<(Vector2 min, Vector2 max)> rects, string maskId, PieceAlpha alpha)
     {
         var result = new Sprite[rects.Count];
         if (source == null) return result;
@@ -19,10 +33,10 @@ public static class ArtCrop
         for (int i = 0; i < rects.Count; i++)
         {
             var (min, max) = rects[i];
-            string key = $"{source.GetInstanceID()}:{min.x:F4},{min.y:F4},{max.x:F4},{max.y:F4}:{cornerRadiusFraction:F3}";
+            string key = $"{source.GetInstanceID()}:{min.x:F4},{min.y:F4},{max.x:F4},{max.y:F4}:{maskId}";
             if (Cache.TryGetValue(key, out var cached) && cached != null) { result[i] = cached; continue; }
             if (readable == null) readable = source.isReadable ? source : ReadableCopy(source);
-            result[i] = Cache[key] = RoundedCrop(readable, min, max, cornerRadiusFraction);
+            result[i] = Cache[key] = Crop(readable, min, max, alpha);
         }
         if (readable != null && readable != source) Object.Destroy(readable);
         return result;
@@ -43,24 +57,19 @@ public static class ArtCrop
         return copy;
     }
 
-    /// <summary>Anti-aliased rounded-rectangle alpha mask applied to the cropped pixels.</summary>
-    static Sprite RoundedCrop(Texture2D readable, Vector2 min, Vector2 max, float radiusFraction)
+    static Sprite Crop(Texture2D readable, Vector2 min, Vector2 max, PieceAlpha alpha)
     {
         int x0 = Mathf.RoundToInt(min.x * readable.width);
         int y0 = Mathf.RoundToInt(min.y * readable.height);
         int w = Mathf.Max(1, Mathf.RoundToInt((max.x - min.x) * readable.width));
         int h = Mathf.Max(1, Mathf.RoundToInt((max.y - min.y) * readable.height));
         var px = readable.GetPixels(x0, y0, w, h);
-        float r = Mathf.Min(w, h) * radiusFraction;
         for (int y = 0; y < h; y++)
         {
             for (int x = 0; x < w; x++)
             {
-                float fx = x + .5f, fy = y + .5f;
-                float cx = Mathf.Clamp(fx, r, w - r), cy = Mathf.Clamp(fy, r, h - r);
-                float d = Mathf.Sqrt((fx - cx) * (fx - cx) + (fy - cy) * (fy - cy));
                 var c = px[y * w + x];
-                c.a *= Mathf.Clamp01(r - d + .5f);
+                c.a *= alpha(x + .5f, y + .5f, w, h, c);
                 px[y * w + x] = c;
             }
         }

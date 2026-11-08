@@ -18,6 +18,10 @@ public sealed class LetterTrainRound : RoundView
     const float WagonMinY = .431f, WagonMaxY = .575f;
 
     const int TileCount = 5;
+    // The blueprint spells 3-letter words. The art still shows a 4th wagon until it is redrawn.
+    const int LettersInWord = 3;
+    const string BlankTileArt = "Art/round11_stone_tile";
+    static readonly Color TileInk = new Color(.27f, .17f, .10f);
     const float TileMinX = .252f, TileStep = .1024f, TileWidth = .084f, TileMinY = .112f, TileMaxY = .251f;
     const float TileCornerRadius = .2f;
     static readonly Color UsedTileTint = new Color(.45f, .4f, .36f, .85f);
@@ -36,7 +40,8 @@ public sealed class LetterTrainRound : RoundView
         var board = new DragBoard(Ui, Ctx.Canvas);
         board.SlotFilled += (slot, token) => Host.RecordInteraction("tile placed");
         // No tint: the wagons are drawn by the art and the placed tile is the feedback.
-        for (int i = 0; i < WagonMinX.Length; i++)
+        // Only the wagons a 3-letter word can use accept tiles, even while the art shows a 4th.
+        for (int i = 0; i < LettersInWord; i++)
             board.AddSlot("Round8Wagon_" + i, Stage, new Vector2(WagonMinX[i], WagonMinY), new Vector2(WagonMaxX[i], WagonMaxY));
 
         var rects = new List<(Vector2 min, Vector2 max)>();
@@ -47,24 +52,34 @@ public sealed class LetterTrainRound : RoundView
         }
         var sprites = ArtCrop.RoundedPieces(tray, rects, TileCornerRadius);
 
+        // The tray art has letters painted on; approved items use blank tiles with real text.
+        var blankTile = UiKit.LoadSprite(BlankTileArt);
         for (int i = 0; i < TileCount; i++)
         {
-            var (min, max) = rects[i];
+            bool hasLetter = Item.TileText(i) != null;
+            var (min, max) = rects[hasLetter ? TileCount - 1 - i : i]; // option 1 is on the right
             // Dimmed copy at the rest spot while the real tile is away.
-            var used = Ui.Art("Round8TileUsed_" + i, Stage, sprites[i], min, max, false);
+            var used = Ui.Art("Round8TileUsed_" + i, Stage, hasLetter ? blankTile : sprites[i], min, max, false);
             used.color = UsedTileTint;
-            board.AddToken("Round8Tile_" + i, Stage, sprites[i], min, max, token =>
+            int index = i;
+            string letter = Item.TileText(i);
+            var tile = board.AddToken("Round8Tile_" + i, Stage, letter != null ? blankTile : sprites[i], min, max, token =>
             {
                 token.visibleAtRest = true;
                 token.canRemoveFromSlot = true;
                 token.tapToSelect = true;
                 token.restPlaceholder = used.gameObject;
+                token.key = Item.TileKey(index);
             });
+            if (letter != null)
+                Ui.ArabicFitText(letter, tile.transform, 30, 60, TileInk, new Vector2(.12f, .24f), new Vector2(.88f, .90f));
         }
 
-        // A provisional, unscored way to reach the next of the four items after filling the wagons.
-        new LayeredRoundLayout(Ctx).ContinueWhenFilled(board,
-            new Vector2(.72f, .265f), new Vector2(.87f, .375f),
-            () => Host.SubmitAnswer(-1, null));
+        var layout = new LayeredRoundLayout(Ctx);
+        layout.PromptAudio("Round8HearWord", () => Host.PlayAudio(Item.IsApproved ? Item.Raw.audio : null, 0),
+            new Vector2(.18f, .58f), new Vector2(.25f, .68f));
+        layout.ContinueWhenFilled(board,
+            new Vector2(.86f, .12f), new Vector2(.98f, .22f), // beside the tray, as in Rounds 1 and 11
+            () => Host.SubmitAnswer(-1, Item.CheckSpelling(board.PlacedKeys())), LettersInWord);
     }
 }

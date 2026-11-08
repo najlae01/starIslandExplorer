@@ -2,49 +2,70 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Round 4 (l1_r4): the empty board, individual shapes and touch areas are separate layers.
-/// The provisional target sequence lives in round4_presentation.json, never as an answer key.
+/// Round 4 (l1_r4): tap every symbol that matches the target. The item's "text" is the target and its
+/// "choices" are the grid, right to left then top to bottom, as "shape_color" tokens. A mistaken tap
+/// is only counted; the saved time and wrong taps carry the measurement.
 /// </summary>
 public sealed class StarShapePathRound : RoundView
 {
-    const int Columns = 4;
-    const int Rows = 3;
-    static readonly float[] CentersX = { .285f, .428f, .570f, .718f };
-    static readonly float[] CentersY = { .550f, .357f, .163f };
+    const int Columns = 3;
+    const string PanelArt = "Art/round4_empty_shape_panel";
 
-    [System.Serializable] class Presentation { public string status; public int[] targetShapeIndices; public bool advanceOnTap; }
+    // One empty cell and the target medallion, cut from the panel art (x from left, y from bottom).
+    static readonly Vector2 CellArtMin = new Vector2(.226f, .469f), CellArtMax = new Vector2(.344f, .633f);
+    static readonly Vector2 MedallionArtMin = new Vector2(.446f, .681f), MedallionArtMax = new Vector2(.560f, .857f);
+
+    static readonly float[] CentersX = { .70f, .50f, .30f };
+    static readonly float[] CentersY = { .535f, .31f };
+    const float CellHalfWidth = .085f, CellHalfHeight = .095f;
+    static readonly Color FoundTint = new Color(1f, 1f, 1f, .38f);
 
     protected override void Build()
     {
-        Ui.Layer("Round4EmptyShapePanel", Stage, "Art/round4_empty_shape_panel");
-        var source = Resources.Load<Texture2D>("Art/round4_shape_panel_layer");
-        var rects = new List<(Vector2 min, Vector2 max)>();
-        for (int row = 0; row < Rows; row++)
-            for (int col = 0; col < Columns; col++)
-            {
-                float x = CentersX[col], y = CentersY[row];
-                rects.Add((new Vector2(x - .047f, y - .077f), new Vector2(x + .047f, y + .077f)));
-            }
-        var shapes = ArtCrop.RoundedPieces(source, rects, .45f);
-        var configFile = Resources.Load<TextAsset>("Blueprint/round4_presentation");
-        var config = configFile != null ? JsonUtility.FromJson<Presentation>(configFile.text) : null;
-        int target = config != null && config.targetShapeIndices != null && config.targetShapeIndices.Length > Item.Index
-            ? Mathf.Clamp(config.targetShapeIndices[Item.Index], 0, shapes.Length - 1) : 2;
-        Ui.Art("Round4TargetShape", Stage, shapes[target],
-            new Vector2(.46f, .72f), new Vector2(.54f, .84f));
+        var grid = Item.Raw?.choices;
+        string target = Item.Text;
+        new LayeredRoundLayout(Ctx).Board("Round4Board");
+        if (grid == null || grid.Length == 0 || target == null) return;
 
-        for (int i = 0; i < Columns * Rows; i++)
+        var pieces = ArtCrop.RoundedPieces(Resources.Load<Texture2D>(PanelArt), new List<(Vector2 min, Vector2 max)>
         {
-            int col = i % Columns, row = i / Columns, n = i;
-            float x = CentersX[col], y = CentersY[row];
-            var min = new Vector2(x - .048f, y - .08f);
-            var max = new Vector2(x + .048f, y + .08f);
-            var art = Ui.Art("ShapeSprite_" + i, Stage, shapes[i], min, max);
-            Ui.HitArea("Round4Shape_" + i, Stage, min, max, () =>
+            (CellArtMin, CellArtMax),
+            (MedallionArtMin, MedallionArtMax),
+        }, .2f);
+        Ui.Art("Round4Medallion", Stage, pieces[1], new Vector2(.44f, .63f), new Vector2(.56f, .81f));
+        ShapeImage("Round4Target", target, new Vector2(.47f, .67f), new Vector2(.53f, .77f));
+
+        int remaining = 0;
+        foreach (var token in grid) if (token == target) remaining++;
+        var found = new bool[grid.Length];
+
+        for (int i = 0; i < grid.Length; i++)
+        {
+            int n = i;
+            float x = CentersX[i % Columns], y = CentersY[Mathf.Min(i / Columns, CentersY.Length - 1)];
+            var min = new Vector2(x - CellHalfWidth, y - CellHalfHeight);
+            var max = new Vector2(x + CellHalfWidth, y + CellHalfHeight);
+            var cell = Ui.Art("Round4Cell_" + i, Stage, pieces[0], min, max, false);
+            var shape = ShapeImage("Round4Shape_" + i, grid[i],
+                new Vector2(x - CellHalfWidth * .45f, y - CellHalfHeight * .6f),
+                new Vector2(x + CellHalfWidth * .45f, y + CellHalfHeight * .6f));
+            Ui.HitArea("Round4Tap_" + i, Stage, min, max, () =>
             {
-                Host.RecordInteraction("shape " + (n + 1));
-                if (config != null && config.advanceOnTap) Host.SubmitAnswer(n, null);
-            }, art.transform);
+                if (found[n]) return;
+                if (grid[n] != target) { Host.RecordWrongTap(); return; }
+                found[n] = true;
+                shape.color *= FoundTint;
+                cell.color = FoundTint;
+                Host.PlayPlaceholderAudio(0);
+                if (--remaining == 0) Host.SubmitAnswer(n, null);
+            }, shape.transform);
         }
+    }
+
+    UnityEngine.UI.Image ShapeImage(string name, string token, Vector2 min, Vector2 max)
+    {
+        var image = Ui.Art(name, Stage, ShapeSprites.ForToken(token), min, max);
+        image.color = ShapeSprites.ColorForToken(token);
+        return image;
     }
 }

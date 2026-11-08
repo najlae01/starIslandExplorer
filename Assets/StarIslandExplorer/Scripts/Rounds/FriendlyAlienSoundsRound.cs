@@ -17,7 +17,7 @@ public sealed class FriendlyAlienSoundsRound : RoundView
     static readonly string[] CreatureArt = { "Art/round7_alien_coral", "Art/round7_alien_violet", "Art/round7_alien_aqua" };
 
     // Simsim's spoken instruction only. It must never say the target pseudoword.
-    const string InstructionAudio = "Audio/Round7/l2_r3_instruction";
+    const string InstructionAudio = "Audio/Simsim/simsim_instruction_r7";
     const string OptionAudioFolder = "Audio/Round7";
 
     static readonly float[] CardMinX = { .136f, .385f, .633f }, CardMaxX = { .365f, .619f, .868f };
@@ -43,7 +43,8 @@ public sealed class FriendlyAlienSoundsRound : RoundView
         for (int i = 0; i < OptionCount; i++) BuildOption(panel, i);
 
         // Simsim rests beside the plaque: head above it, feet level with the choice cards.
-        Ui.Art("Round7SimsimPresenting", panel, SimsimArt, new Vector2(.68f, .47f), new Vector2(.98f, .86f));
+        var simsim = Ui.Art("Round7SimsimPresenting", panel, SimsimArt, new Vector2(.68f, .47f), new Vector2(.98f, .86f));
+        simsim.gameObject.AddComponent<SimsimLife>().Init(simsim);
 
         // Confirm stays disabled (dimmed, no press feedback, ignores taps) until a creature is selected.
         var confirm = Ui.HitArea("Round7Confirm", panel, new Vector2(.30f, .09f), new Vector2(.70f, .22f), Confirm);
@@ -54,22 +55,24 @@ public sealed class FriendlyAlienSoundsRound : RoundView
             confirm.interactable = true;
             confirmLabel.color = ConfirmReady;
         };
+        ShowGentleTimer();
     }
 
     void BuildOption(RectTransform panel, int i)
     {
+        int place = OptionCount - 1 - i; // option 1 is on the right
         // The whole card selects; only its replay badge plays audio.
-        var card = Ui.HitArea("Round7Card_" + i, panel, new Vector2(CardMinX[i], CardMinY), new Vector2(CardMaxX[i], CardMaxY), () => Select(i));
+        var card = Ui.HitArea("Round7Card_" + i, panel, new Vector2(CardMinX[place], CardMinY), new Vector2(CardMaxX[place], CardMaxY), () => Select(i));
         cards[i] = (RectTransform)card.transform;
 
-        float centerX = (CardMinX[i] + CardMaxX[i]) * .5f, width = (CardMaxX[i] - CardMinX[i]) * .66f;
+        float centerX = (CardMinX[place] + CardMaxX[place]) * .5f, width = (CardMaxX[place] - CardMinX[place]) * .66f;
         var creature = Ui.Art("Round7Creature_" + i, panel, CreatureArt[i], new Vector2(centerX - width * .5f, CardMinY + .05f), new Vector2(centerX + width * .5f, CardMaxY + .06f));
         creature.rectTransform.pivot = new Vector2(.5f, 0f); // grows up from its stand
         card.GetComponent<PressSquash>().target = creature.rectTransform;
         choice.AddOption(creature.rectTransform);
 
         // Replay badge above the card, with a touch area larger than the badge itself.
-        var badge = Ui.HitArea("Round7Replay_" + i, panel, new Vector2(CardMaxX[i] - .085f, CardMinY - .015f), new Vector2(CardMaxX[i] + .012f, CardMinY + .14f), () => Listen(i));
+        var badge = Ui.HitArea("Round7Replay_" + i, panel, new Vector2(CardMaxX[place] - .085f, CardMinY - .015f), new Vector2(CardMaxX[place] + .012f, CardMinY + .14f), () => Listen(i));
         Ui.Art("Round7ReplayBadge_" + i, badge.transform, ReplayBadgeArt, new Vector2(.14f, .14f), new Vector2(.86f, .86f));
     }
 
