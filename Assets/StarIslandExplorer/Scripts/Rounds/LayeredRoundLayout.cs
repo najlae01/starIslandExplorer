@@ -8,7 +8,7 @@ using UnityEngine.UI;
 /// </summary>
 public sealed class LayeredRoundLayout
 {
-    static readonly Color Ink = new Color(.31f, .18f, .08f);
+    static readonly Color Ink = UiKit.ReadingInk;
     static readonly Color Disabled = new Color(1f, 1f, 1f, .45f);
     static readonly Color DisabledArt = new Color(.68f, .66f, .72f, .95f);
     static Sprite compactConfirmSprite;
@@ -31,9 +31,10 @@ public sealed class LayeredRoundLayout
 
     public void Sign(string name, string text, float minFont = 28f, float maxFont = 68f)
     {
-        ui.Art(name, stage, "Art/shared_word_sign", new Vector2(.28f, .61f), new Vector2(.72f, .78f), false);
+        ui.Art(name, stage, "Art/shared_word_sign", new Vector2(.28f, 0.578f), new Vector2(.72f, 0.825f), false);
+        // A tall box: auto-sizing leaves room for the font's full line height, which one word never fills.
         ui.ArabicFitText(text, stage, minFont, maxFont, Ink,
-            new Vector2(.34f, .645f), new Vector2(.66f, .745f));
+            new Vector2(.34f, .595f), new Vector2(.66f, .795f));
     }
 
     public void WideSign(string name, string text)
@@ -53,16 +54,16 @@ public sealed class LayeredRoundLayout
     public RectTransform PictureOption(int index, int count, string artResource, string pictureResource, Action onTap)
     {
         // Option 1 is on the right, matching reading direction.
-        float spacing = count > 3 ? .16f : .20f;
+        float spacing = count > 3 ? .19f : .20f;
         float center = .50f + (count - 1) * .5f * spacing - index * spacing;
         bool chest = artResource == "Art/round2_treasure_chest_option";
-        float chestHalf = count > 3 ? .08f : .105f;
-        var min = chest ? new Vector2(center - chestHalf, .295f) : new Vector2(center - .075f, .275f);
-        var max = chest ? new Vector2(center + chestHalf, .605f) : new Vector2(center + .075f, .605f);
+        float chestHalf = count > 3 ? .095f : .105f;
+        var min = chest ? new Vector2(center - chestHalf, .30f) : new Vector2(center - .075f, .275f);
+        var max = chest ? new Vector2(center + chestHalf, .72f) : new Vector2(center + .075f, .605f);
         var art = ui.Art("ChoiceArt_" + index, stage, artResource, min, max);
         if (!string.IsNullOrEmpty(pictureResource) && UiKit.LoadSprite(pictureResource) != null)
             ui.Art("ApprovedPicture_" + index, stage, pictureResource,
-                new Vector2(center - .055f, .39f), new Vector2(center + .055f, .53f));
+                new Vector2(center - .066f, chest ? .441f : .39f), new Vector2(center + .066f, chest ? .609f : .53f));
         else
         {
             string[] numbers = { "1", "2", "3", "4" };
@@ -88,8 +89,7 @@ public sealed class LayeredRoundLayout
             min ?? new Vector2(.35f, .105f), max ?? new Vector2(.65f, .285f), onConfirm);
         confirm.interactable = false;
         ui.Art("ConfirmArt", confirm.transform, CompactConfirmSprite(), Vector2.zero, Vector2.one, false);
-        var label = ui.ArabicFitText("تأكيد الاختيار", confirm.transform, 25, 43, Disabled,
-            new Vector2(.16f, .23f), new Vector2(.84f, .77f));
+        var label = ButtonLabel(ui, "تأكيد الاختيار", confirm.transform, 25, 43, Disabled);
         selection.Changed += _ => { confirm.interactable = true; label.color = Color.white; };
         return confirm;
     }
@@ -99,8 +99,7 @@ public sealed class LayeredRoundLayout
     {
         var button = ui.HitArea("ContinueAfterSlots", stage, min, max, onContinue);
         var art = ui.Art("ContinueArt", button.transform, CompactConfirmSprite(), Vector2.zero, Vector2.one, false);
-        var caption = ui.ArabicFitText("متابعة", button.transform, 24, 39, Color.white,
-            new Vector2(.18f, .20f), new Vector2(.82f, .80f));
+        var caption = ButtonLabel(ui, "متابعة", button.transform, 24, 39, Color.white);
         void Refresh()
         {
             int needed = required < 0 ? board.Slots.Count : required;
@@ -112,6 +111,14 @@ public sealed class LayeredRoundLayout
         board.SlotChanged += Refresh;
         Refresh();
         return button;
+    }
+
+    /// <summary>A caption centered on the purple part of the button, which sits below the middle of its art.</summary>
+    public static TMPro.TMP_Text ButtonLabel(UiKit ui, string text, Transform button, float minFont, float maxFont, Color color)
+    {
+        const float PurpleCenterY = .407f, HalfHeight = .26f;
+        return ui.ArabicFitText(text, button, minFont, maxFont, color,
+            new Vector2(.16f, PurpleCenterY - HalfHeight), new Vector2(.84f, PurpleCenterY + HalfHeight));
     }
 
     public static Sprite CompactConfirmSprite()

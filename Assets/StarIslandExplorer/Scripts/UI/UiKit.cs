@@ -12,7 +12,8 @@ using UnityEngine.UI;
 public sealed class UiKit
 {
     static readonly Dictionary<int, Sprite> SpriteCache = new Dictionary<int, Sprite>();
-    static readonly Color DefaultTextColor = new Color(.1f, .1f, .14f);
+    /// <summary>The blueprint's near-black reading color (#1A1A24).</summary>
+    public static readonly Color ReadingInk = new Color(.1f, .1f, .14f);
 
     readonly TMP_FontAsset arabicFont;
 
@@ -100,6 +101,9 @@ public sealed class UiKit
 
     // ---------- Touch ----------
 
+    /// <summary>Called after every tap on a touch area, for the soft tap chime.</summary>
+    public Action Tapped;
+
     /// <summary>
     /// Invisible touch area over art. Pressing it squashes <paramref name="squashTarget"/>
     /// (default: its own visible children) so every tap visibly registers.
@@ -117,6 +121,7 @@ public sealed class UiKit
             Debug.Log("[StarIsland click] " + name);
 #endif
             onTap?.Invoke();
+            Tapped?.Invoke();
         });
         if (squash)
         {
@@ -147,7 +152,7 @@ public sealed class UiKit
         go.transform.SetParent(parent, false);
         var text = go.AddComponent<RTLTextMeshPro>();
         text.font = arabicFont;
-        text.PreserveNumbers = true; // children know 1 2 3, so digits are never converted
+        ConfigureArabic(text);
         text.text = value;
         ApplyTextDefaults(text, size);
         Place(text.rectTransform, min, max);
@@ -176,7 +181,7 @@ public sealed class UiKit
         {
             var rtl = go.AddComponent<RTLTextMeshPro>();
             rtl.font = arabicFont;
-            rtl.PreserveNumbers = true;
+            ConfigureArabic(rtl);
             rtl.text = value; // invoke RTLTMPro's own shaping setter, not a generic TMP path
             text = rtl;
         }
@@ -192,6 +197,15 @@ public sealed class UiKit
 
     // ---------- Internals ----------
 
+    static void ConfigureArabic(RTLTextMeshPro text)
+    {
+        text.PreserveNumbers = true; // children know 1 2 3, so digits are never converted
+        text.Farsi = false; // Persian mode draws a final ya without its dots
+        // Places each vowel mark on its own letter, using the positions stored in the font asset.
+        text.fontFeatures.Add(UnityEngine.TextCore.OTL_FeatureTag.mark);
+        text.fontFeatures.Add(UnityEngine.TextCore.OTL_FeatureTag.mkmk);
+    }
+
     static Image NewImage(string name, Transform parent, Vector2 min, Vector2 max)
     {
         var go = new GameObject(name, typeof(RectTransform), typeof(Image));
@@ -203,8 +217,8 @@ public sealed class UiKit
     static void ApplyTextDefaults(TMP_Text text, float size)
     {
         text.fontSize = size;
-        text.color = DefaultTextColor;
-        text.alignment = TextAlignmentOptions.Center;
+        text.color = ReadingInk;
+        text.alignment = TextAlignmentOptions.Midline; // centers the visible letters, so every font sits in the middle
         text.textWrappingMode = TextWrappingModes.Normal;
         text.raycastTarget = false;
     }

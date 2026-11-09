@@ -11,9 +11,9 @@ public abstract class PictureChoiceRound : RoundView
     protected virtual string BoardArt => null;
     protected virtual (Vector2 min, Vector2 max)? PromptPlate => null;
     protected virtual string Prompt => Item.IsApproved && Item.Text != null ? Item.Text : "PLACEHOLDER";
-    protected virtual bool HasPromptAudio => false;
+    protected virtual bool ShowsClosingFlower => false;
     protected virtual void OnPromptPlayed() { }
-    protected virtual Color PromptInk => new Color(.30f, .19f, .10f);
+    protected virtual Color PromptInk => UiKit.ReadingInk;
     protected virtual Vector2 PromptMin => new Vector2(.26f, .55f);
     protected virtual Vector2 PromptMax => new Vector2(.74f, .68f);
     protected virtual Vector2 ConfirmMin => new Vector2(.35f, .095f);
@@ -22,13 +22,14 @@ public abstract class PictureChoiceRound : RoundView
     protected virtual float PromptFontMax => 55f;
     protected abstract (Vector2 min, Vector2 max) ThemedOptionRect(int index);
 
+    public override void ItemAudioStarted() { OnPromptPlayed(); }
+
     protected override void Build()
     {
         var layout = new LayeredRoundLayout(Ctx);
         if (BoardArt == null)
         {
-            layout.Board(GetType().Name + "Board");
-            layout.Sign("PromptSign", Prompt);
+            layout.Board(GetType().Name + "Board"); // Simsim gives the instruction aloud; nothing to read here
         }
         else
         {
@@ -40,14 +41,6 @@ public abstract class PictureChoiceRound : RoundView
                 Ui.Art("PromptPlate", Stage, "Art/shared_word_sign", plate.Value.min, plate.Value.max, false);
             Ui.ArabicFitText(Prompt, Stage, PromptFontMin, PromptFontMax, PromptInk, PromptMin, PromptMax);
         }
-
-        if (HasPromptAudio)
-            layout.PromptAudio("ListenToPrompt", () =>
-                {
-                    Host.PlayAudio(Item.IsApproved ? Item.Raw.audio : null, 0);
-                    OnPromptPlayed();
-                },
-                new Vector2(.17f, .625f), new Vector2(.27f, .77f));
 
         optionCards = new RectTransform[OptionCount];
         for (int i = 0; i < optionCards.Length; i++)
@@ -65,7 +58,7 @@ public abstract class PictureChoiceRound : RoundView
         else
         {
             layout.Confirm(choice, () => layout.Submit(choice, OptionCount), ConfirmMin, ConfirmMax);
-            ShowGentleTimer(); // the themed boards are the timed reading rounds
+            if (ShowsClosingFlower) ShowGentleTimer();
         }
     }
 
@@ -79,7 +72,7 @@ public abstract class PictureChoiceRound : RoundView
         else
         {
             string[] labels = { "صورة 1 مؤقتة", "صورة 2 مؤقتة", "صورة 3 مؤقتة" };
-            Ui.ArabicFitText(labels[index], card, 18, 30, new Color(.32f, .20f, .12f),
+            Ui.ArabicFitText(labels[index], card, 18, 30, UiKit.ReadingInk,
                 new Vector2(.08f, .30f), new Vector2(.92f, .70f));
         }
         Ui.HitArea("ChoosePicture_" + index, card, Vector2.zero, Vector2.one, onTap, card);
@@ -98,8 +91,6 @@ public sealed class BlendedTreasureChestRound : PictureChoiceRound
 {
     protected override int OptionCount => 4;
     protected override string OptionArt => "Art/round2_treasure_chest_option";
-    protected override string Prompt => "استمع إلى الأصوات";
-    protected override bool HasPromptAudio => true;
     protected override void OnPromptPlayed() { RoundEffects.Bubbles(Ui, Stage, new Vector2(.22f, .70f)); }
     protected override (Vector2 min, Vector2 max) ThemedOptionRect(int index) => (Vector2.zero, Vector2.one);
 }
@@ -108,18 +99,19 @@ public sealed class BlendedTreasureChestRound : PictureChoiceRound
 public sealed class PictureWordGardenRound : PictureChoiceRound
 {
     protected override string BoardArt => "Art/round6_picture_word_garden_board";
-    // Dark text on a cream plate, as the blueprint asks, so the word reads clearly on the wooden sign.
-    protected override (Vector2 min, Vector2 max)? PromptPlate => (new Vector2(.31f, .585f), new Vector2(.69f, .735f));
-    protected override Color PromptInk => new Color(.10f, .10f, .14f);
-    protected override Vector2 PromptMin => new Vector2(.36f, .615f);
-    protected override Vector2 PromptMax => new Vector2(.64f, .705f);
-    protected override float PromptFontMin => 30f;
-    protected override float PromptFontMax => 56f;
+    protected override bool ShowsClosingFlower => true; // the blueprint's closing flower
+    // A cream plate, so the word is dark on light, as the blueprint asks.
+    protected override (Vector2 min, Vector2 max)? PromptPlate => (new Vector2(.27f, 0.508f), new Vector2(.73f, 0.797f)); // sized so the cream inside of the art spans y .575 to .715
+    // A tall box: auto-sizing leaves room for the font's full line height, which one word never fills.
+    protected override Vector2 PromptMin => new Vector2(.30f, .54f);
+    protected override Vector2 PromptMax => new Vector2(.70f, .75f);
+    protected override float PromptFontMin => 40f;
+    protected override float PromptFontMax => 66f;
     protected override (Vector2 min, Vector2 max) ThemedOptionRect(int index)
     {
-        float[] centers = { .27f, .50f, .73f };
-        return (new Vector2(centers[index] - .085f, .265f),
-                new Vector2(centers[index] + .085f, .505f));
+        float[] centers = { .262f, .50f, .738f };
+        return (new Vector2(centers[index] - .095f, .25f),
+                new Vector2(centers[index] + .095f, .505f));
     }
 }
 
@@ -127,8 +119,11 @@ public sealed class PictureWordGardenRound : PictureChoiceRound
 public sealed class LighthouseWordMirrorRound : PictureChoiceRound
 {
     protected override string BoardArt => "Art/round9_lighthouse_word_mirror_board";
-    protected override Vector2 PromptMin => new Vector2(.25f, .50f);
-    protected override Vector2 PromptMax => new Vector2(.75f, .62f);
+    protected override bool ShowsClosingFlower => true; // the blueprint gives this round a visual timer
+    protected override Vector2 PromptMin => new Vector2(.25f, .46f);
+    protected override Vector2 PromptMax => new Vector2(.75f, .66f);
+    protected override float PromptFontMin => 34f;
+    protected override float PromptFontMax => 66f;
     protected override (Vector2 min, Vector2 max) ThemedOptionRect(int index)
     {
         float[] centers = { .27f, .50f, .73f };

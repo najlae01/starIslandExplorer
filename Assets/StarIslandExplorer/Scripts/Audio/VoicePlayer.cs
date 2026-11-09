@@ -10,8 +10,8 @@ public sealed class VoicePlayer
 {
     readonly AudioSource source;
     readonly Dictionary<int, AudioClip> tones = new Dictionary<int, AudioClip>();
-    const float ChimeLeadSeconds = .42f;
-    AudioClip success, encouragement;
+    const float ChimeLeadSeconds = .42f, TapVolume = .4f;
+    AudioClip success, encouragement, tap;
 
     public VoicePlayer(AudioSource source)
     {
@@ -72,6 +72,14 @@ public sealed class VoicePlayer
     {
         success = success != null ? success : Chime("SuccessChime", 783.99f, 987.77f, 1174.66f);
         if (source != null) source.PlayOneShot(success);
+    }
+
+    /// <summary>A very soft note for any tap. It never plays over a recording.</summary>
+    public void PlayTapChime()
+    {
+        if (source == null || IsSpeaking) return;
+        tap = tap != null ? tap : Chime("TapChime", 1046.5f);
+        source.PlayOneShot(tap, TapVolume);
     }
 
     /// <summary>A gentle two-note cue for "try again". It rises, so it never sounds like a failure.</summary>

@@ -52,7 +52,10 @@ public abstract class RoundView
 
     protected abstract void Build();
 
-    /// <summary>A calm visual timer for the timed reading rounds. It never ends the item.</summary>
+    /// <summary>The item's recording has just started, automatically or from "listen again".</summary>
+    public virtual void ItemAudioStarted() { }
+
+    /// <summary>The closing flower, the blueprint's gentle time limit. It never ends the item.</summary>
     protected void ShowGentleTimer() { GentleTimer.Create(Ui, Stage, () => Host.TimeRunning); }
 
     // ---- Shared building blocks for placeholder screens ----

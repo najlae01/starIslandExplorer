@@ -10,7 +10,6 @@ The [revised design preview](Resources/Art/round7_revised_design_preview.png) is
 | `round7_alien_coral.png`, `round7_alien_violet.png`, `round7_alien_aqua.png` | Three individually positioned choice characters |
 | `round7_option_replay_button.png` | Separate replay button at the lower-right of each choice card |
 | `shell_pause_button.png` | Shared pause sprite with a separate transparent hit target |
-| `round7_lighthouse_badge.png`, `round7_lighthouse_progress_frame.png` | Separate progress decorations; the frame holds a text-free bar that fills by item position, not score |
 
 The large speaker at the left of the plaque is for Simsim's **instruction only**. It must not play the target pronunciation. Each small speaker badge plays its own creature's recording. Tapping the larger creature/card area selects that option without submitting it. The separate confirmation control follows the interaction previously agreed with the user; its lettering must be drawn with RTLTMPro in Unity.
 

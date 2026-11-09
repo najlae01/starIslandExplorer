@@ -25,6 +25,8 @@ public class StarIslandExplorerController : MonoBehaviour, IRoundHost
     const float CelebrateSeconds = 1.35f, EncourageSeconds = 1.5f, MoveOnSeconds = 1.3f;
     const int PraiseLines = 5;
     const float IntroGapSeconds = .25f;
+    const float ListenNudgeSeconds = 8f;
+    const int MaxListenNudges = 2;
     const string SimsimAudio = "Audio/Simsim/simsim_";
 
     // Blueprint wording for retries. The other two are provisional until the content is approved.
@@ -42,8 +44,11 @@ public class StarIslandExplorerController : MonoBehaviour, IRoundHost
     ResultsLog results;
     ItemAttempt attempt;
     ItemContent currentItem;
+    RoundView currentRound;
     Coroutine intro;
-    bool answering, introPlaying;
+    bool answering, introPlaying, listenedAgain;
+    float listenNudgeTimer;
+    int listenNudges;
     int level, round, item;
     int finishedLevels;
 
@@ -60,7 +65,8 @@ public class StarIslandExplorerController : MonoBehaviour, IRoundHost
 
         voice = new VoicePlayer(gameObject.AddComponent<AudioSource>());
         music = new MusicPlayer(gameObject.AddComponent<AudioSource>());
-        shell = new GameShell(new UiKit(arabicFont), Replay, OnPaused, OnResumed, ShowMap);
+        shell = new GameShell(new UiKit(arabicFont), ListenAgain, OnPaused, OnResumed, ShowMap);
+        shell.Ui.Tapped = voice.PlayTapChime;
         feedback = new AnswerFeedback(shell.Ui, shell.Stage);
         journey = new JourneyScreens(shell.Ui, shell.Stage);
 
@@ -86,6 +92,7 @@ public class StarIslandExplorerController : MonoBehaviour, IRoundHost
         level = index;
         round = 0;
         item = 0;
+        shell.EmptyStarJar();
         ShowRound();
     }
 
@@ -100,15 +107,19 @@ public class StarIslandExplorerController : MonoBehaviour, IRoundHost
         shell.ClearStage();
         shell.Apply(definition.Presentation);
         shell.SetStageLocked(false);
+        listenNudgeTimer = 0f;
         if (!retrying)
         {
             attempt = new ItemAttempt();
-            shell.SetItemProgress(item, ItemsPerRound);
+            listenedAgain = false;
+            listenNudges = 0;
         }
         currentItem = new ItemContent(itemId, item, BlueprintDataLoader.Find(content, itemId), testAnswerLoop);
         shell.SetStatus($"{levelData.name}   |   {roundData.name}   |   العنصر {item + 1}/{ItemsPerRound}");
 
-        definition.Create().Show(new RoundContext
+        shell.ShowListenAgain(HasItemRecording);
+        currentRound = definition.Create();
+        currentRound.Show(new RoundContext
         {
             Host = this,
             Ui = shell.Ui,
@@ -146,6 +157,8 @@ public class StarIslandExplorerController : MonoBehaviour, IRoundHost
 
     int RoundNumber => level * 4 + round + 1;
 
+    bool HasItemRecording => currentItem.IsApproved && !string.IsNullOrEmpty(currentItem.Raw.audio);
+
     void BeginIntro(bool withInstruction)
     {
         StopIntro();
@@ -169,8 +182,12 @@ public class StarIslandExplorerController : MonoBehaviour, IRoundHost
             shell.SimsimTalks(length);
             yield return new WaitForSecondsRealtime(length + IntroGapSeconds);
         }
-        if (currentItem.IsApproved && !string.IsNullOrEmpty(currentItem.Raw.audio))
-            yield return new WaitForSecondsRealtime(voice.PlayNow(currentItem.Raw.audio, 1) + IntroGapSeconds);
+        if (HasItemRecording)
+        {
+            float length = voice.PlayNow(currentItem.Raw.audio, 1);
+            currentRound.ItemAudioStarted();
+            yield return new WaitForSecondsRealtime(length + IntroGapSeconds);
+        }
         shell.SetStageLocked(false);
         introPlaying = false;
         intro = null;
@@ -226,7 +243,7 @@ public class StarIslandExplorerController : MonoBehaviour, IRoundHost
             ShowMap();
             return;
         }
-        PrepareScreen(GameShell.DefaultBackground, showSimsim: JourneyScreens.HasStoryArt(line));
+        PrepareScreen(GameShell.DefaultBackground, showSimsim: JourneyScreens.StoryUsesCornerSimsim(line));
         journey.Story(line, JourneyScreens.StoryLines[line], () => ShowStory(line + 1));
         Speak(line == JourneyScreens.StoryLines.Length - 1 ? "welcome" : "story_" + (line + 1));
     }
@@ -265,9 +282,24 @@ public class StarIslandExplorerController : MonoBehaviour, IRoundHost
         journey.Final(ShowChildCode);
     }
 
-    void Replay()
+    // Only items with a word recording show this button, so a silent reading word is never read aloud.
+    void ListenAgain()
     {
-        Log("replay: no approved recording yet");
+        if (attempt == null || answering || introPlaying || voice.IsSpeaking) return;
+        listenedAgain = true;
+        PlayAudio(currentItem.Raw.audio, 0);
+        currentRound.ItemAudioStarted();
+    }
+
+    // If the child is taking a while, the button hops gently, at most twice per item.
+    void TickListenNudge()
+    {
+        if (!HasItemRecording || listenedAgain || listenNudges >= MaxListenNudges || voice.IsSpeaking) return;
+        listenNudgeTimer += Time.unscaledDeltaTime;
+        if (listenNudgeTimer < ListenNudgeSeconds) return;
+        listenNudgeTimer = 0f;
+        listenNudges++;
+        shell.BounceListenAgain();
     }
 
     // ---------- IRoundHost ----------
@@ -305,6 +337,7 @@ public class StarIslandExplorerController : MonoBehaviour, IRoundHost
         {
             voice.PlayEncouragementChime();
             float speech = PlayRetryLine();
+            shell.SimsimSmiles(Mathf.Max(EncourageSeconds, speech));
             yield return feedback.Encourage(TryAgainText, Mathf.Max(EncourageSeconds, speech));
             answering = false;
             ShowRound(retrying: true);
@@ -317,16 +350,15 @@ public class StarIslandExplorerController : MonoBehaviour, IRoundHost
         {
             // Out of tries: move on calmly, without a star and without showing the answer.
             voice.PlayEncouragementChime();
+            shell.SimsimSmiles(MoveOnSeconds);
             yield return feedback.Encourage(MoveOnText, MoveOnSeconds);
-            shell.SetItemProgress(item + 1, ItemsPerRound);
         }
         else
         {
             voice.PlaySuccessChime();
             float speech = voice.PlayLine(SimsimAudio + "praise_" + Random.Range(1, PraiseLines + 1));
             shell.CelebrateSimsim();
-            yield return feedback.Celebrate(PraiseText, shell.ProgressTarget, Mathf.Max(CelebrateSeconds, speech),
-                () => shell.SetItemProgress(item + 1, ItemsPerRound));
+            yield return feedback.Celebrate(PraiseText, shell.ProgressTarget, Mathf.Max(CelebrateSeconds, speech), shell.AddJarStar);
         }
 
         answering = false;
@@ -359,7 +391,11 @@ public class StarIslandExplorerController : MonoBehaviour, IRoundHost
     void Update()
     {
         if (music == null) return; // scripts were reloaded during Play; press Stop and Play again
-        if (TimeRunning) attempt.Tick(Time.unscaledDeltaTime);
+        if (TimeRunning)
+        {
+            attempt.Tick(Time.unscaledDeltaTime);
+            TickListenNudge();
+        }
         music.Tick(voice.IsSpeaking || shell.IsPaused);
 #if UNITY_EDITOR
         LogInputDiagnostics();

@@ -1,0 +1,728 @@
+fileFormatVersion: 2
+guid: 8178881366c8f544babdf2a676f1e418
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 342258556338994192
+    second: dar_home_0
+  - first:
+      213: -4370341639788976945
+    second: dar_home_1
+  - first:
+      213: -8007497566384284650
+    second: dar_home_2
+  - first:
+      213: -6937528905582961055
+    second: dar_home_3
+  - first:
+      213: -3874853111103613887
+    second: dar_home_4
+  - first:
+      213: -8642905472378000892
+    second: dar_home_5
+  - first:
+      213: -6616767748391549002
+    second: dar_home_6
+  - first:
+      213: 8677417070303571448
+    second: dar_home_7
+  - first:
+      213: -4888012311575359123
+    second: dar_home_8
+  - first:
+      213: 1539085685018047202
+    second: dar_home_9
+  - first:
+      213: -4740007181805027739
+    second: dar_home_10
+  - first:
+      213: 7347170524610536673
+    second: dar_home_11
+  - first:
+      213: 9205078924781416241
+    second: dar_home_12
+  - first:
+      213: 4904664181469589383
+    second: dar_home_13
+  - first:
+      213: -917811809943538264
+    second: dar_home_14
+  - first:
+      213: -2262285209277028654
+    second: dar_home_15
+  - first:
+      213: -1370985193600741662
+    second: dar_home_16
+  - first:
+      213: 7922237614205377788
+    second: dar_home_17
+  - first:
+      213: 3895389578388133241
+    second: dar_home_18
+  - first:
+      213: -5924539541775149340
+    second: dar_home_19
+  - first:
+      213: 7952352112322652385
+    second: dar_home_20
+  - first:
+      213: 1395368610649921794
+    second: dar_home_21
+  - first:
+      213: 9165819940269717359
+    second: dar_home_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: dar_home_0
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 428
+        width: 59
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01c7ce7f752ffb400800000000000000
+      internalID: 342258556338994192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dar_home_1
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 496
+        width: 27
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc4a7450f6d6953c0800000000000000
+      internalID: -4370341639788976945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dar_home_2
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 436
+        width: 49
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61c1cdf8367afd090800000000000000
+      internalID: -8007497566384284650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dar_home_3
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 451
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16e19bb8732f8bf90800000000000000
+      internalID: -6937528905582961055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dar_home_4
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 454
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1441ad310a1c93ac0800000000000000
+      internalID: -3874853111103613887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dar_home_5
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 447
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40a21a3d34b3e0880800000000000000
+      internalID: -8642905472378000892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dar_home_6
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 452
+        width: 20
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b74cdb3ac48c24a0800000000000000
+      internalID: -6616767748391549002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dar_home_7
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 442
+        width: 87
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fdea5bb9d06c6870800000000000000
+      internalID: 8677417070303571448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dar_home_8
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 442
+        width: 53
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6190de43ba4a2cb0800000000000000
+      internalID: -4888012311575359123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dar_home_9
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 432
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e2b36ea64eeb5510800000000000000
+      internalID: 1539085685018047202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dar_home_10
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 432
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56ef5bfe49c183eb0800000000000000
+      internalID: -4740007181805027739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dar_home_11
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 434
+        width: 19
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e4a1a74aa466f560800000000000000
+      internalID: 7347170524610536673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dar_home_12
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 430
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13fe701f2820fbf70800000000000000
+      internalID: 9205078924781416241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dar_home_13
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 426
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78fa317461ed01440800000000000000
+      internalID: 4904664181469589383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dar_home_14
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 437
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a538a985074343f0800000000000000
+      internalID: -917811809943538264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dar_home_15
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 407
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d62c68969fba90e0800000000000000
+      internalID: -2262285209277028654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dar_home_16
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 9
+        width: 495
+        height: 417
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ee8b1fea3849fce0800000000000000
+      internalID: -1370985193600741662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dar_home_17
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 396
+        width: 13
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfc13f4e22171fd60800000000000000
+      internalID: 7922237614205377788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dar_home_18
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 190
+        width: 6
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9755591de243f0630800000000000000
+      internalID: 3895389578388133241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dar_home_19
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 82
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e69cb22daec7cda0800000000000000
+      internalID: -5924539541775149340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dar_home_20
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 55
+        width: 40
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e8a1dfdc1e6c5e60800000000000000
+      internalID: 7952352112322652385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dar_home_21
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 16
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 209d480cb585d5310800000000000000
+      internalID: 1395368610649921794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dar_home_22
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 14
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f67f7fe4ca8833f70800000000000000
+      internalID: 9165819940269717359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      dar_home_0: 342258556338994192
+      dar_home_1: -4370341639788976945
+      dar_home_10: -4740007181805027739
+      dar_home_11: 7347170524610536673
+      dar_home_12: 9205078924781416241
+      dar_home_13: 4904664181469589383
+      dar_home_14: -917811809943538264
+      dar_home_15: -2262285209277028654
+      dar_home_16: -1370985193600741662
+      dar_home_17: 7922237614205377788
+      dar_home_18: 3895389578388133241
+      dar_home_19: -5924539541775149340
+      dar_home_2: -8007497566384284650
+      dar_home_20: 7952352112322652385
+      dar_home_21: 1395368610649921794
+      dar_home_22: 9165819940269717359
+      dar_home_3: -6937528905582961055
+      dar_home_4: -3874853111103613887
+      dar_home_5: -8642905472378000892
+      dar_home_6: -6616767748391549002
+      dar_home_7: 8677417070303571448
+      dar_home_8: -4888012311575359123
+      dar_home_9: 1539085685018047202
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

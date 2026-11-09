@@ -26,7 +26,7 @@ A serious game for first graders that screens for early signs of dyslexia in Ara
 
 ## How it plays
 
-Each item plays its audio with answers locked, then the child responds and confirms. A correct answer earns praise and a star. A wrong answer gets gentle encouragement and another try, up to 3 tries, with no negative signal. The top bar fills as items are finished.
+Each item plays its audio with answers locked, then the child responds and confirms. A correct answer earns praise and a star. A wrong answer gets gentle encouragement and another try, up to 3 tries, with no negative signal. Each star earned rises in a glass jar at the top of the screen.
 
 Each session saves one CSV to `Application.persistentDataPath/results`, with the child code, choices, tries, time, listens and wrong taps per item.
 

@@ -74,4 +74,4 @@ Unity Play Mode showed zero Console errors and warnings during the separate-spri
 - [ ] With Start Level Index at -1: child code, story, map, level start, rounds, level reward, map and ending all connect.
 - [ ] A new item is dimmed and locked until its audio ends; pause works during that time; resuming replays the instruction.
 - [ ] Pause "home" returns to the map. The results CSV has the child code.
-- [ ] Round effects: Round 2 bubbles on listening, Round 3 and 10 glow and Round 5 petals on a correct answer, gentle timer in Rounds 6, 7, 9, 10 and 12.
+- [ ] Round effects: Round 2 bubbles on listening, Round 3 and 10 glow and Round 5 petals on a correct answer, closing flower in Rounds 6 and 9.

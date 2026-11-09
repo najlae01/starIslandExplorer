@@ -4,7 +4,7 @@ using UnityEngine;
 
 /// <summary>
 /// What the child sees after answering: a kind message on a sign, and a star that flies to the
-/// progress bar on success. Built inside the stage, so the next item clears it. It also covers
+/// star jar on success. Built inside the stage, so the next item clears it. It also covers
 /// the stage, so nothing can be tapped while it plays. Never shows anything negative.
 /// </summary>
 public sealed class AnswerFeedback
@@ -12,7 +12,7 @@ public sealed class AnswerFeedback
     const float PopSeconds = .18f, StarRiseSeconds = .22f, StarFlySeconds = .5f;
     const float StarSize = 110f;
     const int StarTexture = 128;
-    static readonly Color Ink = new Color(.31f, .18f, .08f);
+    static readonly Color Ink = UiKit.ReadingInk;
     static readonly Color StarColor = new Color(1f, .84f, .24f);
     static readonly Vector2 StarStart = new Vector2(.5f, .70f);
 

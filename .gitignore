@@ -18,6 +18,10 @@
 /Assets/StarIslandExplorer/Resources/Art/round8_shell_ornaments_layer.png*
 /Assets/StarIslandExplorer/Resources/Art/round8_spelling_letter_train_background.png*
 /Assets/StarIslandExplorer/Resources/Art/round8_spelling_letter_train_design.png*
+/Assets/StarIslandExplorer/Resources/Art/round8_train_panel_layer.png*
+/Assets/StarIslandExplorer/Resources/Art/round7_lighthouse_progress_frame.png*
+/Assets/StarIslandExplorer/Resources/Art/round7_lighthouse_badge.png*
+/Assets/StarIslandExplorer/Resources/Art/lighthouse_small.png*
 
 # Windows font files that came with the Arabic text plugin (the game uses a ready-made font asset).
 /Assets/RTLTMPro/Fonts/*.ttf

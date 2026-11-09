@@ -38,6 +38,7 @@ public sealed class StarShapePathRound : RoundView
         int remaining = 0;
         foreach (var token in grid) if (token == target) remaining++;
         var found = new bool[grid.Length];
+        var butterflyStops = new Vector2[grid.Length];
 
         for (int i = 0; i < grid.Length; i++)
         {
@@ -45,6 +46,7 @@ public sealed class StarShapePathRound : RoundView
             float x = CentersX[i % Columns], y = CentersY[Mathf.Min(i / Columns, CentersY.Length - 1)];
             var min = new Vector2(x - CellHalfWidth, y - CellHalfHeight);
             var max = new Vector2(x + CellHalfWidth, y + CellHalfHeight);
+            butterflyStops[i] = new Vector2(x + CellHalfWidth * .7f, y + CellHalfHeight * .7f); // beside the symbol, never over it
             var cell = Ui.Art("Round4Cell_" + i, Stage, pieces[0], min, max, false);
             var shape = ShapeImage("Round4Shape_" + i, grid[i],
                 new Vector2(x - CellHalfWidth * .45f, y - CellHalfHeight * .6f),
@@ -60,6 +62,7 @@ public sealed class StarShapePathRound : RoundView
                 if (--remaining == 0) Host.SubmitAnswer(n, null);
             }, shape.transform);
         }
+        ButterflyPointer.Create(Ui, Stage, butterflyStops, () => Host.TimeRunning);
     }
 
     UnityEngine.UI.Image ShapeImage(string name, string token, Vector2 min, Vector2 max)

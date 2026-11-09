@@ -107,6 +107,23 @@ namespace RTLTMPro
         }
 
         /// <summary>
+        /// Star Island: text often stores a vowel before its shadda. The second mark is stacked on the
+        /// first, so the shadda must come first for the fatha or damma to sit on top of it.
+        /// </summary>
+        public static void PutShaddaBeforeVowelAbove(FastStringBuilder input)
+        {
+            for (int i = 0; i < input.Length - 1; i++)
+            {
+                var mark = (TashkeelCharacters)input.Get(i);
+                bool isVowelAbove = mark == TashkeelCharacters.Fatha || mark == TashkeelCharacters.Damma
+                    || mark == TashkeelCharacters.Fathan || mark == TashkeelCharacters.Dammatan;
+                if (!isVowelAbove || (TashkeelCharacters)input.Get(i + 1) != TashkeelCharacters.Shadda) continue;
+                input.Set(i + 1, (char)mark);
+                input.Set(i, (char)TashkeelCharacters.Shadda);
+            }
+        }
+
+        /// <summary>
         /// Replace Shadda + Another Tashkeel with combined form 
         /// </summary>
         public static void FixShaddaCombinations(FastStringBuilder input)

@@ -39,7 +39,8 @@ namespace RTLTMPro
             //Restore tashkeel to their places.
             TashkeelFixer.RestoreTashkeel(glyphFixerOutput);
             
-            TashkeelFixer.FixShaddaCombinations(glyphFixerOutput);
+            // Star Island: shadda and its vowel stay separate marks, so the font can position each one.
+            TashkeelFixer.PutShaddaBeforeVowelAbove(glyphFixerOutput);
             // Fix flow of the text and put the result in FinalLetters field
             LigatureFixer.Fix(glyphFixerOutput, output, farsi, fixTextTags, preserveNumbers);
             if (fixTextTags)

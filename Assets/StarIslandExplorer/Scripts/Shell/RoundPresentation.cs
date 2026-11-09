@@ -5,7 +5,7 @@ public enum ProgressStyle
 {
     /// <summary>Star counter and Simsim's speech plaque (default).</summary>
     Stars,
-    /// <summary>Lighthouse badge and a text-free bar that fills item by item.</summary>
+    /// <summary>The star jar.</summary>
     Lighthouse,
     /// <summary>Nothing, for the screens between rounds.</summary>
     None,
@@ -42,7 +42,7 @@ public sealed class RoundPresentation
     /// <summary>The explorer hand belongs to the assessment screens, per the blueprint.</summary>
     public bool ShowHand = true;
 
-    /// <summary>The story, map and reward screens: a background and Simsim, with no progress bar or pause.</summary>
+    /// <summary>The story, map and reward screens: a background and Simsim, with no star jar or pause.</summary>
     public static RoundPresentation ForScreen(string background, bool showSimsim = true) => new RoundPresentation
     {
         Background = background,

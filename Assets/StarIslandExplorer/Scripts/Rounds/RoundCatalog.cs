@@ -28,7 +28,7 @@ public static class RoundCatalog
         {
             Background = background, Progress = ProgressStyle.Lighthouse, OwnsControls = true,
             ShowSimsimSpeechPlaque = false,
-            SimsimMin = new Vector2(.86f, .60f), SimsimMax = new Vector2(.99f, .85f)
+            SimsimMin = new Vector2(.895f, .62f), SimsimMax = new Vector2(.995f, .835f)
         };
 
     static readonly Dictionary<string, RoundDefinition> Rounds = new Dictionary<string, RoundDefinition>

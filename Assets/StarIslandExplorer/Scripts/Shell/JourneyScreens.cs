@@ -8,8 +8,8 @@ using UnityEngine;
 /// </summary>
 public sealed class JourneyScreens
 {
-    static readonly Color Ink = new Color(.31f, .18f, .08f);
-    static readonly Color Gold = new Color(1f, .78f, .22f);
+    static readonly Color Ink = UiKit.ReadingInk;
+    static readonly Color Gold = new Color(.93f, .76f, .42f);
 
     public static readonly string[] LevelBackgrounds =
     {
@@ -42,16 +42,41 @@ public sealed class JourneyScreens
 
     public const string FinalLine = "شُكْرًا لَكَ يَا بَطَلُ! عَادَ النُّورُ إِلَى مَنَارَتِنَا، وَهَذَا تَاجُ الْمُسْتَكْشِفِ لَكَ.";
 
-    static readonly string[] LevelNames = { "وَاحَةُ الرِّمَالِ الْمُضِيئَةِ", "وَادِي الْأَزْهَارِ الْهَامِسَةِ", "قِمَّةُ جَبَلِ النُّجُومِ" };
     static readonly string[] Stickers = { "Art/sticker_oasis", "Art/sticker_valley", "Art/sticker_mountain" };
 
     // Level 1 is on the right, so the journey reads right to left.
-    static readonly Vector2[] MapPoints = { new Vector2(.75f, .46f), new Vector2(.50f, .59f), new Vector2(.25f, .46f) };
+    // On the painted path of journey_map, one stop per level (x from left, y from bottom).
+    static readonly Vector2[] MapPoints = { new Vector2(.815f, .456f), new Vector2(.464f, .574f), new Vector2(.145f, .72f) };
+
+    // The painted path between stops, in journey_map pixels, for the explorer's walk.
+    static readonly Vector2[][] MapLegs =
+    {
+        Pixels(1565, 587, 1480, 575, 1440, 520, 1400, 498, 1330, 505, 1260, 550, 1190, 575, 1100, 580, 1000, 555, 965, 510, 940, 470, 891, 460),
+        Pixels(891, 460, 830, 470, 770, 530, 690, 570, 600, 590, 520, 570, 430, 530, 360, 500, 345, 460, 390, 425, 415, 395, 380, 360, 300, 335, 278, 302),
+    };
+
+    static readonly Vector2 ExplorerOffset = new Vector2(.10f, .03f), ExplorerHalf = new Vector2(.06f, .12f);
+
+    // One more part of the lighthouse glows for each finished level; the ending shows it fully lit.
+    static readonly Vector2[] LighthouseLamps = { new Vector2(.160f, .919f), new Vector2(.161f, .861f) };
+    static readonly Color LampGlow = new Color(1f, .82f, .38f);
+    const float LampSize = 150f;
+
+    static readonly Vector2[] MapAlbum = { new Vector2(.62f, .115f), new Vector2(.50f, .115f), new Vector2(.38f, .115f) };
+    static readonly Vector2 StickerHalf = new Vector2(.055f, .09f);
 
     const int MaxCodeDigits = 6;
 
     readonly UiKit ui;
     readonly RectTransform stage;
+    int explorerReached;
+
+    static Vector2[] Pixels(params int[] xy)
+    {
+        var points = new Vector2[xy.Length / 2];
+        for (int i = 0; i < points.Length; i++) points[i] = new Vector2(xy[i * 2] / 1920f, 1f - xy[i * 2 + 1] / 1080f);
+        return points;
+    }
 
     public JourneyScreens(UiKit ui, RectTransform stage)
     {
@@ -119,6 +144,12 @@ public sealed class JourneyScreens
 
     public static bool HasStoryArt(int panel) { return UiKit.LoadSprite(StoryArt(panel)) != null; }
 
+    // From this panel on, the art itself shows Simsim and a parchment scroll for the text.
+    const int FirstPanelWithSimsimAndScroll = 2;
+
+    /// <summary>Panels without Simsim painted in keep the small guide in the corner.</summary>
+    public static bool StoryUsesCornerSimsim(int panel) { return HasStoryArt(panel) && panel < FirstPanelWithSimsimAndScroll; }
+
     SimsimLife speaker;
 
     void SpeakingSimsim(float bottom, bool slideIn)
@@ -134,9 +165,14 @@ public sealed class JourneyScreens
 
     public void Story(int panel, string line, Action onNext)
     {
-        if (HasStoryArt(panel)) ui.Layer("StoryPanel", stage, StoryArt(panel));
-        else SpeakingSimsim(.33f, slideIn: panel == 0); // he tells the story until the panels exist
-        Sign(line, new Vector2(.07f, .04f), new Vector2(.74f, .32f), 42, twoLines: true);
+        bool hasArt = HasStoryArt(panel);
+        if (hasArt) ui.Layer("StoryPanel", stage, StoryArt(panel));
+        else SpeakingSimsim(.33f, slideIn: panel == 0); // he tells the story if a panel is missing
+
+        if (hasArt && panel >= FirstPanelWithSimsimAndScroll)
+            ui.ArabicFitText(SplitInTwo(line), stage, 18, 42, Ink, new Vector2(.11f, .07f), new Vector2(.74f, .26f));
+        else
+            Sign(line, new Vector2(.07f, .04f), new Vector2(.74f, .32f), 42, twoLines: true);
         Action("التالي", new Vector2(.76f, .08f), new Vector2(.93f, .21f), onNext);
     }
 
@@ -181,29 +217,37 @@ public sealed class JourneyScreens
     /// <summary>Levels before <paramref name="current"/> are done; only the current one can be entered.</summary>
     public void Map(int current, Action<int> onChoose)
     {
-        if (UiKit.LoadSprite("Art/journey_map") != null) ui.Layer("JourneyMap", stage, "Art/journey_map");
-        else Board();
-        Sign("خَرِيطَةُ الرِّحْلَةِ", new Vector2(.30f, .76f), new Vector2(.70f, .90f), 40);
+        ui.Layer("JourneyMap", stage, "Art/journey_map");
 
-        for (int leg = 0; leg + 1 < MapPoints.Length; leg++)
-            for (float t = .2f; t < .85f; t += .13f)
-            {
-                var point = Vector2.Lerp(MapPoints[leg], MapPoints[leg + 1], t);
-                var dot = ui.Art("MapPathDot", stage, ShapeSprites.ForToken("circle"), point, point);
-                dot.rectTransform.sizeDelta = Vector2.one * 16f;
-                dot.color = leg < current ? Gold : new Color(.72f, .60f, .45f, .7f);
-            }
-
+        if (current == 0) explorerReached = 0; // a new child starts at the first stop
+        for (int i = 0; i < current && i < LighthouseLamps.Length; i++)
+        {
+            var lamp = ui.Art("LighthouseLamp_" + i, stage, ShapeSprites.ForToken("glow"), LighthouseLamps[i], LighthouseLamps[i]);
+            lamp.rectTransform.sizeDelta = Vector2.one * LampSize;
+            lamp.color = LampGlow;
+        }
+        StickerAlbum(MapAlbum, current);
         for (int i = 0; i < MapPoints.Length; i++) MapStop(i, current, onChoose);
+    }
+
+    // The explorer's album: earned stickers, with soft empty places for the ones still to come.
+    void StickerAlbum(Vector2[] centers, int earned)
+    {
+        for (int i = 0; i < Stickers.Length; i++)
+        {
+            Vector2 min = centers[i] - StickerHalf, max = centers[i] + StickerHalf;
+            if (i < earned) ui.Art("AlbumSticker_" + i, stage, Stickers[i], min, max);
+            else ui.Art("AlbumEmpty_" + i, stage, ShapeSprites.ForToken("circle"), min, max).color = new Color(.98f, .96f, .93f, .55f);
+        }
     }
 
     void MapStop(int level, int current, Action<int> onChoose)
     {
         bool done = level < current, here = level == current;
-        Vector2 center = MapPoints[level], half = new Vector2(.07f, .12f);
+        Vector2 center = MapPoints[level], half = new Vector2(.055f, .095f);
 
         var disc = ui.Art("MapStop_" + level, stage, ShapeSprites.ForToken("circle"), center - half, center + half);
-        disc.color = done ? Gold : here ? new Color(.36f, .78f, .86f) : new Color(.78f, .74f, .68f);
+        disc.color = done ? Gold : here ? new Color(.66f, .85f, .84f) : new Color(.91f, .88f, .81f);
         if (done)
         {
             var star = ui.Art("MapStar", disc.transform, ShapeSprites.ForToken("star"), new Vector2(.2f, .2f), new Vector2(.8f, .8f));
@@ -213,15 +257,19 @@ public sealed class JourneyScreens
         {
             ui.ArabicFitText((level + 1).ToString(), disc.transform, 28, 54, Ink, new Vector2(.2f, .2f), new Vector2(.8f, .8f));
         }
-        ui.ArabicFitText(LevelNames[level], stage, 16, 26, Ink,
-            new Vector2(center.x - .12f, center.y - .20f), new Vector2(center.x + .12f, center.y - .125f));
 
         if (!here) return;
         disc.gameObject.AddComponent<GentlePulse>();
         ui.HitArea("MapStopTap", stage, center - half, center + half, () => onChoose(level), squash: false);
-        if (UiKit.LoadSprite("Art/explorer_avatar") != null)
-            ui.Art("MapExplorer", stage, "Art/explorer_avatar",
-                new Vector2(center.x - .05f, center.y + .10f), new Vector2(center.x + .05f, center.y + .30f));
+        var explorer = ui.Art("MapExplorer", stage, "Art/explorer_avatar", center + ExplorerOffset - ExplorerHalf, center + ExplorerOffset + ExplorerHalf);
+        if (level > explorerReached)
+        {
+            var leg = MapLegs[level - 1];
+            var walk = new Vector2[leg.Length];
+            for (int i = 0; i < leg.Length; i++) walk[i] = leg[i] + ExplorerOffset;
+            explorer.gameObject.AddComponent<PathWalker>().Init(walk, ExplorerHalf);
+        }
+        explorerReached = level;
     }
 
     // ---------- Pieces ----------
@@ -251,7 +299,7 @@ public sealed class JourneyScreens
     {
         var button = ui.HitArea("JourneyAction", stage, min, max, onTap);
         ui.Art("JourneyActionArt", button.transform, LayeredRoundLayout.CompactConfirmSprite(), Vector2.zero, Vector2.one, false);
-        ui.ArabicFitText(label, button.transform, 22, 40, Color.white, new Vector2(.16f, .22f), new Vector2(.84f, .78f));
+        LayeredRoundLayout.ButtonLabel(ui, label, button.transform, 22, 40, Color.white);
         return button;
     }
 }

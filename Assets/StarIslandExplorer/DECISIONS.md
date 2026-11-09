@@ -116,10 +116,10 @@
 
 - 3 tries per item. A wrong try rebuilds the item, with the blueprint's encouragement line and no negative signal. After the last try the game moves on calmly, with no star and without showing the answer.
 - The first try is saved as the score, alongside the choice on every try, total tries, time on task (pauses and feedback excluded), hints, listens and wrong taps. Each play session writes one CSV. Children are not identified yet: rows carry only a session code.
-- The progress bar now fills as items finish, right or wrong, and a star flies to it on success. Praise and "move on" wording are provisional.
-- Round 4 now follows the blueprint's "tap every match": a match means the same shape in any color. Wrong taps are counted and carry no penalty. The butterfly pointer is not built.
-- Round 8 uses the valley background, as the blueprint places it in Level 2. It needs 3 letters to answer; the art still shows a 4th wagon until it is redrawn.
-- Round 8 now uses the shared lighthouse fill bar and the same Simsim position as the other rounds, replacing its fixed star ornament and speech plaque.
+- A star flies to the glass jar on success and rises inside it. The jar empties for each new level. Praise and "move on" wording are provisional.
+- Round 4 now follows the blueprint's "tap every match": a match means the same shape in any color. Wrong taps are counted and carry no penalty. The butterfly pointer glides across the cells on its own and does not limit which cells can be tapped.
+- Round 8 uses the valley background, as the blueprint places it in Level 2. It needs 3 letters to answer, one per wagon.
+- Round 8 now uses the shared lighthouse and star jar and the same Simsim position as the other rounds, replacing its fixed star ornament and speech plaque.
 
 ## 2026-11-08 real content loaded
 
@@ -133,5 +133,5 @@
 - Full flow: child code, story, map, level start, rounds, level reward, map, ending. Story and level text is the draft sent for approval, and art spots use simple stand-ins until files arrive.
 - Simsim's instruction plays on a round's first item only; each item's own audio plays automatically. Answers are dimmed and locked until the audio ends. Pause stays available, and resuming replays the instruction.
 - A numeric child code replaces names and is saved with each result. Consent and who reads the results remain open.
-- Timers in Rounds 6, 7, 9, 10 and 12 are visual only, 25 s provisionally, and never end an item.
+- The closing-flower timer appears in Rounds 6 and 9, the two rounds where the blueprint describes a visible timer. It is 25 s provisionally and never ends an item.
 - Music plays from `Resources/Audio/Music/ambient` when a track exists and goes silent during speech. The game is landscape only.

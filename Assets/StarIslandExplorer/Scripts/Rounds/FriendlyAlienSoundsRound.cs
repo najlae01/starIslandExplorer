@@ -16,8 +16,6 @@ public sealed class FriendlyAlienSoundsRound : RoundView
     const string ReplayBadgeArt = "Art/round7_option_replay_button";
     static readonly string[] CreatureArt = { "Art/round7_alien_coral", "Art/round7_alien_violet", "Art/round7_alien_aqua" };
 
-    // Simsim's spoken instruction only. It must never say the target pseudoword.
-    const string InstructionAudio = "Audio/Simsim/simsim_instruction_r7";
     const string OptionAudioFolder = "Audio/Round7";
 
     static readonly float[] CardMinX = { .136f, .385f, .633f }, CardMaxX = { .365f, .619f, .868f };
@@ -38,7 +36,6 @@ public sealed class FriendlyAlienSoundsRound : RoundView
         // Pseudoword on the blank plaque, kept left of Simsim's wing. Literal PLACEHOLDER until content is approved.
         var word = Ui.ArabicFitText(Item.Text ?? "PLACEHOLDER", panel, 28, 84, WordColor, new Vector2(.36f, .57f), new Vector2(.69f, .75f));
         word.gameObject.name = "Round7Pseudoword";
-        Ui.HitArea("Round7InstructionButton", panel, new Vector2(.19f, .59f), new Vector2(.30f, .78f), () => Host.PlayAudio(InstructionAudio, 0));
 
         for (int i = 0; i < OptionCount; i++) BuildOption(panel, i);
 
@@ -55,7 +52,6 @@ public sealed class FriendlyAlienSoundsRound : RoundView
             confirm.interactable = true;
             confirmLabel.color = ConfirmReady;
         };
-        ShowGentleTimer();
     }
 
     void BuildOption(RectTransform panel, int i)

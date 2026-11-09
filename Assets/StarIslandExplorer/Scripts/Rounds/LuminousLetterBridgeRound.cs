@@ -7,7 +7,7 @@ public sealed class LuminousLetterBridgeRound : RoundView
     const int DemonstrationTileCount = 6;
     // Where each of six tiles sits, so the word's letters are never already laid out in order.
     static readonly int[] TilePlaces = { 3, 5, 0, 2, 4, 1 };
-    static readonly Color Ink = new Color(.27f, .17f, .10f);
+    static readonly Color Ink = UiKit.ReadingInk;
 
     protected override void Build()
     {
@@ -38,12 +38,8 @@ public sealed class LuminousLetterBridgeRound : RoundView
                 t => { t.visibleAtRest = true; t.canRemoveFromSlot = true; t.tapToPlace = true; t.key = Item.TileKey(index); });
             string letter = Item.IsApproved && Item.Raw.choices != null && Item.Raw.choices.Length > index
                 ? Item.Raw.choices[index] : "؟";
-            Ui.ArabicFitText(letter, token.transform, 30, 60, Ink,
-                new Vector2(.12f, .24f), new Vector2(.88f, .90f));
+            Ui.ArabicFitText(letter, token.transform, 34, 66, Ink,
+                new Vector2(.06f, -.05f), new Vector2(.94f, 1.05f)); // a tall box: one letter never fills the font's line height
         }
-
-        var replay = Ui.HitArea("BridgeReplay", Stage, new Vector2(.13f, .665f), new Vector2(.22f, .80f),
-            () => Host.PlayAudio(Item.IsApproved ? Item.Raw.audio : null, 0));
-        Ui.Art("BridgeReplayArt", replay.transform, "Art/round7_option_replay_button", Vector2.zero, Vector2.one);
     }
 }

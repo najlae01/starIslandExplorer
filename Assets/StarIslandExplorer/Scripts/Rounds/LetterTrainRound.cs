@@ -8,20 +8,19 @@ using UnityEngine;
 /// </summary>
 public sealed class LetterTrainRound : RoundView
 {
-    const string PanelArt = "Art/round8_train_panel_layer";
+    const string PanelArt = "Art/round8_train_panel_v2";
     const string TrayArt = "Art/round8_tile_tray_layer";
     const string EmptyTrayArt = "Art/round8_empty_tile_tray_layer";
 
-    // Wagons, right to left: slot 0 is the wagon right behind the locomotive.
-    static readonly float[] WagonMinX = { .590f, .466f, .342f, .215f };
-    static readonly float[] WagonMaxX = { .694f, .581f, .457f, .332f };
-    const float WagonMinY = .431f, WagonMaxY = .575f;
+    // Wagon centers, right to left: slot 0 is the wagon right behind the locomotive.
+    static readonly float[] WagonCenterX = { .5815f, .4425f, .3035f };
+    const float WagonHalfWidth = .055f, WagonMinY = .431f, WagonMaxY = .575f;
 
     const int TileCount = 5;
-    // The blueprint spells 3-letter words. The art still shows a 4th wagon until it is redrawn.
+    // The blueprint spells 3-letter words, one letter per wagon.
     const int LettersInWord = 3;
     const string BlankTileArt = "Art/round11_stone_tile";
-    static readonly Color TileInk = new Color(.27f, .17f, .10f);
+    static readonly Color TileInk = UiKit.ReadingInk;
     const float TileMinX = .252f, TileStep = .1024f, TileWidth = .084f, TileMinY = .112f, TileMaxY = .251f;
     const float TileCornerRadius = .2f;
     static readonly Color UsedTileTint = new Color(.45f, .4f, .36f, .85f);
@@ -40,9 +39,8 @@ public sealed class LetterTrainRound : RoundView
         var board = new DragBoard(Ui, Ctx.Canvas);
         board.SlotFilled += (slot, token) => Host.RecordInteraction("tile placed");
         // No tint: the wagons are drawn by the art and the placed tile is the feedback.
-        // Only the wagons a 3-letter word can use accept tiles, even while the art shows a 4th.
         for (int i = 0; i < LettersInWord; i++)
-            board.AddSlot("Round8Wagon_" + i, Stage, new Vector2(WagonMinX[i], WagonMinY), new Vector2(WagonMaxX[i], WagonMaxY));
+            board.AddSlot("Round8Wagon_" + i, Stage, new Vector2(WagonCenterX[i] - WagonHalfWidth, WagonMinY), new Vector2(WagonCenterX[i] + WagonHalfWidth, WagonMaxY));
 
         var rects = new List<(Vector2 min, Vector2 max)>();
         for (int i = 0; i < TileCount; i++)
@@ -72,12 +70,10 @@ public sealed class LetterTrainRound : RoundView
                 token.key = Item.TileKey(index);
             });
             if (letter != null)
-                Ui.ArabicFitText(letter, tile.transform, 30, 60, TileInk, new Vector2(.12f, .24f), new Vector2(.88f, .90f));
+                Ui.ArabicFitText(letter, tile.transform, 34, 66, TileInk, new Vector2(.06f, -.05f), new Vector2(.94f, 1.05f)); // a tall box: one letter never fills the font's line height
         }
 
         var layout = new LayeredRoundLayout(Ctx);
-        layout.PromptAudio("Round8HearWord", () => Host.PlayAudio(Item.IsApproved ? Item.Raw.audio : null, 0),
-            new Vector2(.18f, .58f), new Vector2(.25f, .68f));
         layout.ContinueWhenFilled(board,
             new Vector2(.86f, .12f), new Vector2(.98f, .22f), // beside the tray, as in Rounds 1 and 11
             () => Host.SubmitAnswer(-1, Item.CheckSpelling(board.PlacedKeys())), LettersInWord);

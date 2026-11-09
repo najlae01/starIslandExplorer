@@ -15,16 +15,18 @@ public sealed class GameShell
     public const string DefaultBackground = "Art/luminous_sand_oasis_background";
     static readonly Vector2 DefaultSimsimMin = new Vector2(.82f, .74f);
     static readonly Vector2 DefaultSimsimMax = new Vector2(.99f, .98f);
+    static readonly Vector2 FrameInset = new Vector2(.009f, .016f);
+    static readonly Vector2 JarMin = new Vector2(.81f, .84f), JarMax = new Vector2(.89f, .985f);
 
     public Canvas Canvas { get; }
     public RectTransform Stage { get; }
     public UiKit Ui { get; }
 
     readonly Image background;
-    readonly Image starProgress, speechPlaque, lighthouseBadge, simsimGuide;
-    readonly RectTransform lighthouseBar;
-    readonly FillBar itemProgress;
-    readonly GameObject replayButton;
+    readonly Image starProgress, speechPlaque, simsimGuide;
+    readonly StarJar starJar;
+    readonly Image simsimFrame;
+    readonly GameObject listenAgain;
     readonly TMP_Text status;
     readonly GameObject pauseArt, pauseButton, explorerHand;
     readonly CanvasGroup stageGroup;
@@ -33,7 +35,7 @@ public sealed class GameShell
     string backgroundResource;
     GameObject pausePanel;
 
-    public GameShell(UiKit ui, Action onReplay, Action onPaused, Action onResumed, Action onHome)
+    public GameShell(UiKit ui, Action onListenAgain, Action onPaused, Action onResumed, Action onHome)
     {
         Ui = ui;
         this.onPaused = onPaused;
@@ -49,11 +51,10 @@ public sealed class GameShell
         pauseArt = ui.Art("PauseArt", root, "Art/shell_pause_button", new Vector2(.057f, .84f), new Vector2(.145f, .99f)).gameObject;
         starProgress = ui.Art("StarProgressArt", root, "Art/round8_star_progress", new Vector2(.72f, .85f), new Vector2(.88f, .98f));
         speechPlaque = ui.Art("SimsimSpeechPlaqueArt", root, "Art/shell_simsim_speech_plaque", new Vector2(.815f, .62f), new Vector2(.99f, .76f));
-        lighthouseBar = ui.Container("LighthouseProgressBar", root, new Vector2(.77f, .855f), new Vector2(.99f, .975f));
-        // Fills as items are finished, right or wrong, so it is never a score. Starts at the lighthouse badge.
-        itemProgress = FillBar.Create(ui, lighthouseBar, "Art/round7_lighthouse_progress_frame",
-            new Vector2(.037f, .36f), new Vector2(.963f, .68f), new Color(.98f, .62f, .10f), Image.OriginHorizontal.Left);
-        lighthouseBadge = ui.Art("LighthouseProgressBadgeArt", root, "Art/round7_lighthouse_badge", new Vector2(.73f, .84f), new Vector2(.81f, .985f));
+        starJar = StarJar.Create(ui, root, JarMin, JarMax);
+        simsimFrame = ui.Art("SimsimFrame", root, ShapeSprites.ForToken("circle"), DefaultSimsimMin, DefaultSimsimMax);
+        simsimFrame.color = new Color(.90f, .74f, .46f);
+        ui.Art("SimsimFrameInside", simsimFrame.transform, ShapeSprites.ForToken("circle"), new Vector2(.035f, .035f), new Vector2(.965f, .965f)).color = new Color(.98f, .96f, .93f);
         simsimGuide = ui.Art("SimsimGuide", root, "Art/simsim_guide", DefaultSimsimMin, DefaultSimsimMax, false);
         simsimLife = simsimGuide.gameObject.AddComponent<SimsimLife>();
         simsimLife.Init(simsimGuide, "Art/simsim_talking", "Art/simsim_happy");
@@ -63,10 +64,14 @@ public sealed class GameShell
         status.color = Color.clear;
 
         pauseButton = ui.HitArea("PauseButton", root, new Vector2(.057f, .84f), new Vector2(.145f, .99f), OpenPause, squash: false).gameObject;
-        replayButton = ui.TextButton("إعادة", root, onReplay, new Color(.05f, .24f, .48f, .96f), new Vector2(.90f, .03f), new Vector2(.98f, .14f)).gameObject;
 
         Stage = ui.Container("ActivityStage", root, Vector2.zero, Vector2.one);
         stageGroup = Stage.gameObject.AddComponent<CanvasGroup>();
+
+        // Above the stage, so round art can never cover it.
+        var listen = ui.HitArea("ListenAgain", root, new Vector2(.15f, .84f), new Vector2(.238f, .99f), onListenAgain);
+        ui.Art("ListenAgainArt", listen.transform, "Art/listen_again_button", Vector2.zero, Vector2.one);
+        listenAgain = listen.gameObject;
 
         var hand = ui.Art("ExplorerPointingHand", root, "Art/explorer_pointing_hand", Vector2.zero, new Vector2(.24f, .28f), false);
         hand.gameObject.AddComponent<ExplorerHandGuide>().Init(Canvas.transform as RectTransform, hand.rectTransform);
@@ -86,12 +91,17 @@ public sealed class GameShell
         pauseArt.SetActive(p.ShowPause);
         pauseButton.SetActive(p.ShowPause);
         explorerHand.SetActive(p.ShowHand);
-        lighthouseBar.gameObject.SetActive(lighthouse);
-        lighthouseBadge.gameObject.SetActive(lighthouse);
+        starJar.gameObject.SetActive(lighthouse);
         simsimGuide.gameObject.SetActive(p.ShowShellSimsim);
+        // In rounds Simsim sits in a calm round frame, as the blueprint asks.
+        bool framed = p.ShowShellSimsim && p.Progress != ProgressStyle.None;
+        Vector2 simsimMin = p.SimsimMin ?? DefaultSimsimMin, simsimMax = p.SimsimMax ?? DefaultSimsimMax;
+        Vector2 inset = framed ? FrameInset : Vector2.zero;
+        simsimFrame.gameObject.SetActive(framed);
+        UiKit.Place(simsimFrame.rectTransform, simsimMin, simsimMax);
         simsimGuide.preserveAspect = p.SimsimMin.HasValue;
-        UiKit.Place(simsimGuide.rectTransform, p.SimsimMin ?? DefaultSimsimMin, p.SimsimMax ?? DefaultSimsimMax);
-        replayButton.SetActive(!p.OwnsControls);
+        UiKit.Place(simsimGuide.rectTransform, simsimMin + inset, simsimMax - inset);
+        listenAgain.SetActive(false); // the controller shows it for items with a recording
     }
 
     public void ClearStage()
@@ -110,14 +120,27 @@ public sealed class GameShell
 
     public void SimsimTalks(float seconds) { simsimLife.Talk(seconds); }
 
+    public void ShowListenAgain(bool show) { listenAgain.SetActive(show); }
+
+    /// <summary>A gentle reminder that the word can be heard again.</summary>
+    public void BounceListenAgain()
+    {
+        if (listenAgain.activeInHierarchy && listenAgain.GetComponent<HappyHop>() == null) listenAgain.AddComponent<HappyHop>();
+    }
+
+    /// <summary>A warm smile after a mistake, without the celebration hop.</summary>
+    public void SimsimSmiles(float seconds) { simsimLife.Cheer(seconds); }
+
     public void SetStatus(string text) { status.text = text; }
 
-    public void SetItemProgress(int finished, int total) { itemProgress.Show((float)finished / total); }
+    public void AddJarStar() { starJar.AddStar(); }
+
+    public void EmptyStarJar() { starJar.Empty(); }
 
     public bool IsPaused => pausePanel != null && pausePanel.activeSelf;
 
     /// <summary>Where a reward star lands, in normalized screen space.</summary>
-    public Vector2 ProgressTarget => lighthouseBar.gameObject.activeSelf ? new Vector2(.88f, .915f) : new Vector2(.80f, .915f);
+    public Vector2 ProgressTarget => starJar.gameObject.activeSelf ? (JarMin + JarMax) * .5f : new Vector2(.80f, .915f);
 
     /// <summary>Simsim hops with delight. Rounds that draw their own Simsim simply skip this.</summary>
     public void CelebrateSimsim()

@@ -10,7 +10,7 @@ public sealed class CloseStarEchoesRound : RoundView
     {
         var layout = new LayeredRoundLayout(Ctx);
         layout.Board("Round10Board");
-        layout.Sign("WrittenPseudoword", Item.IsApproved && Item.Text != null ? Item.Text : "PLACEHOLDER", 26, 50);
+        layout.Sign("WrittenPseudoword", Item.IsApproved && Item.Text != null ? Item.Text : "PLACEHOLDER", 34, 54);
         for (int i = 0; i < 3; i++)
         {
             int index = i;
@@ -28,6 +28,5 @@ public sealed class CloseStarEchoesRound : RoundView
         layout.Confirm(choice, () => layout.Submit(choice, 3,
             chosen => RoundEffects.Glow(Ui, Stage, cards[chosen], "Art/round10_bottle_glow", new Color(.72f, .88f, 1f))),
             new Vector2(.35f, .095f), new Vector2(.65f, .225f));
-        ShowGentleTimer();
     }
 }

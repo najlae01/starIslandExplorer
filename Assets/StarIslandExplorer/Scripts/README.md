@@ -7,7 +7,7 @@ The whole UI is built in code at runtime. The scene contains only `StarIslandExp
 | `StarIslandExplorerController.cs` | Game flow: journey screens, show round, answer loop, next item. Implements `IRoundHost`. Never names a specific round. |
 | `Rounds/` | `RoundCatalog` (the **only** place round ids appear), `RoundView` base class, one file per round screen. |
 | `Shell/` | `GameShell` (background, pause, progress, Simsim, stage), `RoundPresentation` (how the shell looks for a round), `JourneyScreens` (code, story, map, rewards, ending), `AnswerFeedback`, `ExplorerHandGuide` (the pointing hand). |
-| `UI/` | `UiKit` (every image, touch area and text is made here), `ArtCrop` (cut rounded pieces out of art), `PressSquash`, `GentlePulse`, `FillBar`, `GentleTimer`, `RoundEffects`, `ShapeSprites`, `SimsimLife`. |
+| `UI/` | `UiKit` (every image, touch area and text is made here), `ArtCrop` (cut rounded pieces out of art), `PressSquash`, `GentlePulse`, `StarJar`, `ButterflyPointer`, `PathWalker`, `GentleTimer`, `RoundEffects`, `ShapeSprites`, `SimsimLife`. |
 | `Interaction/` | `DragBoard` + `DragToken` + `DropSlot` (drag into slots), `ChoiceSelection` (pick one, then confirm). |
 | `Data/` | `rounds.json` / `content.json` models, and `ItemContent` (approval, option audio paths, answer key). |
 | `Audio/` | `VoicePlayer` (approved recordings, or a placeholder tone while one is missing; chimes; Simsim's lines), `MusicPlayer`. |
