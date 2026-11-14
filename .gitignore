@@ -22,10 +22,22 @@
 /Assets/StarIslandExplorer/Resources/Art/round7_lighthouse_progress_frame.png*
 /Assets/StarIslandExplorer/Resources/Art/round7_lighthouse_badge.png*
 /Assets/StarIslandExplorer/Resources/Art/lighthouse_small.png*
+/Assets/StarIslandExplorer/Resources/Art/round9_lighthouse_word_mirror_board.png*
+/Assets/StarIslandExplorer/Resources/Art/round12_story_panels_board.png*
+
+# Working notes that stay on this computer: old decision log, local test checklist, recording list for the content partner.
+/Assets/StarIslandExplorer/DECISIONS.md*
+/Assets/StarIslandExplorer/TEST_CHECKLIST.md*
+/Assets/StarIslandExplorer/NEW_RECORDINGS.md*
 
 # Windows font files that came with the Arabic text plugin (the game uses a ready-made font asset).
 /Assets/RTLTMPro/Fonts/*.ttf
 /Assets/RTLTMPro/Fonts/*.ttf.meta
+
+# Build output (the APK for phones). Already covered by the whitelist above; listed so it stays ignored
+# even if the whitelist changes.
+/Build/
+/Builds/
 
 # Heavy or generated files that must never be pushed, wherever they appear.
 *.apk

@@ -3,13 +3,14 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
+/// Not used: the experts decided against timers on screen. Kept in case that changes.
 /// The blueprint's gentle time limit: a flower that slowly closes its petals. It never ends an item
 /// or signals failure, and it only runs while the child can act. The real time taken is saved with
 /// the results.
 /// </summary>
 public sealed class GentleTimer : MonoBehaviour
 {
-    const float Seconds = 25f; // provisional, until the content partner sets durations
+    const float Seconds = 25f; // provisional, until the lead researcher sets durations
 
     const int Stages = 4;
 

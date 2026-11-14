@@ -108,6 +108,25 @@ public sealed class UiKit
     /// Invisible touch area over art. Pressing it squashes <paramref name="squashTarget"/>
     /// (default: its own visible children) so every tap visibly registers.
     /// </summary>
+    /// <summary>
+    /// A round button with no words, like the pause button: gold rim, solid colour, white symbol
+    /// (a ShapeSprites token such as "play", "home" or "cross").
+    /// </summary>
+    public Button IconButton(string name, Transform parent, Vector2 min, Vector2 max, string symbol, Color color, Action onTap)
+    {
+        var button = HitArea(name, parent, min, max, onTap);
+        var rim = Art(name + "Rim", button.transform, ShapeSprites.ForToken("circle"), Vector2.zero, Vector2.one);
+        rim.color = new Color(.90f, .70f, .30f);
+        rim.preserveAspect = true;
+        var disc = Art(name + "Disc", rim.transform, ShapeSprites.ForToken("circle"), new Vector2(.07f, .07f), new Vector2(.93f, .93f));
+        disc.color = color;
+        disc.preserveAspect = true;
+        var icon = Art(name + "Symbol", disc.transform, ShapeSprites.ForToken(symbol), new Vector2(.26f, .26f), new Vector2(.74f, .74f));
+        icon.color = Color.white;
+        icon.preserveAspect = true;
+        return button;
+    }
+
     public Button HitArea(string name, Transform parent, Vector2 min, Vector2 max, Action onTap, Transform squashTarget = null, bool squash = true)
     {
         var image = NewImage(name, parent, min, max);

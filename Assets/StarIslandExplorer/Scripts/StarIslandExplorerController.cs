@@ -10,29 +10,44 @@ using UnityEngine.EventSystems;
 /// </summary>
 public class StarIslandExplorerController : MonoBehaviour, IRoundHost
 {
-    // Serialized in the scene: jump straight to a round for testing (-1 = play the whole game from the child code screen).
-    public int startLevelIndex = -1, startTaskIndex = -1, startItemIndex = -1;
     public TMP_FontAsset arabicFont;
 
-    [Tooltip("Editor only: log every press and the UI element under it ([StarIsland input]).")]
+    // Off = the real game: child code, story, map, levels, ending. The settings below it are then ignored.
+    [Header("Development")]
+    [Tooltip("Off: the game starts normally at the child code screen. On: the start position and test options below apply. A release build always plays normally; only the Editor and Development Builds read this.")]
+    [SerializeField] bool developmentMode;
+
+    [Tooltip("Development mode: level to jump to, 0 to 2 (-1 = normal start).")]
+    public int startLevelIndex = -1;
+    [Tooltip("Development mode: round within that level, 0 to 3.")]
+    public int startTaskIndex = -1;
+    [Tooltip("Development mode: item within that round, 0 to 3.")]
+    public int startItemIndex = -1;
+
+    [Tooltip("Development mode, Editor only: log every press and the UI element under it ([StarIsland input]).")]
     [SerializeField] bool logInputDiagnostics;
 
-    [Tooltip("Developer testing only: the first option counts as correct, so retries and rewards can be tried before real content exists. Saved rows are marked TEST.")]
+    [Tooltip("Development mode: the first option counts as correct, so retries and rewards can be tried before real content exists. Saved rows are marked TEST.")]
     [SerializeField] bool testAnswerLoop;
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+    bool DevelopmentMode => developmentMode;
+#else
+    bool DevelopmentMode => false; // a release build on a phone or tablet always plays the real game
+#endif
+    bool TestAnswers => DevelopmentMode && testAnswerLoop;
 
     const int ItemsPerRound = 4;
     const int MaxTries = 3;
     const float CelebrateSeconds = 1.35f, EncourageSeconds = 1.5f, MoveOnSeconds = 1.3f;
     const int PraiseLines = 5;
     const float IntroGapSeconds = .25f;
+    const float BetweenItemsSeconds = 1f;
+    const float ChildCodeLineDelaySeconds = 1f; // the code screen settles before Simsim speaks // quiet after Simsim's feedback, so the child sees the new item first
     const float ListenNudgeSeconds = 8f;
+    const float InstructionReminderSeconds = 5f;
     const int MaxListenNudges = 2;
     const string SimsimAudio = "Audio/Simsim/simsim_";
-
-    // Blueprint wording for retries. The other two are provisional until the content is approved.
-    const string PraiseText = "\u0623\u062D\u0633\u0646\u062A \u064A\u0627 \u0628\u0637\u0644!";
-    const string TryAgainText = "\u062D\u0627\u0648\u0644 \u0645\u062C\u062F\u062F\u0627\u064B \u064A\u0627 \u0628\u0637\u0644\u060C \u0623\u0646\u062A \u062A\u0633\u062A\u0637\u064A\u0639!";
-    const string MoveOnText = "\u0647\u064A\u0627 \u0646\u0643\u0645\u0644 \u0627\u0644\u0631\u062D\u0644\u0629";
 
     BlueprintRoot blueprint;
     ContentRoot content;
@@ -51,6 +66,13 @@ public class StarIslandExplorerController : MonoBehaviour, IRoundHost
     int listenNudges;
     int level, round, item;
     int finishedLevels;
+    bool levelInProgress;      // the child left a level through the pause screen's home button
+    bool replayInstruction;    // on resuming, the round's instruction plays again even mid-round
+    bool reminderPending;      // items 2 to 4: the instruction comes back if the child does nothing
+    float reminderTimer;
+    bool afterFeedback;        // the item follows an answer: a short quiet pause before its audio
+    string childCode;          // null in development jumps, so testing never overwrites a child's progress
+    int jarStars;              // stars earned in the current level, restored when a child comes back
 
     void Start()
     {
@@ -65,18 +87,24 @@ public class StarIslandExplorerController : MonoBehaviour, IRoundHost
 
         voice = new VoicePlayer(gameObject.AddComponent<AudioSource>());
         music = new MusicPlayer(gameObject.AddComponent<AudioSource>());
-        shell = new GameShell(new UiKit(arabicFont), ListenAgain, OnPaused, OnResumed, ShowMap);
-        shell.Ui.Tapped = voice.PlayTapChime;
+        shell = new GameShell(new UiKit(arabicFont), ListenAgain, OnPaused, OnResumed, ShowMap, RepeatInstruction);
+        shell.Ui.Tapped = () =>
+        {
+            voice.PlayTapChime();
+            reminderPending = false; // the child is working: no reminder needed
+        };
         feedback = new AnswerFeedback(shell.Ui, shell.Stage);
         journey = new JourneyScreens(shell.Ui, shell.Stage);
 
-        if (startLevelIndex >= 0)
+        if (DevelopmentMode && startLevelIndex >= 0)
         {
             results = new ResultsLog("dev");
             finishedLevels = Mathf.Clamp(startLevelIndex, 0, blueprint.levels.Length - 1);
             level = Mathf.Clamp(startLevelIndex, 0, blueprint.levels.Length - 1);
             round = Mathf.Clamp(startTaskIndex, 0, blueprint.levels[level].rounds.Length - 1);
+            round = Mathf.Min(SkipRemovedRounds(round), blueprint.levels[level].rounds.Length - 1);
             item = Mathf.Clamp(startItemIndex, 0, ItemsPerRound - 1);
+            levelInProgress = true;
             ShowRound();
         }
         else
@@ -90,10 +118,24 @@ public class StarIslandExplorerController : MonoBehaviour, IRoundHost
     void StartLevel(int index)
     {
         level = index;
-        round = 0;
+        round = SkipRemovedRounds(0);
         item = 0;
+        levelInProgress = true;
         shell.EmptyStarJar();
+        jarStars = 0;
         ShowRound();
+    }
+
+    // From the map: an unfinished level continues at the item the child left (stars kept);
+    // a new level starts with its introduction.
+    void ChooseLevel(int index)
+    {
+        if (levelInProgress && index == level)
+        {
+            replayInstruction = true;
+            ShowRound();
+        }
+        else ShowLevelIntro(index);
     }
 
     void ShowRound(bool retrying = false)
@@ -113,8 +155,9 @@ public class StarIslandExplorerController : MonoBehaviour, IRoundHost
             attempt = new ItemAttempt();
             listenedAgain = false;
             listenNudges = 0;
+            SaveProgress(); // a new item: if the app closes now, the child comes back to this item
         }
-        currentItem = new ItemContent(itemId, item, BlueprintDataLoader.Find(content, itemId), testAnswerLoop);
+        currentItem = new ItemContent(itemId, item, BlueprintDataLoader.Find(content, itemId), TestAnswers);
         shell.SetStatus($"{levelData.name}   |   {roundData.name}   |   العنصر {item + 1}/{ItemsPerRound}");
 
         shell.ShowListenAgain(HasItemRecording);
@@ -134,7 +177,11 @@ public class StarIslandExplorerController : MonoBehaviour, IRoundHost
             shell.Ui.TextButton("متابعة", shell.Stage, Next, new Color(.12f, .42f, .34f, .96f), new Vector2(.40f, .03f), new Vector2(.60f, .12f));
 
         // A retry resumes straight away; a new item starts with listening.
-        if (!retrying) BeginIntro(withInstruction: item == 0);
+        // The first item of a round (and an item resumed after a break): instruction, then the word.
+        // Items 2 to 4: the word straight away, and the instruction again only if the child does
+        // nothing for a few seconds.
+        if (!retrying) BeginIntro(fullyLocked: item == 0 || replayInstruction);
+        replayInstruction = false;
     }
 
     void Next()
@@ -143,7 +190,7 @@ public class StarIslandExplorerController : MonoBehaviour, IRoundHost
         if (item >= ItemsPerRound)
         {
             item = 0;
-            round++;
+            round = SkipRemovedRounds(round + 1);
             if (round >= blueprint.levels[level].rounds.Length)
             {
                 ShowLevelEnd();
@@ -153,16 +200,41 @@ public class StarIslandExplorerController : MonoBehaviour, IRoundHost
         ShowRound();
     }
 
+    void SaveProgress()
+    {
+        if (childCode == null) return;
+        new SavedProgress
+        {
+            FinishedLevels = finishedLevels,
+            LevelInProgress = true,
+            Level = level,
+            Round = round,
+            Item = item,
+            JarStars = jarStars,
+        }.Save(childCode);
+    }
+
+    // Rounds marked "skipped" in rounds.json are passed over; the others keep their numbers and recordings.
+    int SkipRemovedRounds(int from)
+    {
+        var rounds = blueprint.levels[level].rounds;
+        while (from < rounds.Length && rounds[from].skipped) from++;
+        return from;
+    }
+
     // ---------- Simsim speaks first; answers stay locked until the audio ends ----------
 
     int RoundNumber => level * 4 + round + 1;
 
     bool HasItemRecording => currentItem.IsApproved && !string.IsNullOrEmpty(currentItem.Raw.audio);
 
-    void BeginIntro(bool withInstruction)
+    void BeginIntro(bool fullyLocked)
     {
         StopIntro();
-        intro = StartCoroutine(PlayIntro(withInstruction));
+        reminderPending = false;
+        pauseFirst = afterFeedback;
+        afterFeedback = false;
+        intro = StartCoroutine(fullyLocked ? PlayIntro() : PlayIntroAsReminder());
     }
 
     void StopIntro()
@@ -172,37 +244,69 @@ public class StarIslandExplorerController : MonoBehaviour, IRoundHost
         introPlaying = false;
     }
 
-    IEnumerator PlayIntro(bool withInstruction)
+    // Instruction, then the word, with answers locked until both have played.
+    bool pauseFirst;
+
+    IEnumerator PlayIntro()
     {
         introPlaying = true;
         shell.SetStageLocked(true);
-        if (withInstruction)
-        {
-            float length = voice.PlayNow(SimsimAudio + "instruction_r" + RoundNumber, 0);
-            shell.SimsimTalks(length);
-            yield return new WaitForSecondsRealtime(length + IntroGapSeconds);
-        }
-        if (HasItemRecording)
-        {
-            float length = voice.PlayNow(currentItem.Raw.audio, 1);
-            currentRound.ItemAudioStarted();
-            yield return new WaitForSecondsRealtime(length + IntroGapSeconds);
-        }
+        if (pauseFirst) yield return new WaitForSecondsRealtime(BetweenItemsSeconds);
+        float length = voice.PlayNow(SimsimAudio + "instruction_r" + RoundNumber, 0);
+        shell.SimsimTalks(length);
+        yield return new WaitForSecondsRealtime(length + IntroGapSeconds);
+        yield return PlayItemWord();
         shell.SetStageLocked(false);
         introPlaying = false;
         intro = null;
+    }
+
+    // Items 2 to 4: the word with answers locked (the child must hear it first), then the answers
+    // open and the instruction waits as a reminder (see TickInstructionReminder).
+    IEnumerator PlayIntroAsReminder()
+    {
+        introPlaying = true;
+        shell.SetStageLocked(true);
+        if (pauseFirst) yield return new WaitForSecondsRealtime(BetweenItemsSeconds);
+        yield return PlayItemWord();
+        shell.SetStageLocked(false);
+        introPlaying = false;
+        reminderPending = true;
+        reminderTimer = 0f;
+        intro = null;
+    }
+
+    // If the child has not tapped anything for a few seconds, Simsim says the instruction once.
+    void TickInstructionReminder()
+    {
+        if (!reminderPending || voice.IsSpeaking) return;
+        reminderTimer += Time.unscaledDeltaTime;
+        if (reminderTimer < InstructionReminderSeconds) return;
+        reminderPending = false;
+        float length = voice.PlayNow(SimsimAudio + "instruction_r" + RoundNumber, 0);
+        shell.SimsimTalks(length);
+        RecordInteraction("instruction reminder after " + InstructionReminderSeconds + " s without a tap");
+    }
+
+    IEnumerator PlayItemWord()
+    {
+        if (!HasItemRecording) yield break;
+        float length = voice.PlayNow(currentItem.Raw.audio, 1);
+        currentRound.ItemAudioStarted();
+        yield return new WaitForSecondsRealtime(length + IntroGapSeconds);
     }
 
     void OnPaused()
     {
         StopIntro();
         voice.Stop();
+        voice.PlayIfRecorded(SimsimAudio + "pause"); // he explains the two buttons; silent until recorded
     }
 
     // The blueprint replays the item's instruction from its start on resuming.
     void OnResumed()
     {
-        if (attempt != null) BeginIntro(withInstruction: true);
+        if (attempt != null) BeginIntro(fullyLocked: true);
     }
 
     // ---------- Journey ----------
@@ -212,28 +316,60 @@ public class StarIslandExplorerController : MonoBehaviour, IRoundHost
         StopIntro();
         voice.Stop();
         attempt = null;
+        afterFeedback = false; // a level-end or map screen comes in between: no extra pause
         shell.ClearStage();
         shell.SetStageLocked(false);
         shell.Apply(RoundPresentation.ForScreen(background, showSimsim));
         shell.SetStatus("");
     }
 
-    void Speak(string line)
+    float Speak(string line)
     {
         float length = voice.PlayIfRecorded(SimsimAudio + line);
         shell.SimsimTalks(length);
         journey.SpeakerTalks(length);
+        return length;
     }
 
     void ShowChildCode()
     {
         PrepareScreen(GameShell.DefaultBackground);
         finishedLevels = 0;
+        levelInProgress = false;
         journey.ChildCode(code =>
         {
+            childCode = code;
             results = new ResultsLog(code);
-            ShowStory(0);
+            var saved = SavedProgress.Load(code);
+            if (saved == null)
+            {
+                ShowStory(0);
+                return;
+            }
+            // A child who already started: straight to the map, where the shining level continues
+            // at the same round and item.
+            finishedLevels = Mathf.Clamp(saved.FinishedLevels, 0, blueprint.levels.Length - 1);
+            levelInProgress = saved.LevelInProgress;
+            level = Mathf.Clamp(saved.Level, 0, blueprint.levels.Length - 1);
+            round = Mathf.Min(SkipRemovedRounds(Mathf.Clamp(saved.Round, 0, blueprint.levels[level].rounds.Length - 1)), blueprint.levels[level].rounds.Length - 1);
+            item = Mathf.Clamp(saved.Item, 0, ItemsPerRound - 1);
+            shell.EmptyStarJar();
+            jarStars = 0;
+            for (int i = 0; i < saved.JarStars; i++)
+            {
+                shell.AddJarStar();
+                jarStars++;
+            }
+            ShowMap();
         });
+        intro = StartCoroutine(SpeakAfter(ChildCodeLineDelaySeconds, "child_code")); // leaving the screen first cancels it
+    }
+
+    IEnumerator SpeakAfter(float seconds, string line)
+    {
+        yield return new WaitForSecondsRealtime(seconds);
+        intro = null;
+        Speak(line);
     }
 
     void ShowStory(int line)
@@ -244,29 +380,35 @@ public class StarIslandExplorerController : MonoBehaviour, IRoundHost
             return;
         }
         PrepareScreen(GameShell.DefaultBackground, showSimsim: JourneyScreens.StoryUsesCornerSimsim(line));
-        journey.Story(line, JourneyScreens.StoryLines[line], () => ShowStory(line + 1));
-        Speak(line == JourneyScreens.StoryLines.Length - 1 ? "welcome" : "story_" + (line + 1));
+        float speech = Speak(line == JourneyScreens.StoryLines.Length - 1 ? "welcome" : "story_" + (line + 1));
+        journey.Story(line, speech, () => ShowStory(line + 1));
+        journey.SpeakerTalks(speech); // the large Simsim exists only once the panel is built
     }
 
     void ShowMap()
     {
         PrepareScreen(GameShell.DefaultBackground);
-        journey.Map(finishedLevels, ShowLevelIntro);
+        journey.Map(finishedLevels, ChooseLevel);
+        Speak("map"); // tells the child to tap the shining circle; silent until recorded
     }
 
     void ShowLevelIntro(int index)
     {
         PrepareScreen(JourneyScreens.LevelBackgrounds[index], showSimsim: false); // he speaks center-stage here
-        journey.LevelIntro(index, () => StartLevel(index));
-        Speak("level_" + (index + 1) + "_intro");
+        float speech = Speak("level_" + (index + 1) + "_intro");
+        journey.LevelIntro(index, speech, () => StartLevel(index));
+        journey.SpeakerTalks(speech); // the large Simsim exists only once the screen is built
     }
 
     void ShowLevelEnd()
     {
         int finished = level;
+        levelInProgress = false;
+        if (childCode != null && finished + 1 < blueprint.levels.Length)
+            new SavedProgress { FinishedLevels = finished + 1 }.Save(childCode); // the map opens at the next level
         PrepareScreen(JourneyScreens.LevelBackgrounds[finished], showSimsim: false); // he stars in this screen
-        Speak("level_" + (finished + 1) + "_end");
-        journey.LevelEnd(finished, () =>
+        float speech = Speak("level_" + (finished + 1) + "_end");
+        journey.LevelEnd(finished, speech, () =>
         {
             finishedLevels = finished + 1;
             if (finishedLevels >= blueprint.levels.Length) ShowFinal();
@@ -276,10 +418,11 @@ public class StarIslandExplorerController : MonoBehaviour, IRoundHost
 
     void ShowFinal()
     {
+        if (childCode != null) SavedProgress.Clear(childCode); // finished: the same code starts a new game
         const string celebration = "Art/final_celebration_background";
         PrepareScreen(UiKit.LoadSprite(celebration) != null ? celebration : RoundCatalog.MountainBackground, showSimsim: false);
-        Speak("final");
-        journey.Final(ShowChildCode);
+        float speech = Speak("final");
+        journey.Final(speech, ShowChildCode);
     }
 
     // Only items with a word recording show this button, so a silent reading word is never read aloud.
@@ -289,6 +432,15 @@ public class StarIslandExplorerController : MonoBehaviour, IRoundHost
         listenedAgain = true;
         PlayAudio(currentItem.Raw.audio, 0);
         currentRound.ItemAudioStarted();
+    }
+
+    // Tapping Simsim in his frame: he says the round's instruction again, in case the child missed it.
+    void RepeatInstruction()
+    {
+        if (attempt == null || answering || introPlaying || voice.IsSpeaking || shell.IsPaused) return;
+        float length = voice.PlayNow(SimsimAudio + "instruction_r" + RoundNumber, 0);
+        shell.SimsimTalks(length);
+        RecordInteraction("instruction repeated");
     }
 
     // If the child is taking a while, the button hops gently, at most twice per item.
@@ -338,7 +490,7 @@ public class StarIslandExplorerController : MonoBehaviour, IRoundHost
             voice.PlayEncouragementChime();
             float speech = PlayRetryLine();
             shell.SimsimSmiles(Mathf.Max(EncourageSeconds, speech));
-            yield return feedback.Encourage(TryAgainText, Mathf.Max(EncourageSeconds, speech));
+            yield return feedback.Encourage(Mathf.Max(EncourageSeconds, speech));
             answering = false;
             ShowRound(retrying: true);
             yield break;
@@ -350,18 +502,24 @@ public class StarIslandExplorerController : MonoBehaviour, IRoundHost
         {
             // Out of tries: move on calmly, without a star and without showing the answer.
             voice.PlayEncouragementChime();
-            shell.SimsimSmiles(MoveOnSeconds);
-            yield return feedback.Encourage(MoveOnText, MoveOnSeconds);
+            float speech = voice.PlayLine(SimsimAudio + "move_on");
+            shell.SimsimSmiles(Mathf.Max(MoveOnSeconds, speech));
+            yield return feedback.Encourage(Mathf.Max(MoveOnSeconds, speech));
         }
         else
         {
             voice.PlaySuccessChime();
             float speech = voice.PlayLine(SimsimAudio + "praise_" + Random.Range(1, PraiseLines + 1));
             shell.CelebrateSimsim();
-            yield return feedback.Celebrate(PraiseText, shell.ProgressTarget, Mathf.Max(CelebrateSeconds, speech), shell.AddJarStar);
+            yield return feedback.Celebrate(shell.ProgressTarget, Mathf.Max(CelebrateSeconds, speech), () =>
+            {
+                shell.AddJarStar();
+                jarStars++;
+            });
         }
 
         answering = false;
+        afterFeedback = true;
         Next();
     }
 
@@ -395,6 +553,7 @@ public class StarIslandExplorerController : MonoBehaviour, IRoundHost
         {
             attempt.Tick(Time.unscaledDeltaTime);
             TickListenNudge();
+            TickInstructionReminder();
         }
         music.Tick(voice.IsSpeaking || shell.IsPaused);
 #if UNITY_EDITOR
@@ -407,7 +566,7 @@ public class StarIslandExplorerController : MonoBehaviour, IRoundHost
 
     void LogInputDiagnostics()
     {
-        if (!logInputDiagnostics) return;
+        if (!DevelopmentMode || !logInputDiagnostics) return;
         var pointer = UnityEngine.InputSystem.Pointer.current;
         if (pointer == null || !pointer.press.wasPressedThisFrame) return;
         var position = pointer.position.ReadValue();

@@ -163,10 +163,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d1d29cf6dc14e9d9c22b5f5a0b00001, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  arabicFont: {fileID: 11400000, guid: 0102a70e0efd0744cb7462bea914b0e6, type: 2}
+  developmentMode: 0
   startLevelIndex: 2
   startTaskIndex: 3
   startItemIndex: 0
-  arabicFont: {fileID: 11400000, guid: 0102a70e0efd0744cb7462bea914b0e6, type: 2}
   logInputDiagnostics: 0
   testAnswerLoop: 0
 --- !u!1660057539 &9223372036854775807

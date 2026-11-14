@@ -11,6 +11,8 @@ public abstract class PictureChoiceRound : RoundView
     protected virtual string BoardArt => null;
     protected virtual (Vector2 min, Vector2 max)? PromptPlate => null;
     protected virtual string Prompt => Item.IsApproved && Item.Text != null ? Item.Text : "PLACEHOLDER";
+    // The experts decided against timers on screen (2026-11-14), so no round shows the flower.
+    // The time each answer takes is still saved with the results.
     protected virtual bool ShowsClosingFlower => false;
     protected virtual void OnPromptPlayed() { }
     protected virtual Color PromptInk => UiKit.ReadingInk;
@@ -95,17 +97,21 @@ public sealed class BlendedTreasureChestRound : PictureChoiceRound
     protected override (Vector2 min, Vector2 max) ThemedOptionRect(int index) => (Vector2.zero, Vector2.one);
 }
 
-/// <summary>Round 6: a real word on a garden sign, then three picture windows.</summary>
-public sealed class PictureWordGardenRound : PictureChoiceRound
+/// <summary>
+/// Rounds 6, 9 and 12 share one look: the gold-framed board with three picture windows and a
+/// cream plate for the word or sentence, so the three reading-and-picture rounds feel the same.
+/// </summary>
+public abstract class FramedPictureBoardRound : PictureChoiceRound
 {
     protected override string BoardArt => "Art/round6_picture_word_garden_board";
-    protected override bool ShowsClosingFlower => true; // the blueprint's closing flower
-    // A cream plate, so the word is dark on light, as the blueprint asks.
-    protected override (Vector2 min, Vector2 max)? PromptPlate => (new Vector2(.27f, 0.508f), new Vector2(.73f, 0.797f)); // sized so the cream inside of the art spans y .575 to .715
-    // A tall box: auto-sizing leaves room for the font's full line height, which one word never fills.
-    protected override Vector2 PromptMin => new Vector2(.30f, .54f);
-    protected override Vector2 PromptMax => new Vector2(.70f, .75f);
-    protected override float PromptFontMin => 40f;
+    // Half the plate's width; a sentence gets a wider plate than a single word.
+    protected virtual float PlateHalfWidth => .23f;
+    // A cream plate, so the text is dark on light, as the blueprint asks.
+    protected override (Vector2 min, Vector2 max)? PromptPlate => (new Vector2(.50f - PlateHalfWidth, .508f), new Vector2(.50f + PlateHalfWidth, .797f)); // the cream inside of the art spans y .575 to .715
+    // A tall box: auto-sizing leaves room for the font's full line height, which one line never fills.
+    protected override Vector2 PromptMin => new Vector2(.53f - PlateHalfWidth, .54f);
+    protected override Vector2 PromptMax => new Vector2(.47f + PlateHalfWidth, .75f);
+    protected override float PromptFontMin => 34f;
     protected override float PromptFontMax => 66f;
     protected override (Vector2 min, Vector2 max) ThemedOptionRect(int index)
     {
@@ -115,35 +121,21 @@ public sealed class PictureWordGardenRound : PictureChoiceRound
     }
 }
 
-/// <summary>Round 9: a longer real word reflected in the lighthouse mirror.</summary>
-public sealed class LighthouseWordMirrorRound : PictureChoiceRound
+/// <summary>Round 6: a real word, then three picture windows.</summary>
+public sealed class PictureWordGardenRound : FramedPictureBoardRound
 {
-    protected override string BoardArt => "Art/round9_lighthouse_word_mirror_board";
-    protected override bool ShowsClosingFlower => true; // the blueprint gives this round a visual timer
-    protected override Vector2 PromptMin => new Vector2(.25f, .46f);
-    protected override Vector2 PromptMax => new Vector2(.75f, .66f);
-    protected override float PromptFontMin => 34f;
-    protected override float PromptFontMax => 66f;
-    protected override (Vector2 min, Vector2 max) ThemedOptionRect(int index)
-    {
-        float[] centers = { .27f, .50f, .73f };
-        return (new Vector2(centers[index] - .083f, .245f),
-                new Vector2(centers[index] + .083f, .455f));
-    }
+    protected override float PromptFontMin => 40f;
 }
 
-/// <summary>Round 12: a fully vowelled sentence and three separate story scenes.</summary>
-public sealed class StoryPanelsRound : PictureChoiceRound
+/// <summary>Round 9: a longer real word, then three picture windows.</summary>
+public sealed class LighthouseWordMirrorRound : FramedPictureBoardRound
 {
-    protected override string BoardArt => "Art/round12_story_panels_board";
-    protected override Vector2 PromptMin => new Vector2(.25f, .545f);
-    protected override Vector2 PromptMax => new Vector2(.75f, .675f);
-    protected override float PromptFontMin => 21f;
-    protected override float PromptFontMax => 44f;
-    protected override (Vector2 min, Vector2 max) ThemedOptionRect(int index)
-    {
-        float[] centers = { .27f, .50f, .73f };
-        return (new Vector2(centers[index] - .088f, .270f),
-                new Vector2(centers[index] + .088f, .495f));
-    }
+}
+
+/// <summary>Round 12: a fully vowelled sentence and three story scenes.</summary>
+public sealed class StoryPanelsRound : FramedPictureBoardRound
+{
+    protected override float PlateHalfWidth => .33f;
+    protected override float PromptFontMin => 26f;
+    protected override float PromptFontMax => 58f;
 }

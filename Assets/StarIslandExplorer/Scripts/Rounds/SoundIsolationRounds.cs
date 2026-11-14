@@ -7,17 +7,13 @@ public abstract class SoundIsolationRound : RoundView
     readonly ChoiceSelection choice = new ChoiceSelection();
     readonly RectTransform[] optionCards = new RectTransform[3];
     protected abstract string OptionArt { get; }
-    protected abstract string Instruction { get; }
     protected abstract void Celebrate(RectTransform option);
 
     protected override void Build()
     {
         var layout = new LayeredRoundLayout(Ctx);
         layout.Board(GetType().Name + "Board");
-        // The question sits on a sign across the top of the board, like the other rounds.
-        var sign = Ui.Art("InstructionSign", Stage, "Art/shared_word_sign", new Vector2(.28f, .66f), new Vector2(.72f, .81f), false);
-        Ui.ArabicFitText(Instruction, sign.transform, 20, 38, Ink, new Vector2(.12f, .22f), new Vector2(.88f, .78f));
-
+        // No written instruction: Simsim says it aloud (lead researcher's rule: only what the child must focus on).
         // The word's picture; the shell's "listen again" button repeats the word.
         Ui.Art("WordPictureFrame", Stage, "Art/shared_picture_card", new Vector2(.43f, .46f), new Vector2(.57f, .655f));
         string picture = Item.IsApproved ? Item.Raw.picture : null;
@@ -51,12 +47,10 @@ public sealed class LastSoundShellRound : SoundIsolationRound
 {
     protected override string OptionArt => "Art/shared_shell_option";
     protected override void Celebrate(RectTransform option) { RoundEffects.Glow(Ui, Stage, option, "Art/round3_letter_glow", new Color(1f, .88f, .42f)); }
-    protected override string Instruction => "استمع ثم اختر الصوت الأخير";
 }
 
 public sealed class FlowerHeartMiddleSoundRound : SoundIsolationRound
 {
     protected override string OptionArt => "Art/shared_flower_petal_option";
     protected override void Celebrate(RectTransform option) { RoundEffects.Petals(Ui, Stage, option); }
-    protected override string Instruction => "استمع ثم اختر الصوت الأوسط";
 }

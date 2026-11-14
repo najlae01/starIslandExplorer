@@ -16,14 +16,14 @@ public sealed class JourneyScreens
         GameShell.DefaultBackground, RoundCatalog.ValleyBackground, RoundCatalog.MountainBackground,
     };
 
-    // Draft wording, identical to the script sent for approval. Replace it here once it is corrected.
+    // Wording as corrected by the lead researcher (November 2026). It matches the Simsim recordings.
     public static readonly string[] StoryLines =
     {
         "كَانَتْ مَنَارَةُ جَزِيرَةِ النُّجُومِ تُضِيءُ السَّمَاءَ كُلَّ لَيْلَةٍ.",
-        "ثُمَّ خَفَتَ ضَوْؤُهَا، وَتَنَاثَرَتِ الْبَلُّورَاتُ الصَّوْتِيَّةُ وَالْكَلِمَاتُ السِّحْرِيَّةُ.",
-        "اِحْتَاجَ الْبُومُ سِمْسِم إِلَى صَدِيقٍ بَطَلٍ يُسَاعِدُهُ.",
+        "وَفِي يَوْمٍ مِنَ الْأَيَّامِ، خَفَتَ ضَوْؤُهَا، وَتَنَاثَرَتِ الْبِلَّوْرَاتُ الصَّوْتِيَّةُ وَالْكَلِمَاتُ السِّحْرِيَّةُ فِي كُلِّ مَكَانٍ.",
+        "وَالآنَ، يَحْتَاجُ الْبُومُ سِمْسِم إِلَى شَجَاعَتِكَ لِيُعِيدَ النُّورَ إِلَى الْمَنَارَةِ مِنْ جَدِيدٍ!",
         "هَيَّا نَبْدَأُ الرِّحْلَةَ مِنْ وَاحَةِ الرِّمَالِ الْمُضِيئَةِ!",
-        "أَهْلًا بِكَ يَا بَطَلُ! أَنَا سِمْسِم، وَبِمُسَاعَدَتِكَ سَنُعِيدُ النُّورَ إِلَى مَنَارَتِنَا الْجَمِيلَةِ خُطْوَةً بِخُطْوَةٍ!",
+        "أَهْلًا بِكَ يَا بَطَلُ! أَنَا سِمْسِم، وَبِمُسَاعَدَتِكَ سَنُعِيدُ النُّورَ إِلَى مَنَارَتِنَا الْجَمِيلَةِ مِنْ جَدِيد!",
     };
 
     public static readonly string[] LevelIntroLines =
@@ -37,10 +37,10 @@ public sealed class JourneyScreens
     {
         "أَحْسَنْتَ! أَضَأْنَا أَوَّلَ مِصْبَاحٍ فِي الْمَنَارَةِ.",
         "رَائِعٌ! أَضَاءَ الْجُزْءُ الْأَوْسَطُ مِنَ الْمَنَارَةِ.",
-        "مُدْهِشٌ! شَعَّتِ الْمَنَارَةُ بِنُورِهَا الْكَامِلِ.",
+        "مُدْهِش! عَادَتْ مَنَارَتُنَا تُضِيءُ مِنْ جَدِيدٍ!",
     };
 
-    public const string FinalLine = "شُكْرًا لَكَ يَا بَطَلُ! عَادَ النُّورُ إِلَى مَنَارَتِنَا، وَهَذَا تَاجُ الْمُسْتَكْشِفِ لَكَ.";
+    public const string FinalLine = "شُكْرًا يَا بَطَلُ! لَقَدْ أَعَدْتَ النُّورَ إِلَى مَنَارَتِنَا، وَهَذَا تَاجُ الْمُسْتَكْشِفِ الصَّغِيرِ لَكَ!";
 
     static readonly string[] Stickers = { "Art/sticker_oasis", "Art/sticker_valley", "Art/sticker_mountain" };
 
@@ -89,21 +89,20 @@ public sealed class JourneyScreens
     /// <summary>A number pad for the adult who starts the session. A code is used instead of a name.</summary>
     public void ChildCode(Action<string> onDone)
     {
-        Board();
-        Sign("رَمْزُ الطِّفْلِ", new Vector2(.30f, .74f), new Vector2(.70f, .86f), 40);
+        Board(); // no title: Simsim explains this screen aloud (simsim_child_code)
 
         string code = "";
         // Keypad on the right, the typed code and Start on the left: everything stays on the board.
         Sign("", new Vector2(.19f, .46f), new Vector2(.41f, .63f), 40);
         var display = ui.ArabicFitText("", stage, 24, 44, Ink, new Vector2(.22f, .49f), new Vector2(.38f, .60f));
-        var start = Action("ابدأ", new Vector2(.21f, .26f), new Vector2(.39f, .38f), () => onDone(code));
-        var startCaption = start.GetComponentInChildren<TMPro.TMP_Text>();
+        var start = ui.IconButton("StartJourney", stage, new Vector2(.245f, .21f), new Vector2(.355f, .40f), "play", new Color(.27f, .68f, .36f), () => onDone(code));
+        var startLook = start.gameObject.AddComponent<CanvasGroup>();
 
         void Refresh()
         {
             display.text = code;
             start.interactable = code.Length > 0;
-            startCaption.color = start.interactable ? Color.white : new Color(1f, 1f, 1f, .45f);
+            startLook.alpha = start.interactable ? 1f : .45f; // faded until a code is typed
         }
         Refresh();
 
@@ -122,25 +121,35 @@ public sealed class JourneyScreens
             if (code.Length < MaxCodeDigits) code += "0";
             Refresh();
         });
-        Key("مسح", new Vector2(.48f, .26f), () =>
+        var clear = Key("", new Vector2(.48f, .26f), () =>
         {
             code = "";
             Refresh();
         });
+        var cross = ui.Art("ClearSymbol", clear, ShapeSprites.ForToken("cross"), new Vector2(.28f, .28f), new Vector2(.72f, .72f));
+        cross.color = Ink;
+        cross.preserveAspect = true;
     }
 
-    void Key(string label, Vector2 center, Action onTap)
+    Transform Key(string label, Vector2 center, Action onTap)
     {
         var half = new Vector2(.05f, .055f);
         var key = ui.HitArea("CodeKey", stage, center - half, center + half, onTap);
         var disc = ui.Art("KeyDisc", key.transform, ShapeSprites.ForToken("circle"), Vector2.zero, Vector2.one);
         disc.color = new Color(1f, .80f, .47f);
-        ui.ArabicFitText(label, key.transform, 18, 36, Ink, new Vector2(.15f, .15f), new Vector2(.85f, .85f));
+        if (label.Length > 0) ui.ArabicFitText(label, key.transform, 18, 36, Ink, new Vector2(.15f, .15f), new Vector2(.85f, .85f));
+        return key.transform;
     }
 
     // ---------- Story, level start and end ----------
 
-    static string StoryArt(int panel) { return "Art/story_panel_" + (Mathf.Min(panel, 3) + 1); }
+    // One picture per story line (story_panel_1..5); a line without its own picture reuses the last one there is.
+    static string StoryArt(int panel)
+    {
+        for (int n = panel + 1; n > 1; n--)
+            if (UiKit.LoadSprite("Art/story_panel_" + n) != null) return "Art/story_panel_" + n;
+        return "Art/story_panel_1";
+    }
 
     public static bool HasStoryArt(int panel) { return UiKit.LoadSprite(StoryArt(panel)) != null; }
 
@@ -163,38 +172,65 @@ public sealed class JourneyScreens
     /// <summary>Moves the large Simsim's beak while his line plays, if this screen has him.</summary>
     public void SpeakerTalks(float seconds) { if (speaker != null) speaker.Talk(seconds); }
 
-    public void Story(int panel, string line, Action onNext)
+    // The story is heard, not read (the lead researcher: reading it is too hard for dyslexic children),
+    // so the panels show only the picture. StoryLines above stay as the script of the recordings.
+    public void Story(int panel, float speechSeconds, Action onNext)
     {
         bool hasArt = HasStoryArt(panel);
-        if (hasArt) ui.Layer("StoryPanel", stage, StoryArt(panel));
+        if (hasArt)
+        {
+            // The picture moves inside a window the size of the screen, like a short film.
+            var window = ui.Container("StoryWindow", stage, Vector2.zero, Vector2.one);
+            window.gameObject.AddComponent<UnityEngine.UI.RectMask2D>();
+            var picture = ui.Layer("StoryPanel", window, StoryArt(panel));
+            StoryMotion.Play(ui, picture.rectTransform, panel, speechSeconds);
+        }
         else SpeakingSimsim(.33f, slideIn: panel == 0); // he tells the story if a panel is missing
-
-        if (hasArt && panel >= FirstPanelWithSimsimAndScroll)
-            ui.ArabicFitText(SplitInTwo(line), stage, 18, 42, Ink, new Vector2(.11f, .07f), new Vector2(.74f, .26f));
-        else
-            Sign(line, new Vector2(.07f, .04f), new Vector2(.74f, .32f), 42, twoLines: true);
-        Action("التالي", new Vector2(.76f, .08f), new Vector2(.93f, .21f), onNext);
+        TapToContinue(speechSeconds, onNext, BottomCueSpot);
     }
 
-    public void LevelIntro(int level, Action onGo)
+    // No "next" button: once Simsim has finished, the whole screen is the button and a
+    // rippling glow in the corner shows the child to tap.
+    const float TapHintSize = 104f;
+
+    // Bottom centre, where the old buttons were.
+    static readonly Vector2 BottomCueSpot = new Vector2(.50f, .10f);
+
+    void TapToContinue(float waitSeconds, Action onNext, Vector2 spot)
     {
-        SpeakingSimsim(.39f, slideIn: true);
-        Sign(LevelIntroLines[level], new Vector2(.12f, .20f), new Vector2(.88f, .38f), 36);
-        Action("هيا بنا", new Vector2(.38f, .04f), new Vector2(.62f, .17f), onGo);
+        float wait = waitSeconds + .3f;
+        float readyAt = Time.unscaledTime + wait;
+        bool done = false;
+        ui.HitArea("TapAnywhere", stage, Vector2.zero, Vector2.one, () =>
+        {
+            if (done || Time.unscaledTime < readyAt) return;
+            done = true;
+            onNext();
+        }, squash: false);
+        // About a fingertip in size, clear of the picture, the characters and the text.
+        var hint = ui.Container("TapHint", stage, spot, spot);
+        hint.sizeDelta = new Vector2(TapHintSize, TapHintSize);
+        hint.gameObject.AddComponent<TapHint>().Init(ui, wait);
     }
 
-    public void LevelEnd(int level, Action onNext)
+    // Level and ending screens have no written text either: Simsim says the line aloud
+    // (LevelIntroLines, LevelEndLines and FinalLine stay as the script of his recordings).
+    public void LevelIntro(int level, float speechSeconds, Action onGo)
+    {
+        SpeakingSimsim(.22f, slideIn: true);
+        TapToContinue(speechSeconds, onGo, BottomCueSpot);
+    }
+
+    public void LevelEnd(int level, float speechSeconds, Action onNext)
     {
         Celebrate(Stickers[level]);
-        Sign(LevelEndLines[level], new Vector2(.14f, .20f), new Vector2(.86f, .38f), 36);
-        Action("متابعة", new Vector2(.38f, .04f), new Vector2(.62f, .17f), onNext);
+        TapToContinue(speechSeconds, onNext, BottomCueSpot);
     }
 
-    public void Final(Action onRestart)
+    public void Final(float speechSeconds, Action onRestart)
     {
         Celebrate("Art/explorer_crown");
-        Sign(FinalLine, new Vector2(.04f, .21f), new Vector2(.96f, .37f), 36);
-        Action("رحلة جديدة", new Vector2(.36f, .04f), new Vector2(.64f, .17f), onRestart);
+        TapToContinue(speechSeconds + 2f, onRestart, BottomCueSpot); // a little longer, so the celebration is not skipped
         RoundEffects.StarShower(ui, stage);
     }
 
@@ -203,12 +239,12 @@ public sealed class JourneyScreens
     {
         const string happy = "Art/simsim_happy";
         var owl = ui.Art("CelebrationSimsim", stage, UiKit.LoadSprite(happy) != null ? happy : "Art/simsim_guide",
-            new Vector2(.34f, .39f), new Vector2(.66f, .93f));
+            new Vector2(.34f, .22f), new Vector2(.66f, .90f));
         owl.gameObject.AddComponent<SimsimLife>().Init(owl);
         owl.gameObject.AddComponent<SlideIn>();
 
         if (UiKit.LoadSprite(rewardArt) == null) return;
-        var reward = ui.Art("Reward", stage, rewardArt, new Vector2(.66f, .44f), new Vector2(.84f, .80f));
+        var reward = ui.Art("Reward", stage, rewardArt, new Vector2(.66f, .34f), new Vector2(.84f, .72f));
         reward.gameObject.AddComponent<GentlePulse>();
     }
 
@@ -241,26 +277,30 @@ public sealed class JourneyScreens
         }
     }
 
+    const float MapCueSize = 170f;
+
     void MapStop(int level, int current, Action<int> onChoose)
     {
         bool done = level < current, here = level == current;
         Vector2 center = MapPoints[level], half = new Vector2(.055f, .095f);
 
-        var disc = ui.Art("MapStop_" + level, stage, ShapeSprites.ForToken("circle"), center - half, center + half);
-        disc.color = done ? Gold : here ? new Color(.66f, .85f, .84f) : new Color(.91f, .88f, .81f);
-        if (done)
+        // No numbers (no text): a finished level is a gold star, the level to play now is the
+        // turquoise tap cue used everywhere in the game, and the levels still to come are faded.
+        if (!here)
         {
-            var star = ui.Art("MapStar", disc.transform, ShapeSprites.ForToken("star"), new Vector2(.2f, .2f), new Vector2(.8f, .8f));
-            star.color = Color.white;
+            var disc = ui.Art("MapStop_" + level, stage, ShapeSprites.ForToken("circle"), center - half, center + half);
+            disc.color = done ? Gold : new Color(.98f, .96f, .93f, .55f);
+            if (done)
+            {
+                var star = ui.Art("MapStar", disc.transform, ShapeSprites.ForToken("star"), new Vector2(.2f, .2f), new Vector2(.8f, .8f));
+                star.color = Color.white;
+            }
+            return;
         }
-        else
-        {
-            ui.ArabicFitText((level + 1).ToString(), disc.transform, 28, 54, Ink, new Vector2(.2f, .2f), new Vector2(.8f, .8f));
-        }
-
-        if (!here) return;
-        disc.gameObject.AddComponent<GentlePulse>();
-        ui.HitArea("MapStopTap", stage, center - half, center + half, () => onChoose(level), squash: false);
+        var cue = ui.Container("MapStopCue", stage, center, center);
+        cue.sizeDelta = Vector2.one * MapCueSize;
+        cue.gameObject.AddComponent<TapHint>().Init(ui, 0f);
+        ui.HitArea("MapStopTap", stage, center - half * 1.3f, center + half * 1.3f, () => onChoose(level), squash: false);
         var explorer = ui.Art("MapExplorer", stage, "Art/explorer_avatar", center + ExplorerOffset - ExplorerHalf, center + ExplorerOffset + ExplorerHalf);
         if (level > explorerReached)
         {
@@ -282,24 +322,26 @@ public sealed class JourneyScreens
     void Sign(string text, Vector2 min, Vector2 max, float maxFont, bool twoLines = false)
     {
         var sign = ui.Art("JourneySign", stage, "Art/shared_word_sign", min, max, false);
-        ui.ArabicFitText(twoLines ? SplitInTwo(text) : text, sign.transform, 18, maxFont, Ink, new Vector2(.11f, .18f), new Vector2(.89f, .82f));
+        // The cream inside the art spans about x .07-.93 and y .23-.70; text stays within it, clear of the gold frame.
+        TightLines(ui.ArabicFitText(twoLines ? SplitInTwo(text) : text, sign.transform, 18, maxFont, Ink, new Vector2(.09f, .25f), new Vector2(.91f, .69f)));
     }
 
-    // Long sentences stay large and readable on two lines, broken at the space nearest the middle.
+    // The font's own line gap is very tall, so two lines would shrink to fit; closing it keeps them large.
+    static void TightLines(TMPro.TMP_Text text)
+    {
+        if (text.text.Contains('\n')) text.lineSpacing = -28f;
+    }
+
+    // Short sentences stay on one line; long ones go on two, broken at the space nearest the middle.
+    // Only letters count toward the length: vowel marks add no width.
     static string SplitInTwo(string text)
     {
-        const int ShortEnough = 40;
-        if (text.Length <= ShortEnough) return text;
+        const int ShortEnoughLetters = 45;
+        int letters = 0;
+        foreach (char c in text) if (!(c >= 'ً' && c <= 'ْ') && c != 'ٰ') letters++;
+        if (letters <= ShortEnoughLetters) return text;
         int middle = text.Length / 2, after = text.IndexOf(' ', middle), before = text.LastIndexOf(' ', middle);
         int split = after < 0 || (before >= 0 && middle - before < after - middle) ? before : after;
         return split < 0 ? text : text.Substring(0, split) + "\n" + text.Substring(split + 1);
-    }
-
-    UnityEngine.UI.Button Action(string label, Vector2 min, Vector2 max, Action onTap)
-    {
-        var button = ui.HitArea("JourneyAction", stage, min, max, onTap);
-        ui.Art("JourneyActionArt", button.transform, LayeredRoundLayout.CompactConfirmSprite(), Vector2.zero, Vector2.one, false);
-        LayeredRoundLayout.ButtonLabel(ui, label, button.transform, 22, 40, Color.white);
-        return button;
     }
 }

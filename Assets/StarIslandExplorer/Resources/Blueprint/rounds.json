@@ -18,7 +18,7 @@
     ]},
     {"id":"l3","name":"Star Mountain and Lighthouse","theme":"mountain","difficulty":"ADVANCED","rounds":[
       {"id":"l3_r1","round":1,"name":"Lighthouse Word Mirror","mechanic":"REAL_WORD_PICTURE","items":4},
-      {"id":"l3_r2","round":2,"name":"Close Star Echoes","mechanic":"PSEUDOWORD_AUDIO","items":4},
+      {"id":"l3_r2","round":2,"name":"Close Star Echoes","mechanic":"PSEUDOWORD_AUDIO","items":4,"skipped":true},
       {"id":"l3_r3","round":3,"name":"Luminous Letter Bridge","mechanic":"SPELLING","items":4},
       {"id":"l3_r4","round":4,"name":"Story Panels at the Lighthouse","mechanic":"SENTENCE_PICTURE","items":4}
     ]}

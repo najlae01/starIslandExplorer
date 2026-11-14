@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Round 7 (l2_r3) "Friendly Alien Sounds": read the vowelled pseudoword on Simsim's sign, listen
+/// Round 7 (l2_r3) "Friendly Alien Sounds": read the vowelled pseudoword on the plate, listen
 /// to three friendly creatures, select the one that read it correctly, then confirm.
 /// Every position is in the panel PNG's own normalized space (x from left, y from bottom);
 /// <see cref="PanelMin"/>/<see cref="PanelMax"/> place the whole panel on screen.
@@ -9,10 +9,10 @@ using UnityEngine;
 public sealed class FriendlyAlienSoundsRound : RoundView
 {
     const int OptionCount = 3;
-    static readonly Vector2 PanelMin = new Vector2(.045f, -.012f), PanelMax = new Vector2(.895f, .938f);
+    // Same place as every other round's board, so Simsim sits in his usual top-right frame (blueprint).
+    static readonly Vector2 PanelMin = new Vector2(.10f, .07f), PanelMax = new Vector2(.90f, .83f);
 
-    const string PanelArt = "Art/round7_alien_panel_v2";
-    const string SimsimArt = "Art/round7_simsim_presenting_v3";
+    const string PanelArt = "Art/round7_alien_panel_v3"; // word plate centered
     const string ReplayBadgeArt = "Art/round7_option_replay_button";
     static readonly string[] CreatureArt = { "Art/round7_alien_coral", "Art/round7_alien_violet", "Art/round7_alien_aqua" };
 
@@ -21,36 +21,35 @@ public sealed class FriendlyAlienSoundsRound : RoundView
     static readonly float[] CardMinX = { .136f, .385f, .633f }, CardMaxX = { .365f, .619f, .868f };
     const float CardMinY = .256f, CardMaxY = .50f;
 
-    static readonly Color WordColor = new Color(.30f, .17f, .07f);
+    static readonly Color WordColor = UiKit.ReadingInk; // the blueprint's #1A1A24, as in every other round
     static readonly Color ConfirmReady = Color.white, ConfirmWaiting = new Color(1f, 1f, 1f, .45f);
 
     readonly ChoiceSelection choice = new ChoiceSelection();
     readonly RectTransform[] cards = new RectTransform[OptionCount];
-    TMPro.TMP_Text confirmLabel;
+    UnityEngine.UI.Image confirmLabel;
 
     protected override void Build()
     {
         var panel = Ui.Container("Round7Composition", Stage, PanelMin, PanelMax);
         Ui.Layer("Round7Panel", panel, PanelArt);
 
-        // Pseudoword on the blank plaque, kept left of Simsim's wing. Literal PLACEHOLDER until content is approved.
-        var word = Ui.ArabicFitText(Item.Text ?? "PLACEHOLDER", panel, 28, 84, WordColor, new Vector2(.36f, .57f), new Vector2(.69f, .75f));
+        // Pseudoword on the blank plate (its cream inside spans about x .29-.71, y .56-.76).
+        var word = Ui.ArabicFitText(Item.Text ?? "PLACEHOLDER", panel, 28, 84, WordColor, new Vector2(.31f, .57f), new Vector2(.69f, .75f));
         word.gameObject.name = "Round7Pseudoword";
 
         for (int i = 0; i < OptionCount; i++) BuildOption(panel, i);
 
-        // Simsim rests beside the plaque: head above it, feet level with the choice cards.
-        var simsim = Ui.Art("Round7SimsimPresenting", panel, SimsimArt, new Vector2(.68f, .47f), new Vector2(.98f, .86f));
-        simsim.gameObject.AddComponent<SimsimLife>().Init(simsim);
-
         // Confirm stays disabled (dimmed, no press feedback, ignores taps) until a creature is selected.
         var confirm = Ui.HitArea("Round7Confirm", panel, new Vector2(.30f, .09f), new Vector2(.70f, .22f), Confirm);
         confirm.interactable = false;
-        confirmLabel = Ui.ArabicFitText("تأكيد الاختيار", confirm.transform, 20, 48, ConfirmWaiting, new Vector2(.12f, .14f), new Vector2(.88f, .86f));
+        confirmLabel = Ui.Art("Round7ConfirmCheck", confirm.transform, ShapeSprites.ForToken("check"), new Vector2(.30f, .16f), new Vector2(.70f, .84f)); // no words
+        confirmLabel.color = ConfirmWaiting;
+        var nudge = ConfirmNudge.On(confirm);
         choice.Changed += _ =>
         {
             confirm.interactable = true;
             confirmLabel.color = ConfirmReady;
+            nudge.SetReady(true);
         };
     }
 

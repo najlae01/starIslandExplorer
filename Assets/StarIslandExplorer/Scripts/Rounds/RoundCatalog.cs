@@ -42,13 +42,7 @@ public static class RoundCatalog
         // Level 2: Whispering Flowers Valley
         ["l2_r1"] = new RoundDefinition(() => new FlowerHeartMiddleSoundRound(), At(ValleyBackground)),
         ["l2_r2"] = new RoundDefinition(() => new PictureWordGardenRound(), At(ValleyBackground)),
-        ["l2_r3"] = new RoundDefinition(() => new FriendlyAlienSoundsRound(), new RoundPresentation
-        {
-            Background = ValleyBackground,
-            ShowShellSimsim = false,          // the round's own Simsim presents the sign
-            Progress = ProgressStyle.Lighthouse,
-            OwnsControls = true,
-        }),
+        ["l2_r3"] = new RoundDefinition(() => new FriendlyAlienSoundsRound(), At(ValleyBackground)),
         ["l2_r4"] = new RoundDefinition(() => new LetterTrainRound(), At(ValleyBackground)),
 
         // Level 3: Star Mountain and the lighthouse

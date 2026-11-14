@@ -67,6 +67,13 @@ public static class ShapeSprites
                 return Star(x, y);
             case "play":
                 return Inside("triangle", y, x);
+            case "check":
+                return Mathf.Max(Bar(x, y, -.62f, .02f, -.18f, -.45f, .16f), Bar(x, y, -.18f, -.45f, .66f, .52f, .16f));
+            case "cross":
+                float r2 = .70710678f;
+                float barA = Mathf.Min(.17f - Mathf.Abs(x - y) * r2, .78f - Mathf.Abs(x + y) * r2);
+                float barB = Mathf.Min(.17f - Mathf.Abs(x + y) * r2, .78f - Mathf.Abs(x - y) * r2);
+                return Mathf.Max(barA, barB);
             case "petal":
                 return .5f * (1f - Mathf.Sqrt(x * x / .3f + y * y / .85f));
             case "home":
@@ -77,6 +84,15 @@ public static class ShapeSprites
             default:
                 return -1f;
         }
+    }
+
+    // A rounded bar from (ax, ay) to (bx, by), half as thick as given.
+    static float Bar(float x, float y, float ax, float ay, float bx, float by, float thickness)
+    {
+        float dx = bx - ax, dy = by - ay;
+        float t = Mathf.Clamp01(((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy));
+        float px = ax + dx * t - x, py = ay + dy * t - y;
+        return thickness - Mathf.Sqrt(px * px + py * py);
     }
 
     // A five-pointed star: the radial edge alternates between outer and inner radius.

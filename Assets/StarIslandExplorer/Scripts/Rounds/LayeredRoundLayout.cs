@@ -89,8 +89,9 @@ public sealed class LayeredRoundLayout
             min ?? new Vector2(.35f, .105f), max ?? new Vector2(.65f, .285f), onConfirm);
         confirm.interactable = false;
         ui.Art("ConfirmArt", confirm.transform, CompactConfirmSprite(), Vector2.zero, Vector2.one, false);
-        var label = ButtonLabel(ui, "تأكيد الاختيار", confirm.transform, 25, 43, Disabled);
-        selection.Changed += _ => { confirm.interactable = true; label.color = Color.white; };
+        var label = ButtonSymbol(ui, "check", confirm.transform, Disabled);
+        var nudge = ConfirmNudge.On(confirm);
+        selection.Changed += _ => { confirm.interactable = true; label.color = Color.white; nudge.SetReady(true); };
         return confirm;
     }
 
@@ -99,7 +100,8 @@ public sealed class LayeredRoundLayout
     {
         var button = ui.HitArea("ContinueAfterSlots", stage, min, max, onContinue);
         var art = ui.Art("ContinueArt", button.transform, CompactConfirmSprite(), Vector2.zero, Vector2.one, false);
-        var caption = ButtonLabel(ui, "متابعة", button.transform, 24, 39, Color.white);
+        var caption = ButtonSymbol(ui, "check", button.transform, Color.white);
+        var nudge = ConfirmNudge.On(button);
         void Refresh()
         {
             int needed = required < 0 ? board.Slots.Count : required;
@@ -107,10 +109,25 @@ public sealed class LayeredRoundLayout
             button.interactable = full;
             art.color = full ? Color.white : DisabledArt; // stays readable against busy backgrounds
             caption.color = full ? Color.white : new Color(1f, 1f, 1f, .7f);
+            nudge.SetReady(full); // every placed tile restarts the wait
         }
         board.SlotChanged += Refresh;
         Refresh();
         return button;
+    }
+
+    /// <summary>
+    /// A white symbol (no words: the lead researcher's rule) centred on the purple part of the
+    /// button, which sits below the middle of its art.
+    /// </summary>
+    public static UnityEngine.UI.Image ButtonSymbol(UiKit ui, string shape, Transform button, Color color)
+    {
+        const float PurpleCenterY = .407f, HalfHeight = .24f;
+        var symbol = ui.Art("ButtonSymbol", button, ShapeSprites.ForToken(shape),
+            new Vector2(.30f, PurpleCenterY - HalfHeight), new Vector2(.70f, PurpleCenterY + HalfHeight));
+        symbol.color = color;
+        symbol.preserveAspect = true;
+        return symbol;
     }
 
     /// <summary>A caption centered on the purple part of the button, which sits below the middle of its art.</summary>

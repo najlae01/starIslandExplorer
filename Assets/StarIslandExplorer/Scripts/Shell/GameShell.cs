@@ -32,10 +32,11 @@ public sealed class GameShell
     readonly CanvasGroup stageGroup;
     readonly SimsimLife simsimLife;
     readonly Action onPaused, onResumed, onHome;
+    readonly GameObject simsimTap;
     string backgroundResource;
     GameObject pausePanel;
 
-    public GameShell(UiKit ui, Action onListenAgain, Action onPaused, Action onResumed, Action onHome)
+    public GameShell(UiKit ui, Action onListenAgain, Action onPaused, Action onResumed, Action onHome, Action onSimsimTapped)
     {
         Ui = ui;
         this.onPaused = onPaused;
@@ -73,6 +74,9 @@ public sealed class GameShell
         ui.Art("ListenAgainArt", listen.transform, "Art/listen_again_button", Vector2.zero, Vector2.one);
         listenAgain = listen.gameObject;
 
+        // Tapping framed Simsim in a round repeats the round's instruction. Above the stage, like listen again.
+        simsimTap = ui.HitArea("SimsimRepeatsInstruction", root, DefaultSimsimMin, DefaultSimsimMax, onSimsimTapped, squash: false).gameObject; // his talking beak is the response
+
         var hand = ui.Art("ExplorerPointingHand", root, "Art/explorer_pointing_hand", Vector2.zero, new Vector2(.24f, .28f), false);
         hand.gameObject.AddComponent<ExplorerHandGuide>().Init(Canvas.transform as RectTransform, hand.rectTransform);
         explorerHand = hand.gameObject;
@@ -99,6 +103,8 @@ public sealed class GameShell
         Vector2 inset = framed ? FrameInset : Vector2.zero;
         simsimFrame.gameObject.SetActive(framed);
         UiKit.Place(simsimFrame.rectTransform, simsimMin, simsimMax);
+        simsimTap.SetActive(framed);
+        UiKit.Place((RectTransform)simsimTap.transform, simsimMin, simsimMax);
         simsimGuide.preserveAspect = p.SimsimMin.HasValue;
         UiKit.Place(simsimGuide.rectTransform, simsimMin + inset, simsimMax - inset);
         listenAgain.SetActive(false); // the controller shows it for items with a recording
@@ -181,30 +187,15 @@ public sealed class GameShell
         pausePanel = scrim.gameObject;
         Ui.Art("PauseIslandBoard", scrim.transform, "Art/shared_pause_panel",
             new Vector2(.19f, .21f), new Vector2(.81f, .79f), false);
-        var ink = new Color(.28f, .17f, .10f);
-        Ui.ArabicFitText("استراحة قصيرة", scrim.transform, 36, 58, ink,
-            new Vector2(.34f, .59f), new Vector2(.66f, .70f));
-
-        PauseChoice(scrim.transform, "إكمال الرحلة", new Vector2(.61f, .50f), "Art/pause_icon_play", "play", new Color(.27f, .68f, .36f), ink, () => ClosePause(onResumed));
-        PauseChoice(scrim.transform, "استراحة", new Vector2(.39f, .50f), "Art/pause_icon_home", "home", new Color(.80f, .50f, .18f), ink, () => ClosePause(onHome));
+        // No written title or labels (lead researcher's rule): the play and home icons speak for themselves.
+        PauseChoice(scrim.transform, new Vector2(.61f, .52f), "play", new Color(.27f, .68f, .36f), () => ClosePause(onResumed));
+        PauseChoice(scrim.transform, new Vector2(.39f, .52f), "home", new Color(.80f, .50f, .18f), () => ClosePause(onHome));
     }
 
-    void PauseChoice(Transform parent, string label, Vector2 center, string art, string shape, Color color, Color ink, Action onTap)
+    void PauseChoice(Transform parent, Vector2 center, string shape, Color color, Action onTap)
     {
-        var half = new Vector2(.06f, .095f);
-        var button = Ui.HitArea("PauseChoice", parent, center - half, center + half, onTap);
-        var icon = UiKit.LoadSprite(art);
-        if (icon != null)
-        {
-            Ui.Art("PauseChoiceIcon", button.transform, icon, Vector2.zero, Vector2.one);
-        }
-        else
-        {
-            Ui.Art("PauseChoiceDisc", button.transform, ShapeSprites.ForToken("circle"), Vector2.zero, Vector2.one).color = new Color(1f, .95f, .8f);
-            var drawn = Ui.Art("PauseChoiceIcon", button.transform, ShapeSprites.ForToken(shape), new Vector2(.24f, .24f), new Vector2(.76f, .76f));
-            drawn.color = color;
-        }
-        Ui.ArabicFitText(label, parent, 20, 32, ink, new Vector2(center.x - .10f, center.y - .175f), new Vector2(center.x + .10f, center.y - .105f));
+        var half = new Vector2(.075f, .12f);
+        Ui.IconButton("PauseChoice", parent, center - half, center + half, shape, color, onTap);
     }
 
     static Canvas CreateCanvas()

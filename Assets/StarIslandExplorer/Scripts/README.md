@@ -7,7 +7,7 @@ The whole UI is built in code at runtime. The scene contains only `StarIslandExp
 | `StarIslandExplorerController.cs` | Game flow: journey screens, show round, answer loop, next item. Implements `IRoundHost`. Never names a specific round. |
 | `Rounds/` | `RoundCatalog` (the **only** place round ids appear), `RoundView` base class, one file per round screen. |
 | `Shell/` | `GameShell` (background, pause, progress, Simsim, stage), `RoundPresentation` (how the shell looks for a round), `JourneyScreens` (code, story, map, rewards, ending), `AnswerFeedback`, `ExplorerHandGuide` (the pointing hand). |
-| `UI/` | `UiKit` (every image, touch area and text is made here), `ArtCrop` (cut rounded pieces out of art), `PressSquash`, `GentlePulse`, `StarJar`, `ButterflyPointer`, `PathWalker`, `GentleTimer`, `RoundEffects`, `ShapeSprites`, `SimsimLife`. |
+| `UI/` | `UiKit` (every image, touch area and text is made here), `ArtCrop` (cut rounded pieces out of art), `PressSquash`, `GentlePulse`, `StarJar`, `ButterflyPointer`, `PathWalker`, `GentleTimer`, `RoundEffects`, `ShapeSprites` (shapes and button symbols), `SimsimLife`, `TapHint` (the turquoise tap cue), `StoryMotion` (story panel animation), `ConfirmNudge` (pulse on a waiting confirm button). |
 | `Interaction/` | `DragBoard` + `DragToken` + `DropSlot` (drag into slots), `ChoiceSelection` (pick one, then confirm). |
 | `Data/` | `rounds.json` / `content.json` models, and `ItemContent` (approval, option audio paths, answer key). |
 | `Audio/` | `VoicePlayer` (approved recordings, or a placeholder tone while one is missing; chimes; Simsim's lines), `MusicPlayer`. |
@@ -15,10 +15,16 @@ The whole UI is built in code at runtime. The scene contains only `StarIslandExp
 
 ## Game flow
 
-With `startLevelIndex` at -1 the game runs: child code, story, map, level start, rounds, level reward, map, and the ending.
-Setting it to 0 or above jumps straight into that round for testing. Screens live in `Shell/JourneyScreens`, and any art file
+With **Development Mode** off (the default) the game runs: child code, story, map, level start, rounds, level reward, map,
+and the ending, which returns to the child code screen for the next child. With it on, the Development settings on the
+controller apply: `startLevelIndex` 0 or above jumps straight into that round, and `testAnswerLoop` / `logInputDiagnostics`
+work. A release build always plays the real game; only the Editor and Development Builds read the switch. Screens live in `Shell/JourneyScreens`, and any art file
 they name is optional until it exists. Each new item locks the stage while Simsim's instruction (first item only) and the
 item's audio play. Pausing stops the audio, and resuming replays the instruction.
+
+Outside the activities the screens are wordless: Simsim says every line (files in `Resources/Audio/Simsim`), buttons use
+`UiKit.IconButton` or `LayeredRoundLayout.ButtonSymbol`, and screens between rounds continue with a tap anywhere once
+Simsim has finished (`JourneyScreens.TapToContinue`). A missing Simsim recording is simply silent.
 
 ## Answer loop
 
@@ -48,4 +54,4 @@ Reusable pieces:
 
 All controls use Unity UI pointer events (`InputSystemUIInputModule`), which reach the game both on devices
 and in the Device Simulator. To check what a tap hits, tick **Log Input Diagnostics** on the controller in the
-scene and look for `[StarIsland input]` / `[StarIsland click]` in the Console.
+scene (with **Development Mode** on) and look for `[StarIsland input]` / `[StarIsland click]` in the Console.

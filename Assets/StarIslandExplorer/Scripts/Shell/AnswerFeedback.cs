@@ -3,16 +3,15 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// What the child sees after answering: a kind message on a sign, and a star that flies to the
-/// star jar on success. Built inside the stage, so the next item clears it. It also covers
-/// the stage, so nothing can be tapped while it plays. Never shows anything negative.
+/// What the child sees after answering: no written message (Simsim says it aloud), and a star
+/// that flies to the star jar on success. Built inside the stage, so the next item clears it.
+/// An invisible cover blocks taps while it plays. Never shows anything negative.
 /// </summary>
 public sealed class AnswerFeedback
 {
-    const float PopSeconds = .18f, StarRiseSeconds = .22f, StarFlySeconds = .5f;
+    const float StarRiseSeconds = .22f, StarFlySeconds = .5f;
     const float StarSize = 110f;
     const int StarTexture = 128;
-    static readonly Color Ink = UiKit.ReadingInk;
     static readonly Color StarColor = new Color(1f, .84f, .24f);
     static readonly Vector2 StarStart = new Vector2(.5f, .70f);
 
@@ -27,35 +26,28 @@ public sealed class AnswerFeedback
         this.stage = stage;
     }
 
-    /// <summary>The message, then a star flying to <paramref name="target"/>; holds at least <paramref name="seconds"/>.</summary>
-    public IEnumerator Celebrate(string line, Vector2 target, float seconds, Action starArrived)
+    /// <summary>A star flying to <paramref name="target"/>; holds at least <paramref name="seconds"/>.</summary>
+    public IEnumerator Celebrate(Vector2 target, float seconds, Action starArrived)
     {
         float started = Time.unscaledTime;
-        yield return Say(line);
+        BlockTaps();
         yield return FlyStar(target, starArrived);
         yield return Hold(started, seconds);
     }
 
-    public IEnumerator Encourage(string line, float seconds)
+    /// <summary>Waits while Simsim encourages the child; nothing is shown.</summary>
+    public IEnumerator Encourage(float seconds)
     {
         float started = Time.unscaledTime;
-        yield return Say(line);
+        BlockTaps();
         yield return Hold(started, seconds);
     }
 
-    IEnumerator Say(string line)
+    // The lead researcher asked for no written feedback: Simsim's voice and the star are enough.
+    void BlockTaps()
     {
         var cover = ui.Fill("AnswerFeedbackCover", stage, Color.clear, Vector2.zero, Vector2.one);
         cover.raycastTarget = true;
-        var sign = ui.Art("AnswerFeedbackSign", cover.transform, "Art/shared_word_sign", new Vector2(.30f, .44f), new Vector2(.70f, .62f), false);
-        ui.ArabicFitText(line, sign.transform, 24, 46, Ink, new Vector2(.14f, .18f), new Vector2(.86f, .82f));
-        for (float t = 0f; t < 1f; t += Time.unscaledDeltaTime / PopSeconds)
-        {
-            float overshoot = 1f + Mathf.Sin(t * Mathf.PI) * .12f;
-            sign.transform.localScale = Vector3.one * (t * overshoot);
-            yield return null;
-        }
-        sign.transform.localScale = Vector3.one;
     }
 
     IEnumerator FlyStar(Vector2 target, Action arrived)
