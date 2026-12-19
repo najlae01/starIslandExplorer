@@ -10,6 +10,7 @@ public abstract class PictureChoiceRound : RoundView
     protected virtual string OptionArt => "Art/shared_picture_card";
     protected virtual string BoardArt => null;
     protected virtual (Vector2 min, Vector2 max)? PromptPlate => null;
+    protected virtual string PromptPlateArt => "Art/shared_word_sign";
     protected virtual string Prompt => Item.IsApproved && Item.Text != null ? Item.Text : "PLACEHOLDER";
     // The experts decided against timers on screen (2026-11-14), so no round shows the flower.
     // The time each answer takes is still saved with the results.
@@ -40,7 +41,7 @@ public abstract class PictureChoiceRound : RoundView
             Ui.Art(GetType().Name + "Board", Stage, BoardArt,
                 new Vector2(.10f, .07f), new Vector2(.90f, .83f), false);
             if (PromptPlate is var plate && plate.HasValue)
-                Ui.Art("PromptPlate", Stage, "Art/shared_word_sign", plate.Value.min, plate.Value.max, false);
+                Ui.Art("PromptPlate", Stage, PromptPlateArt, plate.Value.min, plate.Value.max, false);
             Ui.ArabicFitText(Prompt, Stage, PromptFontMin, PromptFontMax, PromptInk, PromptMin, PromptMax);
         }
 
@@ -70,7 +71,9 @@ public abstract class PictureChoiceRound : RoundView
         var card = Ui.Container("PictureChoice_" + index, Stage, min, max);
         // The picture inside pulses when selected; the frame art stays on the board.
         if (!string.IsNullOrEmpty(pictureResource) && UiKit.LoadSprite(pictureResource) != null)
-            Ui.Art("ApprovedPicture", card, pictureResource, new Vector2(.07f, .07f), new Vector2(.93f, .93f));
+            // Let picture content use nearly the full window so small objects such
+            // as the tree remain recognizable on the simulator and on phones.
+            Ui.Art("ApprovedPicture", card, pictureResource, new Vector2(.02f, .02f), new Vector2(.98f, .98f));
         else
         {
             string[] labels = { "صورة 1 مؤقتة", "صورة 2 مؤقتة", "صورة 3 مؤقتة" };
@@ -130,6 +133,9 @@ public sealed class PictureWordGardenRound : FramedPictureBoardRound
 /// <summary>Round 9: a longer real word, then three picture windows.</summary>
 public sealed class LighthouseWordMirrorRound : FramedPictureBoardRound
 {
+    protected override string PromptPlateArt => "Art/round9_mirror_word_plate";
+    protected override float PromptFontMin => 38f;
+    protected override float PromptFontMax => 72f;
 }
 
 /// <summary>Round 12: a fully vowelled sentence and three story scenes.</summary>

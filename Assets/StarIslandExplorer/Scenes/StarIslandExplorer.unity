@@ -165,8 +165,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   arabicFont: {fileID: 11400000, guid: 0102a70e0efd0744cb7462bea914b0e6, type: 2}
   developmentMode: 0
-  startLevelIndex: 2
-  startTaskIndex: 3
+  startLevelIndex: 0
+  startTaskIndex: 0
   startItemIndex: 0
   logInputDiagnostics: 0
   testAnswerLoop: 0

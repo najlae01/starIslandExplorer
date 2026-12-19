@@ -15,12 +15,16 @@ public abstract class SoundIsolationRound : RoundView
         layout.Board(GetType().Name + "Board");
         // No written instruction: Simsim says it aloud (lead researcher's rule: only what the child must focus on).
         // The word's picture; the shell's "listen again" button repeats the word.
-        Ui.Art("WordPictureFrame", Stage, "Art/shared_picture_card", new Vector2(.43f, .46f), new Vector2(.57f, .655f));
+        // The target picture must read clearly before the child attends to the sound choices.
+        // Raised and enlarged together for both the shell and flower variants (Rounds 3 and 5).
+        // Give the target object a large, easy-to-recognize presentation. The answer
+        // choices remain below it with a clear gap.
+        Ui.Art("WordPictureFrame", Stage, "Art/shared_picture_card", new Vector2(.37f, .50f), new Vector2(.63f, .81f));
         string picture = Item.IsApproved ? Item.Raw.picture : null;
         if (UiKit.LoadSprite(picture) != null)
-            Ui.Art("ApprovedWordPicture", Stage, picture, new Vector2(.46f, .49f), new Vector2(.54f, .625f));
+            Ui.Art("ApprovedWordPicture", Stage, picture, new Vector2(.395f, .535f), new Vector2(.605f, .775f));
         else
-            Ui.ArabicFitText("صورة مؤقتة", Stage, 15, 22, Ink, new Vector2(.452f, .525f), new Vector2(.548f, .59f));
+            Ui.ArabicFitText("صورة مؤقتة", Stage, 15, 22, Ink, new Vector2(.395f, .60f), new Vector2(.605f, .715f));
 
         for (int i = 0; i < 3; i++)
         {

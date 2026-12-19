@@ -22,11 +22,12 @@ public sealed class PearlSoundStonesRound : RoundView
         Ui.Layer("Round1SoundPanelLayer", Stage, "Art/round1_sound_panel_layer");
         Ui.Layer("Round1EmptyPearlTrayLayer", Stage, "Art/round1_empty_pearl_tray_layer");
 
-        // The spoken word's picture sits on the panel, level with the sockets it is split into.
-        Ui.Art("Round1WordFrame", Stage, "Art/shared_picture_card", new Vector2(.185f, .36f), new Vector2(.325f, .58f));
+        // Make the spoken word's picture easier to identify, centered slightly lower
+        // in the open left side of the board while keeping sockets and tray clear.
+        Ui.Art("Round1WordFrame", Stage, "Art/shared_picture_card", new Vector2(.145f, .345f), new Vector2(.365f, .685f));
         string picture = Item.IsApproved ? Item.Raw.picture : null;
         if (UiKit.LoadSprite(picture) != null)
-            Ui.Art("Round1WordPicture", Stage, picture, new Vector2(.215f, .40f), new Vector2(.295f, .54f));
+            Ui.Art("Round1WordPicture", Stage, picture, new Vector2(.177f, .39f), new Vector2(.333f, .64f));
 
         var board = new DragBoard(Ui, Ctx.Canvas);
         board.SlotFilled += (slot, token) => Host.RecordInteraction("pearl placed");

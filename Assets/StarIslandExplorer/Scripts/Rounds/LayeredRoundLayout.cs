@@ -54,22 +54,26 @@ public sealed class LayeredRoundLayout
     public RectTransform PictureOption(int index, int count, string artResource, string pictureResource, Action onTap)
     {
         // Option 1 is on the right, matching reading direction.
-        float spacing = count > 3 ? .19f : .20f;
+        // The four Round 2 chests must stay inside the board's inner gold frame.
+        float spacing = count > 3 ? .16f : .20f;
         float center = .50f + (count - 1) * .5f * spacing - index * spacing;
         bool chest = artResource == "Art/round2_treasure_chest_option";
-        float chestHalf = count > 3 ? .095f : .105f;
-        var min = chest ? new Vector2(center - chestHalf, .30f) : new Vector2(center - .075f, .275f);
-        var max = chest ? new Vector2(center + chestHalf, .72f) : new Vector2(center + .075f, .605f);
-        var art = ui.Art("ChoiceArt_" + index, stage, artResource, min, max);
+        float chestHalf = .08f;
+        var min = chest ? new Vector2(center - chestHalf, .33f) : new Vector2(center - .075f, .275f);
+        var max = chest ? new Vector2(center + chestHalf, .67f) : new Vector2(center + .075f, .605f);
+        // The chest artwork is a wide sprite. A slightly taller rendered box makes
+        // the chest body and picture window easier for children to read at phone size.
+        var art = ui.Art("ChoiceArt_" + index, stage, artResource, min, max, !chest);
         if (!string.IsNullOrEmpty(pictureResource) && UiKit.LoadSprite(pictureResource) != null)
             ui.Art("ApprovedPicture_" + index, stage, pictureResource,
-                new Vector2(center - .066f, chest ? .441f : .39f), new Vector2(center + .066f, chest ? .609f : .53f));
+                new Vector2(center - (chest ? .052f : .066f), chest ? .39f : .39f),
+                new Vector2(center + (chest ? .052f : .066f), chest ? .53f : .53f));
         else
         {
             string[] numbers = { "1", "2", "3", "4" };
             if (chest)
                 ui.ArabicText("صورة " + numbers[index] + "\nمؤقتة", stage, 26,
-                    new Vector2(center - .065f, .37f), new Vector2(center + .065f, .47f)).color = Ink;
+                    new Vector2(center - .052f, .405f), new Vector2(center + .052f, .515f)).color = Ink;
             else
             {
                 ui.ArabicFitText(numbers[index], stage, 30, 52, Ink,
